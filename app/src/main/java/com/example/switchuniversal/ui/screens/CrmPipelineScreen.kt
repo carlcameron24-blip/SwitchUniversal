@@ -1,0 +1,524 @@
+package com.example.switchuniversal.ui.screens
+
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import com.example.switchuniversal.data.model.CrmPipelineStage
+import com.example.switchuniversal.data.model.CustomerEnquiry
+import com.example.switchuniversal.ui.components.GovernanceFooterNotice
+import com.example.ui.theme.*
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CrmPipelineScreen(
+    enquiries: List<CustomerEnquiry>,
+    onAddEnquiry: (CustomerEnquiry) -> Unit,
+    onUpdateStage: (String, CrmPipelineStage) -> Unit,
+    onDeleteEnquiry: (String) -> Unit,
+    onExportCsv: (List<CustomerEnquiry>) -> String,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    var searchQuery by remember { mutableStateOf("") }
+    var selectedStageFilter by remember { mutableStateOf("ALL") }
+    var isAddEnquiryOpen by remember { mutableStateOf(false) }
+    var selectedEnquiryDetail by remember { mutableStateOf<CustomerEnquiry?>(null) }
+
+    val filteredEnquiries = remember(enquiries, searchQuery, selectedStageFilter) {
+        enquiries.filter { e ->
+            val matchesStage = selectedStageFilter == "ALL" || e.pipelineStage.name == selectedStageFilter
+            val q = searchQuery.trim()
+            val matchesQuery = q.isEmpty() ||
+                e.customerName.contains(q, ignoreCase = true) ||
+                e.email.contains(q, ignoreCase = true) ||
+                e.serviceCategory.contains(q, ignoreCase = true) ||
+                e.selectedOfferTitle.contains(q, ignoreCase = true) ||
+                e.requirements.contains(q, ignoreCase = true)
+            matchesStage && matchesQuery
+        }
+    }
+
+    Scaffold(
+        modifier = modifier
+            .fillMaxSize()
+            .testTag("crm_pipeline_screen"),
+        containerColor = QuantumNavyDark,
+        topBar = {
+            Surface(
+                color = QuantumNavySurface,
+                shadowElevation = 6.dp,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .statusBarsPadding()
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(10.dp)
+                                    .clip(CircleShape)
+                                    .background(ElectricCyan)
+                            )
+                            Text(
+                                text = "Customer CRM & Lead Pipeline",
+                                color = NeutralTextWhite,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 16.sp
+                            )
+                        }
+
+                        // Export CSV Button
+                        OutlinedButton(
+                            onClick = {
+                                val csv = onExportCsv(filteredEnquiries)
+                                Toast.makeText(context, "Exported ${filteredEnquiries.size} leads to CSV (Ready for download)", Toast.LENGTH_SHORT).show()
+                            },
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                            modifier = Modifier.height(28.dp).testTag("crm_export_csv_button")
+                        ) {
+                            Icon(Icons.Default.FileDownload, contentDescription = "Export", tint = ElectricCyan, modifier = Modifier.size(14.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("Export CSV", fontSize = 10.sp, color = ElectricCyan)
+                        }
+                    }
+
+                    // CRM KPI Row
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        KpiBox(title = "Total Leads", value = enquiries.size.toString(), tint = ElectricCyan, modifier = Modifier.weight(1f))
+                        KpiBox(title = "Qualified", value = enquiries.count { it.pipelineStage != CrmPipelineStage.NEW && it.pipelineStage != CrmPipelineStage.LOST }.toString(), tint = PhotonicsGreen, modifier = Modifier.weight(1f))
+                        KpiBox(title = "Converted", value = enquiries.count { it.pipelineStage == CrmPipelineStage.CONVERTED }.toString(), tint = PhotonicsGreen, modifier = Modifier.weight(1f))
+                    }
+
+                    // Search input
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("crm_search_input"),
+                        placeholder = {
+                            Text("Search customer name, email, requirement, offer...", color = NeutralTextSubtle, fontSize = 12.sp)
+                        },
+                        leadingIcon = {
+                            Icon(Icons.Default.Search, contentDescription = "Search", tint = ElectricCyan, modifier = Modifier.size(18.dp))
+                        },
+                        shape = RoundedCornerShape(10.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = QuantumNavyDark,
+                            unfocusedContainerColor = QuantumNavyDark,
+                            focusedBorderColor = ElectricCyan,
+                            unfocusedBorderColor = QuantumNavyBorder,
+                            focusedTextColor = NeutralTextWhite,
+                            unfocusedTextColor = NeutralTextWhite
+                        ),
+                        singleLine = true
+                    )
+
+                    // Pipeline Stage Chips
+                    val stages = listOf("ALL" to "All (${enquiries.size})") +
+                        CrmPipelineStage.values().map { it.name to "${it.label} (${enquiries.count { e -> e.pipelineStage == it }})" }
+
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(stages) { (key, label) ->
+                            val isSelected = selectedStageFilter == key
+                            FilterChip(
+                                selected = isSelected,
+                                onClick = { selectedStageFilter = key },
+                                label = { Text(label, fontSize = 10.sp) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = ElectricCyan,
+                                    selectedLabelColor = Color.Black,
+                                    containerColor = QuantumNavyDark,
+                                    labelColor = NeutralTextMuted
+                                ),
+                                shape = RoundedCornerShape(6.dp),
+                                modifier = Modifier.testTag("stage_chip_$key")
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = { isAddEnquiryOpen = true },
+                icon = { Icon(Icons.Default.PersonAdd, contentDescription = null, tint = Color.Black) },
+                text = { Text("Capture Customer Enquiry", color = Color.Black, fontWeight = FontWeight.Bold) },
+                containerColor = ElectricCyan,
+                modifier = Modifier
+                    .padding(bottom = 76.dp)
+                    .testTag("add_enquiry_fab")
+            )
+        }
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            contentPadding = PaddingValues(bottom = 90.dp)
+        ) {
+            if (filteredEnquiries.isEmpty()) {
+                item {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(40.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("No customer enquiries in this pipeline view.", color = NeutralTextMuted, fontSize = 13.sp)
+                    }
+                }
+            } else {
+                items(filteredEnquiries, key = { it.id }) { enquiry ->
+                    CustomerEnquiryCard(
+                        enquiry = enquiry,
+                        onOpenDetail = { selectedEnquiryDetail = enquiry },
+                        onNextStage = { nextStage ->
+                            onUpdateStage(enquiry.id, nextStage)
+                        },
+                        onDelete = { onDeleteEnquiry(enquiry.id) }
+                    )
+                }
+            }
+
+            item {
+                GovernanceFooterNotice(modifier = Modifier.padding(top = 16.dp))
+            }
+        }
+    }
+
+    // Enquiry Detail Dialog
+    selectedEnquiryDetail?.let { enquiry ->
+        EnquiryDetailDialog(
+            enquiry = enquiry,
+            onDismiss = { selectedEnquiryDetail = null },
+            onUpdateStage = { st ->
+                onUpdateStage(enquiry.id, st)
+                selectedEnquiryDetail = null
+            }
+        )
+    }
+
+    // Add Enquiry Dialog
+    if (isAddEnquiryOpen) {
+        AddEnquiryDialog(
+            onDismiss = { isAddEnquiryOpen = false },
+            onConfirm = { enq ->
+                onAddEnquiry(enq)
+                isAddEnquiryOpen = false
+            }
+        )
+    }
+}
+
+@Composable
+private fun KpiBox(
+    title: String,
+    value: String,
+    tint: Color,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .background(QuantumNavyDark)
+            .border(1.dp, tint.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
+            .padding(horizontal = 8.dp, vertical = 6.dp)
+    ) {
+        Column {
+            Text(title, color = NeutralTextSubtle, fontSize = 9.sp)
+            Text(value, color = tint, fontWeight = FontWeight.Bold, fontSize = 14.sp, fontFamily = FontFamily.Monospace)
+        }
+    }
+}
+
+@Composable
+private fun CustomerEnquiryCard(
+    enquiry: CustomerEnquiry,
+    onOpenDetail: () -> Unit,
+    onNextStage: (CrmPipelineStage) -> Unit,
+    onDelete: () -> Unit
+) {
+    val stageColor = Color(enquiry.pipelineStage.colorCode)
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .clickable { onOpenDetail() }
+            .testTag("enquiry_item_${enquiry.id}"),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = QuantumNavySurface),
+        border = androidx.compose.foundation.BorderStroke(1.dp, QuantumNavyBorder)
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(enquiry.customerName, color = NeutralTextWhite, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Text("${enquiry.phone} • ${enquiry.email}", color = NeutralTextMuted, fontSize = 11.sp)
+                }
+
+                // Pipeline Stage Badge
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(stageColor.copy(alpha = 0.2f))
+                        .border(1.dp, stageColor.copy(alpha = 0.6f), RoundedCornerShape(6.dp))
+                        .padding(horizontal = 8.dp, vertical = 3.dp)
+                ) {
+                    Text(enquiry.pipelineStage.label, color = stageColor, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text("Category: ${enquiry.serviceCategory}", color = ElectricCyan, fontSize = 11.sp)
+                Text("Budget: R${"%,.0f".format(enquiry.budgetZar)}/mo", color = NeutralTextWhite, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+            }
+
+            Text("Selected Offer: ${enquiry.selectedOfferTitle}", color = NeutralTextWhite, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+            Text("Requirements: ${enquiry.requirements}", color = NeutralTextSubtle, fontSize = 11.sp, maxLines = 2)
+
+            HorizontalDivider(color = QuantumNavyBorder, thickness = 0.5.dp)
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    if (enquiry.consentGiven) {
+                        Icon(Icons.Default.VerifiedUser, contentDescription = "Consent", tint = PhotonicsGreen, modifier = Modifier.size(12.dp))
+                        Text("Consent Logged", color = PhotonicsGreen, fontSize = 9.sp)
+                    }
+                    Text("• Source: ${enquiry.leadSource}", color = NeutralTextMuted, fontSize = 9.sp)
+                }
+
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    val next = when (enquiry.pipelineStage) {
+                        CrmPipelineStage.NEW -> CrmPipelineStage.QUALIFIED
+                        CrmPipelineStage.QUALIFIED -> CrmPipelineStage.CONTACTED
+                        CrmPipelineStage.CONTACTED -> CrmPipelineStage.OFFER_SENT
+                        CrmPipelineStage.OFFER_SENT -> CrmPipelineStage.CONVERTED
+                        else -> null
+                    }
+                    if (next != null) {
+                        OutlinedButton(
+                            onClick = { onNextStage(next) },
+                            modifier = Modifier.height(26.dp),
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 1.dp)
+                        ) {
+                            Text("Advance → ${next.label.take(6)}", fontSize = 9.sp, color = ElectricCyan)
+                        }
+                    }
+
+                    IconButton(onClick = onDelete) {
+                        Icon(Icons.Default.DeleteOutline, contentDescription = "Delete", tint = NeutralTextSubtle, modifier = Modifier.size(16.dp))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EnquiryDetailDialog(
+    enquiry: CustomerEnquiry,
+    onDismiss: () -> Unit,
+    onUpdateStage: (CrmPipelineStage) -> Unit
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Card(
+            modifier = Modifier.fillMaxWidth().padding(8.dp).testTag("enquiry_detail_dialog"),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = QuantumNavySurface),
+            border = androidx.compose.foundation.BorderStroke(1.dp, ElectricCyan)
+        ) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text(enquiry.customerName, color = NeutralTextWhite, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    IconButton(onClick = onDismiss) {
+                        Icon(Icons.Default.Close, contentDescription = "Close", tint = NeutralTextMuted)
+                    }
+                }
+
+                Text("Email: ${enquiry.email}", color = NeutralTextWhite, fontSize = 12.sp)
+                Text("Phone: ${enquiry.phone}", color = NeutralTextWhite, fontSize = 12.sp)
+                Text("Location: Postcode ${enquiry.postcode}, ${enquiry.country}", color = NeutralTextSubtle, fontSize = 11.sp)
+                Text("Current Provider: ${enquiry.currentProvider}", color = NeutralTextSubtle, fontSize = 11.sp)
+                Text("Notes: ${enquiry.notes}", color = QuantumGold, fontSize = 11.sp)
+                Text("Follow-up: ${enquiry.followUpDate}", color = ElectricCyan, fontSize = 11.sp)
+                Text("Consent Timestamp: ${enquiry.consentTimestamp}", color = PhotonicsGreen, fontSize = 10.sp)
+
+                Text("Update Pipeline Stage:", color = NeutralTextMuted, fontSize = 11.sp)
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(CrmPipelineStage.values()) { st ->
+                        val isCurrent = enquiry.pipelineStage == st
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(if (isCurrent) Color(st.colorCode) else QuantumNavyDark)
+                                .clickable { onUpdateStage(st) }
+                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(st.label, color = if (isCurrent) Color.Black else NeutralTextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AddEnquiryDialog(
+    onDismiss: () -> Unit,
+    onConfirm: (CustomerEnquiry) -> Unit
+) {
+    var name by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
+    var phone by remember { mutableStateOf("") }
+    var postcode by remember { mutableStateOf("4068") }
+    var category by remember { mutableStateOf("Fibre / Internet") }
+    var currentProvider by remember { mutableStateOf("Legacy Telco") }
+    var budgetText by remember { mutableStateOf("999") }
+    var requirements by remember { mutableStateOf("Dual-bonded failover (<4.2ms SLA)") }
+    var selectedOffer by remember { mutableStateOf("SwitchWAN™ 1000 Mbps Home Ultra Symmetrical") }
+    var leadSource by remember { mutableStateOf("Website Comparison") }
+    var consent by remember { mutableStateOf(true) }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Card(
+            modifier = Modifier.fillMaxWidth().padding(8.dp).testTag("add_enquiry_dialog"),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = QuantumNavySurface),
+            border = androidx.compose.foundation.BorderStroke(1.dp, ElectricCyan)
+        ) {
+            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Capture Customer Enquiry", color = NeutralTextWhite, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Customer Name *", fontSize = 12.sp) },
+                    modifier = Modifier.fillMaxWidth().testTag("input_enquiry_name"),
+                    singleLine = true
+                )
+
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = { email = it },
+                    label = { Text("Email Address *", fontSize = 12.sp) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true
+                )
+
+                OutlinedTextField(
+                    value = phone,
+                    onValueChange = { phone = it },
+                    label = { Text("Telephone Number", fontSize = 12.sp) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true
+                )
+
+                OutlinedTextField(
+                    value = requirements,
+                    onValueChange = { requirements = it },
+                    label = { Text("Customer Requirements", fontSize = 12.sp) },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true
+                )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Checkbox(checked = consent, onCheckedChange = { consent = it })
+                    Text("Customer consented to data processing & switching advisory", color = NeutralTextWhite, fontSize = 11.sp)
+                }
+
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
+                        Text("Cancel", color = NeutralTextMuted)
+                    }
+                    Button(
+                        onClick = {
+                            if (name.isNotBlank()) {
+                                onConfirm(
+                                    CustomerEnquiry(
+                                        customerName = name.trim(),
+                                        email = email.trim(),
+                                        phone = phone.trim(),
+                                        postcode = postcode.trim(),
+                                        serviceCategory = category.trim(),
+                                        currentProvider = currentProvider.trim(),
+                                        budgetZar = budgetText.toDoubleOrNull() ?: 0.0,
+                                        requirements = requirements.trim(),
+                                        selectedOfferTitle = selectedOffer.trim(),
+                                        leadSource = leadSource,
+                                        consentGiven = consent,
+                                        pipelineStage = CrmPipelineStage.NEW
+                                    )
+                                )
+                            }
+                        },
+                        modifier = Modifier.weight(1f).testTag("save_enquiry_button"),
+                        colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan)
+                    ) {
+                        Text("Save Lead", color = Color.Black, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+    }
+}

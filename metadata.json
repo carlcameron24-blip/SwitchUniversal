@@ -1,0 +1,6 @@
+{
+  "name": "Switch Universal",
+  "description": "Switch Universal Super Central Intelligence & 24/7 Operations Hub (af-south-1)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

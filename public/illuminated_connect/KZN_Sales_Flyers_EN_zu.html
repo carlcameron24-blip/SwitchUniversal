@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Illuminated-Connect KZN Print-Ready Sales Flyers (EN &amp; isiZulu)</title>
+  <style>
+    :root {
+      --navy: #050a18;
+      --surface: #0c1630;
+      --cyan: #00d4e5;
+      --gold: #f5b301;
+      --green: #10b981;
+      --ink: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #e2e8f0;
+      color: var(--ink);
+      padding: 20px;
+    }
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+    }
+    .toolbar button {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 10px 18px;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px;
+      background: #fff;
+      padding: 16mm;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 10px solid var(--navy);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #000;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--navy), #0b2248);
+      color: #fff;
+      padding: 24px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      margin: 10px 0 6px;
+      font-size: 30px;
+      line-height: 1.1;
+    }
+    .header p { margin: 0; color: #cbd5e1; font-size: 15px; }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .lang-box {
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .lang-box.zu { border-color: var(--cyan); background: #f0fdff; }
+    .lang-box h2 { margin: 0 0 8px; font-size: 18px; color: var(--navy); }
+    .lang-tag { font-size: 11px; font-weight: 800; color: #0e7490; text-transform: uppercase; }
+    ul { padding-left: 18px; margin: 8px 0 0; }
+    li { margin-bottom: 6px; font-size: 14px; line-height: 1.4; }
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .price-card {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      border: 2px solid var(--cyan);
+    }
+    .price-card .amount { font-size: 22px; font-weight: 900; color: var(--gold); margin: 4px 0; }
+    .price-card .label { font-size: 12px; font-weight: 700; color: #e2e8f0; }
+    .price-card .sub { font-size: 11px; color: #94a3b8; }
+    .cta {
+      background: var(--gold);
+      color: #000;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      text-align: center;
+      font-size: 16px;
+    }
+    .footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 10px;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; margin: 0; width: 100%; min-height: 297mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>Illuminated-Connect • KZN Print-Ready Flyers (A4 / A5)</strong> — English &amp; isiZulu</div>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <!-- FLYER 1: LOCAL SHOPS & SPAZAS -->
+  <section class="sheet">
+    <div>
+      <div class="header">
+        <span class="badge">Pilot Expression of Interest • Durban / KZN</span>
+        <h1>Turn Your Shop Into a Solar Wi-Fi &amp; Community Hub</h1>
+        <p>Guqula Isitolo Sakho Sibe Yisikhungo Se-Wi-Fi Yelanga &amp; Inzuzo • Mount Edgecombe • Blackburn • uMhlanga</p>
+      </div>
+
+      <div class="split">
+        <div class="lang-box">
+          <div class="lang-tag">English • For Local Shops &amp; Cafes</div>
+          <h2>Earn More Foot Traffic &amp; Hosting Share</h2>
+          <ul>
+            <li><strong>Solar Shop &amp; Cafe 250 — R499/mo</strong> (planned pilot tier).</li>
+            <li>Proposed <strong>55% Venue Host Revenue Share</strong> on qualifying node traffic.</li>
+            <li>Eligible for <strong>1.25% AetherPay Offline POS</strong> merchant rail concept (once authorised).</li>
+            <li>Solar-assisted backup concept helps keep customers connected during outages.</li>
+          </ul>
+        </div>
+        <div class="lang-box zu">
+          <div class="lang-tag">isiZulu • Izitolo Nezindawo Zokudla</div>
+          <h2>Khulisa Amakhasimende Nenzuzo Yakho</h2>
+          <ul>
+            <li><strong>Solar Shop &amp; Cafe 250 — R499/nyanga</strong> (uhlelo oluhlongozwayo).</li>
+            <li>Isabelo esihlongozwayo sika-<strong>55% kuMnini Wendawo</strong> enenzuzweni ye-node.</li>
+            <li>Lungela uhlelo lwe-<strong>1.25% AetherPay Offline POS</strong> (ngemva kokugunyazwa).</li>
+            <li>Inamandla elanga okusiza ukuqhubeka nokuxhumana ngesikhathi sokucisha kukagesi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="label">Host Venue Share</div>
+          <div class="amount">55%</div>
+          <div class="sub">Proposed Split</div>
+        </div>
+        <div class="price-card">
+          <div class="label">Shop &amp; Cafe 250</div>
+          <div class="amount">R499/mo</div>
+          <div class="sub">Conceptual Pilot</div>
+        </div>
+        <div class="price-card">
+          <div class="label">Retail OS Suite</div>
+          <div class="amount">R699/mo</div>
+          <div class="sub">Optional Add-On</div>
+        </div>
+      </div>
+
+      <div class="cta">Register Your Interest / Bhalisa Manje: +27 73 377 7093 • Mount Edgecombe / Durban</div>
+    </div>
+    <div class="footer">
+      <span>CONCEPTUAL PILOT MATERIAL — Subject to site approval, agreements &amp; regulatory clearance.</span>
+      <span>© 2026 Switch Universal Connect Integrated (Pty) Ltd</span>
+    </div>
+  </section>
+
+  <!-- FLYER 2: HOMEOWNERS -->
+  <section class="sheet">
+    <div>
+      <div class="header">
+        <span class="badge">Home &amp; Mobile Connectivity • KZN</span>
+        <h1>Fast, Solar-Backed Internet &amp; Offline Mobile TV</h1>
+        <p>I-Inthanethi Esheshayo Yelanga Ne-Mobile TV • Mount Edgecombe • Blackburn • Phoenix • Durban</p>
+      </div>
+
+      <div class="split">
+        <div class="lang-box">
+          <div class="lang-tag">English • For Homeowners &amp; Families</div>
+          <h2>Simple Plans Built for Everyday Life</h2>
+          <ul>
+            <li><strong>Solar Mobile Free — R0/mo:</strong> 50 Mbps swarm concept + 60 free local mins + offline Mobile TV.</li>
+            <li><strong>Solar Home 100 — R349/mo:</strong> 400 local mins for family connectivity.</li>
+            <li><strong>Solar Home 500 — R649/mo:</strong> 1,000 local mins + neighbor relay rewards concept.</li>
+            <li><strong>Solar Home 2 Gig — R1,199/mo:</strong> Unlimited local calls + NightCompute offset concept.</li>
+          </ul>
+        </div>
+        <div class="lang-box zu">
+          <div class="lang-tag">isiZulu • Imindeni Namakhaya</div>
+          <h2>Amapulani Alula Amakhaya Nemindeni</h2>
+          <ul>
+            <li><strong>Solar Mobile Free — R0/nyanga:</strong> 50 Mbps + imizuzu engu-60 yamahhala + i-TV engadingi i-data.</li>
+            <li><strong>Solar Home 100 — R349/nyanga:</strong> Imizuzu engu-400 yezingcingo zasekhaya.</li>
+            <li><strong>Solar Home 500 — R649/nyanga:</strong> Imizuzu engu-1,000 + imivuzo yokuxhuma omakhelwane.</li>
+            <li><strong>Solar Home 2 Gig — R1,199/nyanga:</strong> Izingcingo zasekhaya ezingapheli.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="label">Solar Mobile Free</div>
+          <div class="amount">R0/mo</div>
+          <div class="sub">50 Mbps Swarm Concept</div>
+        </div>
+        <div class="price-card">
+          <div class="label">Solar Home 100</div>
+          <div class="amount">R349/mo</div>
+          <div class="sub">400 Local Mins</div>
+        </div>
+        <div class="price-card">
+          <div class="label">Solar Home 500</div>
+          <div class="amount">R649/mo</div>
+          <div class="sub">1,000 Local Mins</div>
+        </div>
+      </div>
+
+      <div class="cta">Check Coverage / Hlola Ukufinyelela: +27 73 377 7093 • USSD Concept: *120*789#</div>
+    </div>
+    <div class="footer">
+      <span>CONCEPTUAL PILOT MATERIAL — Availability &amp; terms confirmed prior to activation.</span>
+      <span>© 2026 Switch Universal Connect Integrated (Pty) Ltd</span>
+    </div>
+  </section>
+
+  <!-- FLYER 3: JOB SEEKERS & INSTALLERS -->
+  <section class="sheet">
+    <div>
+      <div class="header">
+        <span class="badge">Youth Opportunities &amp; Skills • KZN</span>
+        <h1>Build Your Career in AI-BPO &amp; Solar Connectivity</h1>
+        <p>Yakha Ikusasa Lakho Kwezobuchwepheshe Be-AI Nokufaka Amandla Elanga • Durban / KZN</p>
+      </div>
+
+      <div class="split">
+        <div class="lang-box">
+          <div class="lang-tag">English • Job Seekers &amp; Installers</div>
+          <h2>Join Our Pilot Talent Pool</h2>
+          <ul>
+            <li><strong>Remote BPO Closers &amp; Support:</strong> Work alongside 60 AI specialist workflows with human mentorship.</li>
+            <li><strong>Certified Local Installers:</strong> Proposed <strong>10% lifetime trailing royalty</strong> on maintained sites.</li>
+            <li><strong>Active Mesh Couriers:</strong> Proposed <strong>15% relay share</strong> (500MB+/mo active policy).</li>
+            <li><strong>Workforce Perk (Planned):</strong> Free 24/7 local &amp; international calling for active team members.</li>
+          </ul>
+        </div>
+        <div class="lang-box zu">
+          <div class="lang-tag">isiZulu • Abafuna Imisebenzi Nabafaki</div>
+          <h2>Joyina Ithimba Lethu Le-Pilot</h2>
+          <ul>
+            <li><strong>Abasebenzi Be-BPO:</strong> Sebenzisana nezinhlelo ze-AI ezingu-60 ngokuqeqeshwa.</li>
+            <li><strong>Abafaki Abaqeqeshiwe:</strong> Uhlelo oluhlongozwayo lwe-<strong>10% inzuzo eqhubekayo</strong>.</li>
+            <li><strong>Abathwali Be-Mesh:</strong> Isabelo esihlongozwayo sika-<strong>15%</strong> (500MB+/nyanga).</li>
+            <li><strong>Umhlomulo Wabasebenzi:</strong> Izingcingo zamahhala 24/7 kumalungu asebenzayo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="label">Installer Royalty</div>
+          <div class="amount">10%</div>
+          <div class="sub">Proposed Trailing Share</div>
+        </div>
+        <div class="price-card">
+          <div class="label">Mesh Courier</div>
+          <div class="amount">15%</div>
+          <div class="sub">500MB+/mo Active Rule</div>
+        </div>
+        <div class="price-card">
+          <div class="label">BPO AI + Human</div>
+          <div class="amount">60 Bots</div>
+          <div class="sub">6 Specialist Squads</div>
+        </div>
+      </div>
+
+      <div class="cta">Submit Interest / Thumela Imininingwane: +27 73 377 7093 • Blackburn / Mount Edgecombe</div>
+    </div>
+    <div class="footer">
+      <span>EXPRESSION OF INTEREST — Equal opportunity recruitment; roles open upon pilot funding confirmation.</span>
+      <span>© 2026 Switch Universal Connect Integrated (Pty) Ltd</span>
+    </div>
+  </section>
+</body>
+</html>

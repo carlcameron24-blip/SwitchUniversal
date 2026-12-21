@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "OperationalLog": {
+      "title": "Operational Log",
+      "description": "System operational telemetry log synchronized across devices for Switch Universal network events.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The authenticated Google user UID who recorded the log."
+        },
+        "eventType": {
+          "type": "string",
+          "description": "Category of operational telemetry event (SPEED_BENCHMARK, CIRCUIT_FAILOVER, ESIM_ACTIVATION, HARDWARE_SCAN, VOUCHER_REDEMPTION, USSD_SESSION, NOC_ALERT)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short human-readable summary of the log event."
+        },
+        "details": {
+          "type": "string",
+          "description": "Detailed payload or diagnostic information for the event."
+        },
+        "nodeLocation": {
+          "type": "string",
+          "description": "POP or node location (e.g., Mount Edgecombe Central NOC, Phoenix POP, uMhlanga Gateway)."
+        },
+        "metricValue": {
+          "type": "number",
+          "description": "Numerical measurement metric (e.g. latency in ms, speed in Mbps, voucher amount in ZAR)."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["INFO", "SUCCESS", "WARNING", "CRITICAL"],
+          "description": "Log severity tier."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the log was committed. Must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "eventType", "title", "details", "nodeLocation", "severity", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/operational_logs/{logId}": {
+      "schema": "OperationalLog",
+      "description": "User-scoped operational logs collection synchronized in real time across devices."
+    }
+  }
+}

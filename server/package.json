@@ -1,0 +1,35 @@
+{
+  "name": "switch-universal-core-backend",
+  "version": "2.0.0",
+  "description": "Switch Universal CORE — International AI Comparison, Marketplace & Customer Acquisition Platform API",
+  "main": "dist/server.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "switch-universal",
+    "fastify",
+    "postgresql",
+    "crm",
+    "marketplace",
+    "telecommunications"
+  ],
+  "author": "Switch Universal Connect Integrated (Pty) Ltd",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/sensible": "^6.0.8",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "@google/genai": "^3.7.0",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

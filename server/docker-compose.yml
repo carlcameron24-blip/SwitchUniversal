@@ -1,0 +1,76 @@
+# ==============================================================================
+# SWITCH UNIVERSAL GROUP — DOCKER COMPOSE CONFIGURATION (v1.1.0)
+# Stack: PostgreSQL 17 Alpine + Redis 7 Alpine + Fastify API
+# © 2026 Switch Universal Connect Integrated (Pty) Ltd
+# Preferred Cloud Region: AWS af-south-1 (Cape Town)
+# ==============================================================================
+
+version: '3.8'
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: switch_universal_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: switch_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-SwitchCorePostgres2026Secure!}
+      POSTGRES_DB: switch_universal_core
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./src/db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U switch_admin -d switch_universal_core"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: switch_universal_redis
+    restart: always
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: switch_universal_api
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      HOST: 0.0.0.0
+      AWS_REGION: af-south-1
+      DATABASE_URL: postgres://switch_admin:${DB_PASSWORD:-SwitchCorePostgres2026Secure!}@db:5432/switch_universal_core
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:-switch_jwt_secret_live_2026_super_secure}
+      WEBHOOK_HMAC_SECRET: ${WEBHOOK_HMAC_SECRET:-switch_webhook_secret_live_2026}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      XAI_API_KEY: ${XAI_API_KEY}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+      MOONSHOT_API_KEY: ${MOONSHOT_API_KEY}
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:
+  redis_data:

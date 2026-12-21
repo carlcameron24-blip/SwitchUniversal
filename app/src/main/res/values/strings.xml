@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Switch Universal</string>
+    <string name="company_legal_notice">© 2026 Switch Universal Connect Integrated (Pty) Ltd</string>
+    <string name="hq_location">Headquartered in Mount Edgecombe / uMhlanga, KZN, South Africa (af-south-1)</string>
+    <string name="coverage_scope">Active deployment across Phoenix (4068), Newlands East, and 195 countries</string>
+    <string name="hotline_phone">+27 73 377 7093</string>
+    <string name="ussd_code">*120*789#</string>
+    <string name="support_email">support@switchuniversal.global</string>
+    <string name="customer_portal_app_name">Customer Portal</string>
+    <string name="aether_net_product_name">AETHER-NeT SUPER</string>
+    <string name="aether_net_tagline">Global VNO, Quad-Play Super-App &amp; 7-Continent Utility Orchestrator (v8)</string>
+</resources>

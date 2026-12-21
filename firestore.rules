@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Common security primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Operational Log validation helper
+    function isValidOperationalLog(data) {
+      return data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.eventType is string && data.eventType.size() > 0 && data.eventType.size() <= 64 &&
+             data.title is string && data.title.size() > 0 && data.title.size() <= 150 &&
+             data.details is string && data.details.size() <= 5000 &&
+             data.nodeLocation is string && data.nodeLocation.size() > 0 && data.nodeLocation.size() <= 128 &&
+             (!('metricValue' in data) || data.metricValue == null || data.metricValue is number) &&
+             (!('status' in data) || (data.status is string && data.status in ['Active', 'Pending', 'Resolved'])) &&
+             data.severity is string && (data.severity in ['INFO', 'SUCCESS', 'WARNING', 'CRITICAL']) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // User-scoped operational logs collection synchronized across devices
+    match /users/{userId}/operational_logs/{logId} {
+      allow get: if isOwner(userId) && isValidId(logId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(logId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'eventType', 'title', 'details', 'nodeLocation', 'severity', 'createdAt']) &&
+                       incoming().keys().hasOnly(['userId', 'eventType', 'title', 'details', 'nodeLocation', 'metricValue', 'severity', 'status', 'createdAt']) &&
+                       isValidOperationalLog(incoming());
+
+      // Audit fields remain immutable; owners may only transition workflow status
+      allow update: if isOwner(userId) &&
+                       isValidId(logId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['status']) &&
+                       incoming().status is string &&
+                       incoming().status in ['Active', 'Pending', 'Resolved'];
+
+      // Users can delete their own operational logs
+      allow delete: if isOwner(userId) && isValidId(logId);
+    }
+  }
+}

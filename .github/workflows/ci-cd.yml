@@ -1,0 +1,84 @@
+name: Switch Universal Group — CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, release/v1.1.0]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  test-and-verify:
+    name: Build, Lint & Automated Test Execution
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: 'server/package-lock.json'
+
+      - name: Install Server Dependencies
+        run: npm --prefix ./server ci
+
+      - name: Compile TypeScript
+        run: npm --prefix ./server run build
+
+      - name: Execute Fastify Test Suites (Node 22 native test runner)
+        run: npm --prefix ./server test
+
+      - name: Setup Java 17 for Android
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Run Android Robolectric Tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
+
+  deploy-af-south-1:
+    name: Build Container & Deploy to AWS af-south-1
+    needs: test-and-verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: af-south-1
+          role-to-assume: arn:aws:iam::618332703123:role/SwitchUniversalGitHubDeployerRole
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+        with:
+          region: af-south-1
+
+      - name: Build and Push Production Docker Image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REPOSITORY: switch-universal-core
+          IMAGE_TAG: v1.1.0-${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -t $ECR_REGISTRY/$ECR_REPOSITORY:latest ./server
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
+
+      - name: Deploy Amazon ECS Task Definition
+        run: |
+          aws ecs update-service --cluster switch-universal-cluster-production \
+            --service switch-universal-core-service \
+            --force-new-deployment \
+            --region af-south-1
