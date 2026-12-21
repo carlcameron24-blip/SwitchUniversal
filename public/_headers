@@ -1,0 +1,17 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/switch_universal_group_film.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=86400
+
+/illuminated_connect/*.json
+  Content-Type: application/json; charset=utf-8
+
+/illuminated_connect/*.sol
+  Content-Type: text/plain; charset=utf-8
+
+/illuminated_connect/*.md
+  Content-Type: text/markdown; charset=utf-8
