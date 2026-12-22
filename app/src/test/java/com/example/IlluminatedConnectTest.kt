@@ -27,11 +27,23 @@ class IlluminatedConnectTest {
     }
 
     @Test
-    fun `repository contains 12 OS engines, 4 BPO pods, 9 LiFi tiers, and 3 bundles`() {
+    fun `repository matches final blueprint pricing tiers with zero R0 subscriptions`() {
         assertEquals(12, IlluminatedConnectRepository.osEngines.size)
-        assertEquals(4, IlluminatedConnectRepository.bpoPods.size)
-        assertEquals(9, IlluminatedConnectRepository.solarLiFiTiers.size)
-        assertEquals(3, IlluminatedConnectRepository.osBundles.size)
+        assertEquals(5, IlluminatedConnectRepository.bpoPods.size)
+        assertEquals(4, IlluminatedConnectRepository.paidMeshAndSatTiers.size)
+        assertEquals(3, IlluminatedConnectRepository.commercialOmniTiers.size)
+        assertEquals(8, IlluminatedConnectRepository.supportedCurrencies.size)
+        assertEquals(3, IlluminatedConnectRepository.financialTrajectory.size)
+
+        val allTiers = IlluminatedConnectRepository.bpoPods +
+            IlluminatedConnectRepository.paidMeshAndSatTiers +
+            IlluminatedConnectRepository.commercialOmniTiers
+        allTiers.forEach { tier ->
+            assertTrue("Zero R0/free tier rule violated by ${tier.name}", !tier.zarPrice.startsWith("R0"))
+        }
+        (IlluminatedConnectRepository.paidMeshAndSatTiers + IlluminatedConnectRepository.commercialOmniTiers).forEach { tier ->
+            assertTrue("Expected hardware kit deposit on ${tier.name}", tier.depositLabel.isNotBlank())
+        }
     }
 
     @Test

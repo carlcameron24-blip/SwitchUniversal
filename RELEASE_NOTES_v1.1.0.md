@@ -69,15 +69,15 @@ Switch Universal Group CORE v1.1.0 represents the enterprise live integration an
 4. **Terraform IaC (AWS af-south-1)**: Production-ready infrastructure code for VPC, ECS Fargate, RDS PostgreSQL 17, ElastiCache Redis 7, S3 Backups, and Secrets Manager.
 5. **CI/CD Pipeline (`.github/workflows/ci-cd.yml`)**: Automated Node.js 22 backend build/test, Java 21 (Temurin) + Android SDK `platforms;android-36.1` / `build-tools;36.0.0` setup, Gradle caching (`gradle/actions/setup-gradle@v4`), executable `gradlew` safeguard with `--stacktrace`, Robolectric test execution, and AWS `af-south-1` ECS deployment on `main`.
 6. **Cloudflare Static Assets (`wrangler.jsonc` & `public/`)**: Static portal deployment configuration with SPA fallback, `.assetsignore`, security headers (`_headers`), brand logo, 1:45 HD MP4 Brand Film (`CONCEPTUAL PREVIEW`), and Illuminated-Connect v5/v6 blueprint artifacts.
-7. **Android Operations App Polish**: `drawable-nodpi` bitmap memory optimization, `48.dp` accessibility touch target enforcement, KTX `toUri()` updates, `AETHER-NeT SUPER` module, 1:45 HD MP4 Brand Film player with storyboard TTS fallback and zero-permission MP4 export, and Illuminated-Connect v5/v6 Blueprint tab (60 named AI specialists, tokenomics simulator, and downloadable blueprint files; conceptual/projection items clearly labelled).
+7. **Android Operations App Polish**: `drawable-nodpi` bitmap memory optimization, `48.dp` accessibility touch target enforcement, KTX `toUri()` updates, `AETHER-NeT SUPER` module, **Worldwide Lead Bots** launcher (POPIA/GDPR public portals only, pending-consent CRM import, n8n JSON export, live Gemini brief), 1:45 HD MP4 Brand Film player with storyboard TTS fallback and zero-permission MP4 export, and **Illuminated-Connect Final Blueprint** tab (Zero-R0 paid tiers with hardware kit deposits, 8 indicative currencies, 60 named AI specialists, tokenomics simulator, 3-year projection card, and downloadable blueprint files).
 
 ---
 
 ## 4. Verification & Testing
 
 - **Backend Test Suites (`npm --prefix ./server test`)**: **84 / 84 tests passing across 4 suites** (`aether_net_super.test.js`: 17, `api.test.js`: 20, `group_commercial.test.js`: 23, `v1_1_live_integration.test.js`: 24).
-- **Android Unit & Robolectric Tests (`./gradlew :app:testDebugUnitTest`)**: **43 / 43 tests passing across 8 suites** (`AetherAutopilotTest`: 7, `AetherNetSuperTest`: 6, `BrandFilmTest`: 3, `ExampleRobolectricTest`: 17, `ExampleUnitTest`: 1, `GlobalProspectsTest`: 2, `IlluminatedConnectTest`: 4, `MainActivityLaunchTest`: 3).
-- **Total Automated Tests**: **127 / 127 passing (0 failures, 0 skipped)**.
+- **Android Unit & Robolectric Tests (`./gradlew :app:testDebugUnitTest`)**: **47 / 47 tests passing across 9 suites** (`AetherAutopilotTest`: 7, `AetherNetSuperTest`: 6, `BrandFilmTest`: 3, `ExampleRobolectricTest`: 17, `ExampleUnitTest`: 1, `GlobalProspectsTest`: 2, `IlluminatedConnectTest`: 4, `LeadBotEngineTest`: 4, `MainActivityLaunchTest`: 3).
+- **Total Automated Tests**: **131 / 131 passing (0 failures, 0 skipped)**.
 - **Compilation**: Clean TypeScript build (`npm --prefix ./server run build`) and green Android Gradle unit-test build with zero lint errors.
 
 **© 2026 Switch Universal Connect Integrated (Pty) Ltd. All rights reserved.**

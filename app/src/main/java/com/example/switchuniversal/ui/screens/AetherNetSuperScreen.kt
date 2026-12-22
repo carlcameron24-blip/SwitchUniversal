@@ -64,6 +64,7 @@ fun AetherNetSuperScreen(
     var prospects by remember { mutableStateOf(com.example.switchuniversal.data.repository.GlobalProspectRepository.initialProspects) }
     var selectedProspectRegion by remember { mutableStateOf("All") }
     var showAddProspectDialog by remember { mutableStateOf(false) }
+    var showLeadBotsDialog by remember { mutableStateOf(false) }
 
     val filteredProspects = remember(prospects, selectedProspectRegion) {
         if (selectedProspectRegion == "All") prospects
@@ -401,7 +402,8 @@ fun AetherNetSuperScreen(
                             },
                             selectedRegion = selectedProspectRegion,
                             onSelectRegion = { selectedProspectRegion = it },
-                            onOpenAddDialog = { showAddProspectDialog = true }
+                            onOpenAddDialog = { showAddProspectDialog = true },
+                            onOpenLeadBots = { showLeadBotsDialog = true }
                         )
                     }
                     items(filteredProspects, key = { it.id }) { prospect ->
@@ -866,6 +868,26 @@ fun AetherNetSuperScreen(
                 bannerMsg = "Added official corporate portal ${newProspect.organization} (${newProspect.country})."
             },
             onDismiss = { showAddProspectDialog = false }
+        )
+    }
+
+    if (showLeadBotsDialog) {
+        LeadBotLauncherDialog(
+            existingOrganizationNames = prospects.map { it.organization }.toSet(),
+            existingWebsites = prospects.map { it.officialWebsite }.toSet(),
+            onAddSingleLead = { draft ->
+                val p = com.example.switchuniversal.data.repository.LeadBotEngine.toGlobalCorporateProspect(draft)
+                prospects = listOf(p) + prospects
+                bannerMsg = "${draft.assignedBot} added ${p.organization} (Uncontacted — public portal)."
+            },
+            onAddAllLeads = { drafts ->
+                val newOnes = drafts.map {
+                    com.example.switchuniversal.data.repository.LeadBotEngine.toGlobalCorporateProspect(it)
+                }
+                prospects = newOnes + prospects
+                bannerMsg = "Bots added ${newOnes.size} verified corporate portals across selected region."
+            },
+            onDismiss = { showLeadBotsDialog = false }
         )
     }
 }

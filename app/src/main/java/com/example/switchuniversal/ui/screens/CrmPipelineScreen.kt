@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.example.switchuniversal.data.model.CrmPipelineStage
 import com.example.switchuniversal.data.model.CustomerEnquiry
+import com.example.switchuniversal.data.repository.LeadBotEngine
 import com.example.switchuniversal.ui.components.GovernanceFooterNotice
 import com.example.ui.theme.*
 
@@ -44,6 +45,7 @@ fun CrmPipelineScreen(
     var searchQuery by remember { mutableStateOf("") }
     var selectedStageFilter by remember { mutableStateOf("ALL") }
     var isAddEnquiryOpen by remember { mutableStateOf(false) }
+    var isLeadBotsOpen by remember { mutableStateOf(false) }
     var selectedEnquiryDetail by remember { mutableStateOf<CustomerEnquiry?>(null) }
 
     val filteredEnquiries = remember(enquiries, searchQuery, selectedStageFilter) {
@@ -101,18 +103,36 @@ fun CrmPipelineScreen(
                             )
                         }
 
-                        // Export CSV Button
-                        OutlinedButton(
-                            onClick = {
-                                val csv = onExportCsv(filteredEnquiries)
-                                Toast.makeText(context, "Exported ${filteredEnquiries.size} leads to CSV (Ready for download)", Toast.LENGTH_SHORT).show()
-                            },
-                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-                            modifier = Modifier.height(28.dp).testTag("crm_export_csv_button")
-                        ) {
-                            Icon(Icons.Default.FileDownload, contentDescription = "Export", tint = ElectricCyan, modifier = Modifier.size(14.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text("Export CSV", fontSize = 10.sp, color = ElectricCyan)
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            // Worldwide Lead Bots Button
+                            Button(
+                                onClick = { isLeadBotsOpen = true },
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = Color.Black),
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .testTag("crm_lead_bots_button")
+                            ) {
+                                Icon(Icons.Default.SmartToy, contentDescription = "Launch Worldwide Lead Bots", tint = Color.Black, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(4.dp))
+                                Text("Lead Bots", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            }
+
+                            // Export CSV Button
+                            OutlinedButton(
+                                onClick = {
+                                    onExportCsv(filteredEnquiries)
+                                    Toast.makeText(context, "Exported ${filteredEnquiries.size} leads to CSV (Ready for download)", Toast.LENGTH_SHORT).show()
+                                },
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .testTag("crm_export_csv_button")
+                            ) {
+                                Icon(Icons.Default.FileDownload, contentDescription = "Export CSV", tint = ElectricCyan, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(4.dp))
+                                Text("CSV", fontSize = 10.sp, color = ElectricCyan)
+                            }
                         }
                     }
 
@@ -246,6 +266,23 @@ fun CrmPipelineScreen(
             }
         )
     }
+
+    // Worldwide AI Lead Bots Dialog
+    if (isLeadBotsOpen) {
+        LeadBotLauncherDialog(
+            existingOrganizationNames = enquiries.map { it.customerName }.toSet(),
+            existingWebsites = emptySet(),
+            onAddSingleLead = { draft ->
+                onAddEnquiry(LeadBotEngine.toCustomerEnquiry(draft))
+            },
+            onAddAllLeads = { drafts ->
+                drafts.forEach { draft ->
+                    onAddEnquiry(LeadBotEngine.toCustomerEnquiry(draft))
+                }
+            },
+            onDismiss = { isLeadBotsOpen = false }
+        )
+    }
 }
 
 @Composable
@@ -339,6 +376,9 @@ private fun CustomerEnquiryCard(
                     if (enquiry.consentGiven) {
                         Icon(Icons.Default.VerifiedUser, contentDescription = "Consent", tint = PhotonicsGreen, modifier = Modifier.size(12.dp))
                         Text("Consent Logged", color = PhotonicsGreen, fontSize = 9.sp)
+                    } else {
+                        Icon(Icons.Default.Schedule, contentDescription = "Consent Pending", tint = QuantumGold, modifier = Modifier.size(12.dp))
+                        Text("Consent Pending", color = QuantumGold, fontSize = 9.sp)
                     }
                     Text("• Source: ${enquiry.leadSource}", color = NeutralTextMuted, fontSize = 9.sp)
                 }

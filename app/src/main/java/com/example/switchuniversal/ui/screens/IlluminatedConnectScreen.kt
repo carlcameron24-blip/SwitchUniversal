@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.switchuniversal.data.repository.IlluminatedConnectRepository
+import com.example.switchuniversal.data.repository.IlluminatedCurrency
 import com.example.switchuniversal.data.repository.IlluminatedPricingTier
 import com.example.switchuniversal.ui.components.GovernanceFooterNotice
 import com.example.switchuniversal.ui.components.SwitchBrandLogoBadge
@@ -91,7 +92,7 @@ fun IlluminatedConnectScreen(
                             letterSpacing = 0.7.sp
                         )
                         Text(
-                            text = "Blueprint v5/v6 • 60 AI Specialists • 12 OS Engines",
+                            text = "${IlluminatedConnectRepository.BLUEPRINT_VERSION} • Zero-R0 Paid Model • 60 AI Bots",
                             color = ElectricCyan,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold
@@ -151,6 +152,8 @@ fun IlluminatedConnectScreen(
 
 @Composable
 private fun IlluminatedPricingTab() {
+    var selectedCurrency by remember { mutableStateOf(IlluminatedConnectRepository.supportedCurrencies.first()) }
+
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -164,26 +167,135 @@ private fun IlluminatedPricingTab() {
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("CONTEXT & FOUNDER CAPEX RULE", color = QuantumGold, fontSize = 10.sp, fontWeight = FontWeight.Black, letterSpacing = 0.8.sp)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("CONTEXT & FOUNDER CAPEX RULE", color = QuantumGold, fontSize = 10.sp, fontWeight = FontWeight.Black, letterSpacing = 0.8.sp)
+                        Surface(
+                            color = AlertRed.copy(alpha = 0.16f),
+                            border = BorderStroke(1.dp, AlertRed.copy(alpha = 0.6f)),
+                            shape = RoundedCornerShape(6.dp)
+                        ) {
+                            Text(
+                                text = "ZERO R0 TIERS",
+                                color = AlertRed,
+                                fontSize = 8.sp,
+                                fontWeight = FontWeight.Black,
+                                fontFamily = FontFamily.Monospace,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
                     Text(IlluminatedConnectRepository.CONTEXT_ANCHOR, color = NeutralTextWhite, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text(IlluminatedConnectRepository.BRAND_POSITIONING, color = ElectricCyan, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
                     Text(IlluminatedConnectRepository.FOUNDER_CAPEX_RULE, color = NeutralTextMuted, fontSize = 11.sp, lineHeight = 16.sp)
+                    Text(IlluminatedConnectRepository.MONETIZATION_RULE, color = QuantumGold, fontSize = 10.sp, fontWeight = FontWeight.Bold, lineHeight = 14.sp)
                     HorizontalDivider(color = QuantumNavyBorder, modifier = Modifier.padding(vertical = 4.dp))
-                    Text("WORKFORCE PERK (PLANNED POLICY)", color = PhotonicsGreen, fontSize = 9.sp, fontWeight = FontWeight.Black)
-                    Text(IlluminatedConnectRepository.WORKFORCE_PERK, color = NeutralTextWhite.copy(alpha = 0.9f), fontSize = 11.sp, lineHeight = 15.sp)
+                    Text("CREDIBILITY & COMPLIANCE (PLANNED TARGETS)", color = ElectricCyan, fontSize = 9.sp, fontWeight = FontWeight.Black)
+                    Text(IlluminatedConnectRepository.CREDIBILITY_AND_COMPLIANCE, color = NeutralTextMuted, fontSize = 10.sp, lineHeight = 14.sp)
+                    HorizontalDivider(color = QuantumNavyBorder, modifier = Modifier.padding(vertical = 4.dp))
+                    Text("WORKFORCE & TECH BOUNTY POLICY (BLUEPRINT)", color = PhotonicsGreen, fontSize = 9.sp, fontWeight = FontWeight.Black)
+                    Text(IlluminatedConnectRepository.WORKFORCE_PERK, color = NeutralTextWhite.copy(alpha = 0.9f), fontSize = 10.sp, lineHeight = 14.sp)
                 }
             }
         }
 
-        item { SectionHeading("BPO Pods (AI-First + Human Escalation)", ElectricCyan) }
-        items(IlluminatedConnectRepository.bpoPods, key = { it.id }) { PricingRowCard(it, ElectricCyan) }
+        // Multi-Currency Selector (ESTIMATE indicative FX)
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("PREVIEW CURRENCY (INDICATIVE ESTIMATE)", color = ElectricCyan, fontSize = 9.sp, fontWeight = FontWeight.Black, letterSpacing = 0.8.sp)
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(IlluminatedConnectRepository.supportedCurrencies, key = { it.code }) { cur ->
+                        val active = cur.code == selectedCurrency.code
+                        FilterChip(
+                            selected = active,
+                            onClick = { selectedCurrency = cur },
+                            label = { Text(cur.code, fontSize = 10.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = ElectricCyan,
+                                selectedLabelColor = Color.Black,
+                                containerColor = QuantumNavyCard,
+                                labelColor = NeutralTextMuted
+                            ),
+                            modifier = Modifier.testTag("illuminated_currency_${cur.code}")
+                        )
+                    }
+                }
+            }
+        }
 
-        item { SectionHeading("Solar Li-Fi Internet & Mobile (9 Tiers)", PhotonicsGreen) }
-        items(IlluminatedConnectRepository.solarLiFiTiers, key = { it.id }) { PricingRowCard(it, PhotonicsGreen) }
+        item { SectionHeading("Global AI + Human BPO Pods (60s Cloud Activation)", ElectricCyan) }
+        items(IlluminatedConnectRepository.bpoPods, key = { it.id }) { PricingRowCard(it, ElectricCyan, selectedCurrency) }
 
-        item { SectionHeading("Illuminated-OS Software Bundles", QuantumGold) }
-        items(IlluminatedConnectRepository.osBundles, key = { it.id }) { PricingRowCard(it, QuantumGold) }
+        item { SectionHeading("Paid Mesh, Satellite Datacast & PtP Bridges", PhotonicsGreen) }
+        items(IlluminatedConnectRepository.paidMeshAndSatTiers, key = { it.id }) { PricingRowCard(it, PhotonicsGreen, selectedCurrency) }
+
+        item { SectionHeading("Commercial, Tesla-Resonant & Industrial Omni-Medium", QuantumGold) }
+        items(IlluminatedConnectRepository.commercialOmniTiers, key = { it.id }) { PricingRowCard(it, QuantumGold, selectedCurrency) }
+
+        item { FinancialTrajectoryCard() }
 
         item { GovernanceFooterNotice() }
+    }
+}
+
+@Composable
+private fun FinancialTrajectoryCard() {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = QuantumNavySurface.copy(alpha = 0.9f)),
+        border = BorderStroke(1.dp, QuantumGold.copy(alpha = 0.55f)),
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("illuminated_trajectory_card")
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("3-YEAR FINANCIAL TRAJECTORY", color = QuantumGold, fontSize = 10.sp, fontWeight = FontWeight.Black, letterSpacing = 0.8.sp)
+                Surface(
+                    color = QuantumGold.copy(alpha = 0.16f),
+                    border = BorderStroke(1.dp, QuantumGold.copy(alpha = 0.6f)),
+                    shape = RoundedCornerShape(6.dp)
+                ) {
+                    Text(
+                        text = "PROJECTION",
+                        color = QuantumGold,
+                        fontSize = 8.sp,
+                        fontWeight = FontWeight.Black,
+                        fontFamily = FontFamily.Monospace,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    )
+                }
+            }
+            Text(
+                text = "Forward blueprint projections only — NOT actual cleared revenue (live posted revenue remains R0.00 until customer receipts clear).",
+                color = NeutralTextMuted,
+                fontSize = 10.sp,
+                lineHeight = 14.sp
+            )
+            IlluminatedConnectRepository.financialTrajectory.forEach { yr ->
+                Surface(
+                    color = QuantumNavyDark.copy(alpha = 0.8f),
+                    border = BorderStroke(1.dp, QuantumNavyBorder),
+                    shape = RoundedCornerShape(8.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text(yr.yearLabel, color = ElectricCyan, fontSize = 12.sp, fontWeight = FontWeight.Black)
+                            Text("${yr.grossLabel} / ${yr.netLabel}", color = PhotonicsGreen, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+                        }
+                        Text(yr.note, color = NeutralTextMuted, fontSize = 10.sp)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -448,7 +560,23 @@ private fun SectionHeading(text: String, color: Color) {
 }
 
 @Composable
-private fun PricingRowCard(tier: IlluminatedPricingTier, accent: Color) {
+private fun PricingRowCard(
+    tier: IlluminatedPricingTier,
+    accent: Color,
+    currency: IlluminatedCurrency
+) {
+    val convertedHint = if (currency.code == "ZAR" || tier.monthlyZarApprox <= 0.0) {
+        tier.usdHint
+    } else if (tier.id == "ic_quantum_enterprise") {
+        val lo = tier.monthlyZarApprox * currency.zarToUnitRate
+        val hi = 89999.0 * currency.zarToUnitRate
+        "~${currency.symbol}${String.format(Locale.US, "%,.0f", lo)}–${currency.symbol}${String.format(Locale.US, "%,.0f", hi)}/mo EST"
+    } else {
+        val converted = tier.monthlyZarApprox * currency.zarToUnitRate
+        val pattern = if (converted < 25.0) "%.2f" else "%,.0f"
+        "~${currency.symbol}${String.format(Locale.US, pattern, converted)}/mo EST"
+    }
+
     Card(
         colors = CardDefaults.cardColors(containerColor = QuantumNavySurface.copy(alpha = 0.9f)),
         border = BorderStroke(1.dp, accent.copy(alpha = 0.35f)),
@@ -460,9 +588,44 @@ private fun PricingRowCard(tier: IlluminatedPricingTier, accent: Color) {
                 Text(tier.name, color = NeutralTextWhite, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 Text(tier.zarPrice, color = accent, fontSize = 13.sp, fontWeight = FontWeight.Black, fontFamily = FontFamily.Monospace)
             }
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(tier.highlight, color = QuantumGold, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
-                Text(tier.usdHint, color = NeutralTextSubtle, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text(tier.highlight, color = QuantumGold, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                Text(convertedHint, color = NeutralTextSubtle, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+            }
+            if (tier.depositLabel.isNotBlank() || tier.isConceptualRd) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (tier.depositLabel.isNotBlank()) {
+                        Surface(
+                            color = PhotonicsGreen.copy(alpha = 0.14f),
+                            border = BorderStroke(1.dp, PhotonicsGreen.copy(alpha = 0.5f)),
+                            shape = RoundedCornerShape(5.dp)
+                        ) {
+                            Text(
+                                text = "KIT: ${tier.depositLabel}",
+                                color = PhotonicsGreen,
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                    if (tier.isConceptualRd) {
+                        Surface(
+                            color = QuantumGold.copy(alpha = 0.14f),
+                            border = BorderStroke(1.dp, QuantumGold.copy(alpha = 0.5f)),
+                            shape = RoundedCornerShape(5.dp)
+                        ) {
+                            Text(
+                                text = "CONCEPTUAL R&D",
+                                color = QuantumGold,
+                                fontSize = 8.sp,
+                                fontWeight = FontWeight.Black,
+                                fontFamily = FontFamily.Monospace,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                }
             }
             Text(tier.details, color = NeutralTextMuted, fontSize = 11.sp, lineHeight = 15.sp)
         }

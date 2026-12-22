@@ -8,6 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.AddBusiness
+import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -38,7 +39,8 @@ fun AetherProspectsHeaderCard(
     appliedCount: Int,
     selectedRegion: String,
     onSelectRegion: (String) -> Unit,
-    onOpenAddDialog: () -> Unit
+    onOpenAddDialog: () -> Unit,
+    onOpenLeadBots: () -> Unit = {}
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Surface(
@@ -65,17 +67,32 @@ fun AetherProspectsHeaderCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text("FILTER BY REGION", color = ElectricCyan, fontSize = 10.sp, fontWeight = FontWeight.Black)
-            OutlinedButton(
-                onClick = onOpenAddDialog,
-                border = BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.6f)),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = ElectricCyan),
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag("prospect_add_btn")
-            ) {
-                Icon(Icons.Default.AddBusiness, contentDescription = "Add partner portal", modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(4.dp))
-                Text("Add Portal", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Button(
+                    onClick = onOpenLeadBots,
+                    colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = Color.Black),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("prospect_run_bots_btn")
+                ) {
+                    Icon(Icons.Default.SmartToy, contentDescription = "Run Lead Bots", modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Run Bots", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                }
+                OutlinedButton(
+                    onClick = onOpenAddDialog,
+                    border = BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.6f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = ElectricCyan),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("prospect_add_btn")
+                ) {
+                    Icon(Icons.Default.AddBusiness, contentDescription = "Add partner portal", modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Add Portal", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                }
             }
         }
 

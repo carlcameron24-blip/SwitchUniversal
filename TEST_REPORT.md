@@ -25,10 +25,11 @@
 | **`ExampleUnitTest`** (Android) | 1 | 1 | 0 | 0 |
 | **`GlobalProspectsTest`** (Android) | 2 | 2 | 0 | 0 |
 | **`IlluminatedConnectTest`** (Android) | 4 | 4 | 0 | 0 |
+| **`LeadBotEngineTest`** (Android) | 4 | 4 | 0 | 0 |
 | **`MainActivityLaunchTest`** (Android) | 3 | 3 | 0 | 0 |
-| **TOTAL** | **127** | **127** | **0** | **0** |
+| **TOTAL** | **131** | **131** | **0** | **0** |
 
-**Pass Rate:** **100% (127 / 127 Tests Green — 84 Backend + 43 Android)**
+**Pass Rate:** **100% (131 / 131 Tests Green — 84 Backend + 47 Android)**
 
 ---
 
@@ -89,14 +90,15 @@
 ### Suite 4: `test/aether_net_super.test.js` (AETHER-NeT SUPER v6 API — 17 tests)
 - Standalone group product API contracts, diagnostics, topology metadata, and governance attribution checks.
 
-### Suites 5–12: Android JVM & Robolectric Testing (43 tests)
+### Suites 5–13: Android JVM & Robolectric Testing (47 tests)
 - **`AetherAutopilotTest`** (7 tests): Autopilot logic and safety/state transitions.
 - **`AetherNetSuperTest`** (6 tests): AETHER-NeT SUPER model and repository checks.
 - **`BrandFilmTest`** (3 tests): Whole-group 1:45 HD MP4 Brand Film metadata and storyboard scenes.
 - **`ExampleRobolectricTest`** (17 tests): Room database initialization, operational logs, store catalog, worldwide roaming models, 6 operating companies, and Compose rendering.
 - **`ExampleUnitTest`** (1 test): Core JVM unit sanity check.
 - **`GlobalProspectsTest`** (2 tests): Global prospect filtering and integrity checks.
-- **`IlluminatedConnectTest`** (4 tests): 60 unique AI specialists across 6 squads, 12 OS engines, 4 BPO pods, 9 Solar Li-Fi tiers, 3 bundles, 100% tokenomics split, and n8n orchestrator JSON parity.
+- **`IlluminatedConnectTest`** (4 tests): 60 unique AI specialists across 6 squads, Final Blueprint Zero-R0 paid tiers (5 BPO pods, 4 Mesh/Sat/PtP, 3 Commercial/Tesla/Quantum), 8 currencies, 3-year projection, 100% tokenomics split, and n8n orchestrator JSON parity.
+- **`LeadBotEngineTest`** (4 tests): Worldwide public corporate portal coverage, named specialist assignment, deduplication, pending-consent CRM conversion, and n8n JSON export.
 - **`MainActivityLaunchTest`** (3 tests): Launch verification across all 12 tabs and `CustomerPortalActivity`.
 
 ---
