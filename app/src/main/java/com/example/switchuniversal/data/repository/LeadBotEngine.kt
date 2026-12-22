@@ -544,6 +544,7 @@ object LeadBotEngine {
     fun buildGeminiOutreachPrompt(region: String, squadNumber: Int, leads: List<GlobalLeadDraft>): String {
         val squad = IlluminatedConnectRepository.squads.firstOrNull { it.squadNumber == squadNumber }
             ?: IlluminatedConnectRepository.squads.first()
+        val policy = SovereignComplianceCatalog.resolvePolicyForRegion(region)
         val orgList = if (leads.isEmpty()) {
             "global telecom, wholesale fibre, eSIM, retail POS, and edge partners"
         } else {
@@ -551,14 +552,17 @@ object LeadBotEngine {
         }
         return """
             Draft a concise, practical B2B worldwide lead outreach playbook for Switch Universal Group (© 2026 Switch Universal Connect Integrated (Pty) Ltd).
-            - Target Region: $region
+            - Target Region: $region (Policy: ${policy.code} • ${policy.privacyLaw})
+            - Telecom / AI Rule: ${policy.telecomLaw}
+            - Required Localized AI Disclosure: "${policy.aiDisclosure}"
+            - Target Payment Rail: ${policy.paymentRail}
             - Assigned AI Squad: Squad ${squad.squadNumber} (${squad.title} — ${squad.focus})
             - Matched Official Partner Portals: $orgList
 
             Rules:
-            1. Keep outreach strictly POPIA & GDPR compliant (apply through official public partner portals; no scraped personal emails or spam).
+            1. Keep outreach strictly compliant with ${policy.privacyLaw} & ${policy.telecomLaw} (official public partner portals only; zero scraped personal emails or spam; honor opt-out words: ${SovereignComplianceCatalog.optOutWords.joinToString(", ")}).
             2. Do NOT fabricate customer counts, live revenue, signed deals, or fake email addresses/phone numbers.
-            3. Include: (a) 3-line official portal application pitch, (b) 4 qualification questions, and (c) recommended next steps for each assigned bot before human sign-off.
+            3. Include: (a) 3-line official portal application pitch with required AI disclosure, (b) 4 qualification questions, and (c) recommended next steps for each assigned bot before human sign-off.
         """.trimIndent()
     }
 
@@ -570,11 +574,16 @@ object LeadBotEngine {
             .replace("\n", "\\n")
 
         val itemsJson = batch.leads.joinToString(",\n") { d ->
+            val p = SovereignComplianceCatalog.resolvePolicyForRegion(d.region)
             """    {
       "id": "${esc(d.id)}",
       "organization": "${esc(d.organization)}",
       "country": "${esc(d.country)}",
       "region": "${esc(d.region)}",
+      "policyCode": "${esc(p.code)}",
+      "privacyLaw": "${esc(p.privacyLaw)}",
+      "aiDisclosure": "${esc(p.aiDisclosure)}",
+      "paymentRail": "${esc(p.paymentRail)}",
       "category": "${esc(d.category)}",
       "officialWebsite": "${esc(d.officialWebsite)}",
       "assignedBot": "${esc(d.assignedBot)}",
@@ -586,14 +595,18 @@ object LeadBotEngine {
     }"""
         }
 
+        val batchPolicy = SovereignComplianceCatalog.resolvePolicyForRegion(batch.region)
         return """{
-  "schema": "switch-universal-lead-bot-batch/v1",
+  "schema": "switch-universal-lead-bot-batch/v2",
   "attribution": "${IlluminatedConnectRepository.COPYRIGHT_LINE}",
   "batchId": "${esc(batch.batchId)}",
   "region": "${esc(batch.region)}",
+  "policyCode": "${esc(batchPolicy.code)}",
+  "privacyLaw": "${esc(batchPolicy.privacyLaw)}",
   "squad": "Squad ${batch.squadNumber} — ${esc(batch.squadTitle)}",
   "generatedAt": "${esc(batch.generatedAtLabel)}",
   "compliance": "POPIA_GDPR_PUBLIC_PORTALS_ONLY_NO_PERSONAL_DATA_SCRAPED",
+  "optOutWords": [${SovereignComplianceCatalog.optOutWords.joinToString(", ") { "\"${esc(it)}\"" }}],
   "leadCount": ${batch.leads.size},
   "skippedDuplicates": ${batch.skippedDuplicates},
   "leads": [

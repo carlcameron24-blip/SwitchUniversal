@@ -15,7 +15,8 @@ export type GroupSubsidiaryCode =
   | 'SWITCH_WEALTH'
   | 'SWITCH_VOYAGE_INSURE'
   | 'SWITCH_RESEARCH'
-  | 'AETHER_NET_SUPER';
+  | 'AETHER_NET_SUPER'
+  | 'ILLUMINATED_CONNECT';
 
 export type FinancialMetricType = 'ACTUAL' | 'ESTIMATE' | 'PROJECTION';
 

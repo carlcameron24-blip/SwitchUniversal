@@ -25,6 +25,7 @@ import { wealthRoutes } from './routes/wealth.js';
 import { voyageRoutes } from './routes/voyage.js';
 import { groupRoutes } from './routes/group.js';
 import { aetherNetRoutes } from './routes/aetherNet.js';
+import { sovereignV6Routes } from './routes/sovereignV6.js';
 
 export async function buildServer(): Promise<FastifyInstance> {
   const server = Fastify({
@@ -44,7 +45,7 @@ export async function buildServer(): Promise<FastifyInstance> {
       info: {
         title: 'Switch Universal Group — CORE API Platform',
         description:
-          'Commercial multi-tenant API serving Switch Universal Core, Switch Care BPO, SwitchGPT, SwitchList, SwitchWealth, SwitchVoyage & Insure, Switch Research, and AETHER-NeT SUPER (v6). © 2026 Switch Universal Connect Integrated (Pty) Ltd.',
+          'Commercial multi-tenant API serving all 9 core entities: Switch Universal Core, Switch Care BPO, SwitchGPT, SwitchList, SwitchWealth, SwitchVoyage & Insure, Switch Research, AETHER-NeT SUPER (v6), and Illuminated-Connect (Sovereign Master OS v6.0). © 2026 Switch Universal Connect Integrated (Pty) Ltd.',
         version: '1.1.0',
         contact: {
           name: 'Switch Universal Connect Integrated (Pty) Ltd',
@@ -115,6 +116,7 @@ export async function buildServer(): Promise<FastifyInstance> {
   await server.register(voyageRoutes);
   await server.register(groupRoutes);
   await server.register(aetherNetRoutes);
+  await server.register(sovereignV6Routes);
 
   return server;
 }

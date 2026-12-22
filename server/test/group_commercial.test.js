@@ -39,7 +39,8 @@ describe('Switch Universal Group — Version 0.7.0 Commercial Activation & Multi
     assert.equal(body.data.groupName, 'Switch Universal Group');
     assert.equal(body.data.corporateEntity, 'Switch Universal Connect Integrated (Pty) Ltd');
     assert.equal(body.data.activeOperatingCompanies, 7);
-    assert.equal(body.data.subsidiaries.length, 8); // 6 operating + 1 research + AETHER-NeT SUPER
+    assert.equal(body.data.subsidiaries.length, 9); // 6 operating + 1 research + AETHER-NeT SUPER + Illuminated-Connect
+    assert.ok(body.data.subsidiaries.some((s) => s.code === 'ILLUMINATED_CONNECT'));
     assert.ok(body.data.commercialMetrics.totalRevenueActualZar > 0);
   });
 

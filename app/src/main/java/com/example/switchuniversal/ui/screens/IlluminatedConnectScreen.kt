@@ -47,7 +47,7 @@ fun IlluminatedConnectScreen(
         BackHandler { onBack() }
     }
 
-    val tabs = listOf("Pricing", "12 Engines", "60 AI Squads", "Tokenomics", "Modules & Export")
+    val tabs = listOf("Pricing", "12 Engines", "60 AI Squads", "Tokenomics", "Modules & Export", "Policy & 17 SKUs")
     var selectedTab by remember { mutableIntStateOf(0) }
 
     Column(
@@ -146,6 +146,7 @@ fun IlluminatedConnectScreen(
             2 -> IlluminatedSquadsTab()
             3 -> IlluminatedTokenomicsTab()
             4 -> IlluminatedArtifactsTab()
+            5 -> IlluminatedSovereignTab()
         }
     }
 }

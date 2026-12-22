@@ -142,7 +142,7 @@ class SwitchUniversalViewModel(application: Application) : AndroidViewModel(appl
             text = """
                 Welcome to SwitchGPT — powered live by Gemini via Firebase AI Logic (App Check secured, no client API key).
                 
-                Ask me anything about Switch Universal Group, AETHER-NeT SUPER, connectivity comparisons, international markets, the Five Official O's, or operations across all 8 entities.
+                Ask me anything about Switch Universal Group, AETHER-NeT SUPER, Illuminated-Connect, connectivity comparisons, international markets, the Five Official O's, or operations across all 9 core entities.
                 
                 Tool triggers also attach interactive cards:
                 • ⚡ Global Activation Engine (LPA eSIM, PPPoE & offline USSD)

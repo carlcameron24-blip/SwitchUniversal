@@ -7,7 +7,8 @@
     { name: "SwitchWealth Universal", role: "Consent-based referrals to authorised financial partners.", gold: false },
     { name: "SwitchVoyage & Insure", role: "Travel discovery & authorised insurance broker referrals.", gold: false },
     { name: "Switch Research", role: "Market intelligence, LiFi mesh R&D & commercial analytics.", gold: true },
-    { name: "AETHER-NeT SUPER (v8)", role: "Global VNO, net P&L engine, playbooks & 15 AI specialists.", gold: true }
+    { name: "AETHER-NeT SUPER (v8)", role: "Global VNO, net P&L engine, playbooks & 15 AI specialists.", gold: true },
+    { name: "Illuminated-Connect (v6.0)", role: "Core Sovereign AI-BPO, Zero-R0 17 SKUs, 60 bots, 10-region policy & HTTP 402 escrow.", gold: false }
   ];
 
   const artifacts = [

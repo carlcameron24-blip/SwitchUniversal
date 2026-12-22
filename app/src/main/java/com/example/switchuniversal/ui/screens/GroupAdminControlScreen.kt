@@ -171,6 +171,20 @@ fun GroupAdminControlScreen(
                 activeEntityMetric = "Streams, Playbooks & AI Team",
                 activeEntityCount = 42,
                 governanceCompliance = "Non-Custodial Utility Routing • ACTUAL R0.00 Until Live Webhooks Clear"
+            ),
+            SubsidiaryItem(
+                code = "ILLUMINATED_CONNECT",
+                name = "Illuminated-Connect (v6.0)",
+                division = "Core Sovereign AI-BPO, Wholesale & Omni-Medium Connectivity",
+                icon = Icons.Default.LightMode,
+                status = "OPERATIONAL",
+                metricType = "PROJECTION",
+                grossRevenueZar = 0.0,
+                operatingProfitZar = 0.0,
+                primaryOffering = "Zero-R0 Paid Model • 17 SKUs • 60 AI Specialists • 12 OS Engines • 10-Jurisdiction Compliance & HTTP 402 Escrow",
+                activeEntityMetric = "SKUs, Bots & Policy Zones",
+                activeEntityCount = 87,
+                governanceCompliance = "POPIA Sec 69 / GDPR / EU AI Act Targets • ACTUAL R0.00 Until Deposits Clear"
             )
         )
     }
@@ -304,7 +318,7 @@ fun GroupAdminControlScreen(
                             textAlign = TextAlign.Center
                         )
                         Text(
-                            text = "One Ecosystem • All 8 Entities • Version 0.7.0",
+                            text = "One Ecosystem • All 9 Core Entities • v1.1.0",
                             color = ElectricCyan,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -314,7 +328,7 @@ fun GroupAdminControlScreen(
                         Spacer(modifier = Modifier.height(10.dp))
 
                         Text(
-                            text = "Unified multi-company platform uniting all 8 connected group entities including AETHER-NeT SUPER (v8). Tenant isolation is enforced across layers with strict ACTUAL vs PROJECTION labeling.",
+                            text = "Unified multi-company platform uniting all 9 connected core entities including AETHER-NeT SUPER (v8) and Illuminated-Connect (v6.0). Tenant isolation is enforced across layers with strict ACTUAL vs PROJECTION labeling.",
                             color = NeutralTextMuted,
                             fontSize = 12.sp,
                             lineHeight = 17.sp,
@@ -453,10 +467,11 @@ fun GroupAdminControlScreen(
             }
         }
 
-        // Full-Width Ecosystem Architecture Blueprint (All 8 Entities + Full Logo)
+        // Full-Width Ecosystem Architecture Blueprint (All 9 Core Entities + Full Logo)
         item {
             GroupArchitectureBlueprintCard(
-                onOpenAetherNet = onOpenAetherNet
+                onOpenAetherNet = onOpenAetherNet,
+                onOpenIlluminated = { showIlluminatedConnect = true }
             )
         }
 
@@ -709,10 +724,10 @@ fun GroupAdminControlScreen(
                     // Subsidiary-Specific Commercial Action Button
                     OutlinedButton(
                         onClick = {
-                            if (sub.code == "AETHER_NET_SUPER") {
-                                onOpenAetherNet()
-                            } else {
-                                actionBannerMessage = when (sub.code) {
+                            when (sub.code) {
+                                "AETHER_NET_SUPER" -> onOpenAetherNet()
+                                "ILLUMINATED_CONNECT" -> showIlluminatedConnect = true
+                                else -> actionBannerMessage = when (sub.code) {
                                     "SWITCH_CORE" -> "Autonomous AS329000 BGP route table verified: 0 packet loss across af-south-1 NOC rings."
                                     "SWITCH_CARE_BPO" -> "BPO SLA Guarantee audit completed: First-response average 4.2 mins (guaranteed <5 mins)."
                                     "SWITCH_GPT" -> "SwitchGPT token accounting verified: Quota reservations cleared with zero client secret exposure."
@@ -740,6 +755,7 @@ fun GroupAdminControlScreen(
                                 "SWITCH_WEALTH" -> "Audit Financial Referral Consents"
                                 "SWITCH_VOYAGE_INSURE" -> "Verify Worldwide Travel Passes"
                                 "AETHER_NET_SUPER" -> "Open AETHER-NeT SUPER Product"
+                                "ILLUMINATED_CONNECT" -> "Open Illuminated-Connect Core"
                                 else -> "View LiFi R&D Testbed Metrics"
                             },
                             fontWeight = FontWeight.SemiBold,

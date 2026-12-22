@@ -219,18 +219,20 @@ private data class ArchNode(
     val role: String,
     val icon: ImageVector,
     val accent: Color,
-    val isAether: Boolean = false
+    val isAether: Boolean = false,
+    val isIlluminated: Boolean = false
 )
 
 /**
  * Full-width visual blueprint of the entire Switch Universal Group architecture:
  * Layer 1 (NOC, Edge & Five Official O's) -> Layer 2 (Switch Universal CORE & Full Logo)
- * -> Layer 3 (All 8 connected entities including AETHER-NeT SUPER v8).
+ * -> Layer 3 (All 9 connected entities including AETHER-NeT SUPER v8 & Illuminated-Connect v6).
  */
 @Composable
 fun GroupArchitectureBlueprintCard(
     onOpenGroupHub: (() -> Unit)? = null,
     onOpenAetherNet: (() -> Unit)? = null,
+    onOpenIlluminated: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val entities = remember {
@@ -242,7 +244,8 @@ fun GroupArchitectureBlueprintCard(
             ArchNode("FIN", "SwitchWealth", "Authorised Fin Referrals", Icons.Default.AccountBalance, ElectricCyan),
             ArchNode("TRV", "SwitchVoyage & Insure", "Travel & Broker Referrals", Icons.Default.FlightTakeoff, ElectricCyan),
             ArchNode("R&D", "Switch Research", "LiFi Mesh • IP • Analytics", Icons.Default.Science, QuantumGold),
-            ArchNode("VNO", "AETHER-NeT SUPER", "Global VNO • P&L • v8", Icons.Default.Public, QuantumGold, isAether = true)
+            ArchNode("VNO", "AETHER-NeT SUPER", "Global VNO • P&L • v8", Icons.Default.Public, QuantumGold, isAether = true),
+            ArchNode("IC", "Illuminated-Connect", "Core Sovereign AI-BPO • 17 SKUs • 60 Bots • 10-Region Compliance (v6.0)", Icons.Default.LightMode, ElectricCyan, isIlluminated = true)
         )
     }
 
@@ -301,7 +304,7 @@ fun GroupArchitectureBlueprintCard(
                             letterSpacing = 0.7.sp
                         )
                         Text(
-                            text = "Full-Stack Shared Core • 8 Connected Entities",
+                            text = "Full-Stack Shared Core • 9 Connected Entities",
                             color = ElectricCyan,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.SemiBold
@@ -384,7 +387,7 @@ fun GroupArchitectureBlueprintCard(
                 drawLine(QuantumGold.copy(alpha = 0.8f), Offset(rightX, size.height * 0.5f), Offset(rightX, size.height), strokeWidth = 1.5.dp.toPx())
             }
 
-            // 2-Column 8-Entity Architecture Matrix
+            // 2-Column 8-Entity + Full-Width Illuminated-Connect Core Matrix
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 entities.chunked(2).forEach { pair ->
                     Row(
@@ -392,23 +395,27 @@ fun GroupArchitectureBlueprintCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         pair.forEach { node ->
+                            val isHighlighted = node.isAether || node.isIlluminated
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
                                     .then(
-                                        if (node.isAether && onOpenAetherNet != null) {
-                                            Modifier.clickable { onOpenAetherNet() }
-                                        } else if (onOpenGroupHub != null) {
-                                            Modifier.clickable { onOpenGroupHub() }
-                                        } else {
-                                            Modifier
+                                        when {
+                                            node.isIlluminated && onOpenIlluminated != null -> Modifier.clickable { onOpenIlluminated() }
+                                            node.isAether && onOpenAetherNet != null -> Modifier.clickable { onOpenAetherNet() }
+                                            onOpenGroupHub != null -> Modifier.clickable { onOpenGroupHub() }
+                                            else -> Modifier
                                         }
                                     ),
                                 shape = RoundedCornerShape(10.dp),
-                                color = if (node.isAether) QuantumGold.copy(alpha = 0.12f) else QuantumNavyDark.copy(alpha = 0.85f),
+                                color = when {
+                                    node.isIlluminated -> ElectricCyan.copy(alpha = 0.12f)
+                                    node.isAether -> QuantumGold.copy(alpha = 0.12f)
+                                    else -> QuantumNavyDark.copy(alpha = 0.85f)
+                                },
                                 border = BorderStroke(
-                                    width = if (node.isAether) 1.2.dp else 1.dp,
-                                    color = node.accent.copy(alpha = if (node.isAether) 0.7f else 0.35f)
+                                    width = if (isHighlighted) 1.2.dp else 1.dp,
+                                    color = node.accent.copy(alpha = if (isHighlighted) 0.7f else 0.35f)
                                 )
                             ) {
                                 Row(
@@ -435,7 +442,11 @@ fun GroupArchitectureBlueprintCard(
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = node.title,
-                                            color = if (node.isAether) QuantumGold else NeutralTextWhite,
+                                            color = when {
+                                                node.isIlluminated -> ElectricCyan
+                                                node.isAether -> QuantumGold
+                                                else -> NeutralTextWhite
+                                            },
                                             fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
                                             maxLines = 1,

@@ -32,7 +32,7 @@ class IlluminatedConnectTest {
         assertEquals(5, IlluminatedConnectRepository.bpoPods.size)
         assertEquals(4, IlluminatedConnectRepository.paidMeshAndSatTiers.size)
         assertEquals(3, IlluminatedConnectRepository.commercialOmniTiers.size)
-        assertEquals(8, IlluminatedConnectRepository.supportedCurrencies.size)
+        assertEquals(9, IlluminatedConnectRepository.supportedCurrencies.size)
         assertEquals(3, IlluminatedConnectRepository.financialTrajectory.size)
 
         val allTiers = IlluminatedConnectRepository.bpoPods +

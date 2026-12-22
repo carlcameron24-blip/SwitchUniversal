@@ -49,7 +49,8 @@ private val GroupEntityBadges = listOf(
     "SwitchWealth",
     "SwitchVoyage & Insure",
     "Switch Research",
-    "AETHER-NeT SUPER"
+    "AETHER-NeT SUPER",
+    "ILLUMINATED-CONNECT"
 )
 
 /**

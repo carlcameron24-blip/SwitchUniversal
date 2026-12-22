@@ -72,7 +72,8 @@ object IlluminatedConnectRepository {
         IlluminatedCurrency("AED", "AED ", 0.213),
         IlluminatedCurrency("AUD", "A$", 0.089),
         IlluminatedCurrency("NGN", "₦", 90.0),
-        IlluminatedCurrency("INR", "₹", 4.9)
+        IlluminatedCurrency("INR", "₹", 4.9),
+        IlluminatedCurrency("BRL", "R$", 0.31)
     )
 
     // 1. Global AI + Human BPO Pods (60s Cloud Activation)

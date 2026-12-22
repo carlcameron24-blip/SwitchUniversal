@@ -2001,6 +2001,16 @@ class InMemoryStore {
           utilityProvidersCount: AETHER_NET_UTILITY_PROVIDERS.length,
           referralsCount: this.aetherReferrals.size,
         },
+        {
+          code: 'ILLUMINATED_CONNECT',
+          name: 'Illuminated-Connect (v6.0)',
+          status: 'OPERATIONAL',
+          primaryOffering: 'Zero-R0 Paid AI-First BPO, Wholesale Call Centre Core, Omni-Medium Connectivity, 17 SKUs, 60 AI Specialists & 10-Jurisdiction Compliance Engine',
+          skuCount: 17,
+          aiSpecialistsCount: 60,
+          policyJurisdictionsCount: 10,
+          escrowGate: 'HTTP_402_ESCROW_HOLD',
+        },
       ],
       systemHealth: 'HEALTHY',
     };
