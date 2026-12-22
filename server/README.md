@@ -47,16 +47,16 @@ Full interactive OpenAPI 3.0 documentation is served at `/documentation` (Swagge
 
 ```bash
 # 1. Install dependencies
-npm --prefix ./server install
+npm --prefix ./server ci
 
 # 2. Compile TypeScript
 npm --prefix ./server run build
 
-# 3. Execute all 65 automated tests across 3 suites
+# 3. Execute all 84 automated tests across 4 suites
 npm --prefix ./server test
 ```
 
-All 65 tests pass with 0 failures.
+All 84 tests across 4 suites pass with 0 failures (`aether_net_super.test.js`: 17, `api.test.js`: 20, `group_commercial.test.js`: 23, `v1_1_live_integration.test.js`: 24).
 
 ---
 

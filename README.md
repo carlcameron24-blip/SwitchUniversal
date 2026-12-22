@@ -158,25 +158,30 @@ Interactive Swagger UI documentation is available at `http://localhost:8080/docu
 
 ---
 
-## 5. Development & Automated Testing
+## 5. Development, CI/CD & Automated Testing
 
 ```bash
-# 1. Install dependencies
-npm --prefix ./server install
+# 1. Install dependencies (clean lockfile install, matching CI)
+npm --prefix ./server ci
 
 # 2. Compile TypeScript
 npm --prefix ./server run build
 
-# 3. Execute all 65 automated test suites
+# 3. Execute all 84 backend automated tests across 4 suites
 npm --prefix ./server test
 
-# 4. Execute Android Robolectric tests (17 tests)
-./gradlew :app:testDebugUnitTest
+# 4. Execute Android unit & Robolectric tests (43 tests across 8 suites, JDK 21)
+./gradlew :app:testDebugUnitTest --no-daemon --stacktrace --console=plain
 ```
+
+**CI/CD Workflow (`.github/workflows/ci-cd.yml`)**:
+- Runs on pushes to `main` and `release/v1.1.0`, and pull requests targeting `main`.
+- Uses Node.js 22 (`server/package-lock.json` cache), Java 21 (Temurin), `android-actions/setup-android@v3` with `platforms;android-36.1` & `build-tools;36.0.0`, and Gradle caching (`gradle/actions/setup-gradle@v4`).
+- Deploys the backend container to AWS ECS (`af-south-1`) on pushes to `main` after `test-and-verify` succeeds.
 
 ---
 
-## 6. Production Deployment (AWS af-south-1 Cape Town)
+## 6. Production Deployment (AWS af-south-1 & Cloudflare Static Assets)
 
 ```bash
 # Local or Staging Docker deployment
@@ -188,6 +193,8 @@ terraform init
 terraform plan -out=tfplan
 terraform apply tfplan
 ```
+
+Static portal, brand film MP4 (`CONCEPTUAL PREVIEW`), and Illuminated-Connect v5/v6 blueprint artifacts are configured for Cloudflare Workers/Pages static assets via `wrangler.jsonc` (`assets.directory = "./public"`, `not_found_handling = "single-page-application"`, with `public/.assetsignore` and `public/_headers`).
 
 ---
 

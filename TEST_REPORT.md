@@ -5,22 +5,30 @@
 **Company:** Switch Universal Connect Integrated (Pty) Ltd  
 **Public Brand:** Switch Universal Group  
 **Copyright:** © 2026 Switch Universal Connect Integrated (Pty) Ltd  
-**Date:** 2026-12-15  
-**Test Harness:** Node.js 22 Native Test Runner (`node:test`) & Android Robolectric JUnit 4  
+**Date:** 2026-12-22  
+**Test Harness:** Node.js 22 Native Test Runner (`node:test`) & Android Robolectric JUnit 4 (JDK 21 / Gradle 9.3.1)  
 
 ---
 
 ## 1. Test Execution Summary
 
-| Test Suite | Tests Total | Passed | Failed | Skipped | Duration |
-|---|---|---|---|---|---|
-| **`test/api.test.js`** | 20 | 20 | 0 | 0 | 280ms |
-| **`test/group_commercial.test.js`** | 23 | 23 | 0 | 0 | 260ms |
-| **`test/v1_1_live_integration.test.js`** | 22 | 22 | 0 | 0 | 730ms |
-| **Android Robolectric Test (`:app:testDebugUnitTest`)** | 17 | 17 | 0 | 0 | 15.0s |
-| **TOTAL** | **82** | **82** | **0** | **0** | **16.27s** |
+| Test Suite | Tests Total | Passed | Failed | Skipped |
+|---|---|---|---|---|
+| **`server/test/aether_net_super.test.js`** | 17 | 17 | 0 | 0 |
+| **`server/test/api.test.js`** | 20 | 20 | 0 | 0 |
+| **`server/test/group_commercial.test.js`** | 23 | 23 | 0 | 0 |
+| **`server/test/v1_1_live_integration.test.js`** | 24 | 24 | 0 | 0 |
+| **`AetherAutopilotTest`** (Android) | 7 | 7 | 0 | 0 |
+| **`AetherNetSuperTest`** (Android) | 6 | 6 | 0 | 0 |
+| **`BrandFilmTest`** (Android) | 3 | 3 | 0 | 0 |
+| **`ExampleRobolectricTest`** (Android) | 17 | 17 | 0 | 0 |
+| **`ExampleUnitTest`** (Android) | 1 | 1 | 0 | 0 |
+| **`GlobalProspectsTest`** (Android) | 2 | 2 | 0 | 0 |
+| **`IlluminatedConnectTest`** (Android) | 4 | 4 | 0 | 0 |
+| **`MainActivityLaunchTest`** (Android) | 3 | 3 | 0 | 0 |
+| **TOTAL** | **127** | **127** | **0** | **0** |
 
-**Pass Rate:** **100% (82 / 82 Tests Green)**
+**Pass Rate:** **100% (127 / 127 Tests Green — 84 Backend + 43 Android)**
 
 ---
 
@@ -78,11 +86,18 @@
 - Financial variance percentage calculation (ACTUAL vs PROJECTION).
 - OpenAPI 3.0 specification validation (`GET /documentation/json`).
 
-### Suite 4: Android JVM Testing (`ExampleRobolectricTest.kt`)
-- Room database initialization and operational log persistence.
-- Store catalog plan mapping and worldwide roaming models.
-- Group 6 operating companies and multi-subsidiary governance verification.
-- Group operations hub navigation and Jetpack Compose component rendering.
+### Suite 4: `test/aether_net_super.test.js` (AETHER-NeT SUPER v6 API — 17 tests)
+- Standalone group product API contracts, diagnostics, topology metadata, and governance attribution checks.
+
+### Suites 5–12: Android JVM & Robolectric Testing (43 tests)
+- **`AetherAutopilotTest`** (7 tests): Autopilot logic and safety/state transitions.
+- **`AetherNetSuperTest`** (6 tests): AETHER-NeT SUPER model and repository checks.
+- **`BrandFilmTest`** (3 tests): Whole-group 1:45 HD MP4 Brand Film metadata and storyboard scenes.
+- **`ExampleRobolectricTest`** (17 tests): Room database initialization, operational logs, store catalog, worldwide roaming models, 6 operating companies, and Compose rendering.
+- **`ExampleUnitTest`** (1 test): Core JVM unit sanity check.
+- **`GlobalProspectsTest`** (2 tests): Global prospect filtering and integrity checks.
+- **`IlluminatedConnectTest`** (4 tests): 60 unique AI specialists across 6 squads, 12 OS engines, 4 BPO pods, 9 Solar Li-Fi tiers, 3 bundles, 100% tokenomics split, and n8n orchestrator JSON parity.
+- **`MainActivityLaunchTest`** (3 tests): Launch verification across all 12 tabs and `CustomerPortalActivity`.
 
 ---
 

@@ -35,14 +35,27 @@ jobs:
       - name: Execute Fastify Test Suites (Node 22 native test runner)
         run: npm --prefix ./server test
 
-      - name: Setup Java 17 for Android
+      - name: Setup Java 21 for Android
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK Platform 36.1 & Build-Tools 36.0.0
+        run: |
+          (yes || true) | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-36.1" "build-tools;36.0.0"
+
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Run Android Robolectric Tests
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace --console=plain
 
   deploy-af-south-1:
     name: Build Container & Deploy to AWS af-south-1
