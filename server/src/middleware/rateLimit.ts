@@ -12,6 +12,7 @@ interface RateBucket {
 }
 
 const buckets = new Map<string, RateBucket>();
+let lastCleanupAt = 0;
 
 export function createRateLimiter(options?: { maxRequests?: number; windowMs?: number }) {
   const maxRequests = Math.max(10, options?.maxRequests ?? Number(process.env.RATE_LIMIT_MAX || 300));
@@ -21,6 +22,12 @@ export function createRateLimiter(options?: { maxRequests?: number; windowMs?: n
     if (process.env.DISABLE_RATE_LIMIT === 'true') return;
     const key = request.ip || 'unknown';
     const now = Date.now();
+    if (now - lastCleanupAt >= windowMs) {
+      for (const [bucketKey, bucket] of buckets) {
+        if (now >= bucket.resetAt) buckets.delete(bucketKey);
+      }
+      lastCleanupAt = now;
+    }
     let bucket = buckets.get(key);
 
     if (!bucket || now >= bucket.resetAt) {

@@ -5,6 +5,7 @@
  */
 
 import Fastify, { FastifyInstance, FastifyError } from 'fastify';
+import { randomUUID } from 'node:crypto';
 import cors from '@fastify/cors';
 import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
@@ -46,6 +47,15 @@ import { createRateLimiter } from './middleware/rateLimit.js';
 export async function buildServer(): Promise<FastifyInstance> {
   const server = Fastify({
     logger: process.env.NODE_ENV !== 'test',
+    bodyLimit: Number(process.env.REQUEST_BODY_LIMIT_BYTES || 1_048_576),
+    requestIdHeader: 'x-request-id',
+    genReqId: (request) => {
+      const suppliedId = request.headers['x-request-id'];
+      if (typeof suppliedId === 'string' && suppliedId.trim().length > 0 && suppliedId.length <= 128) {
+        return suppliedId.trim();
+      }
+      return randomUUID();
+    },
   });
 
   // Enable CORS with strict allowlist in production
@@ -70,6 +80,7 @@ export async function buildServer(): Promise<FastifyInstance> {
     reply.header('Referrer-Policy', 'strict-origin-when-cross-origin');
     reply.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     reply.header('X-XSS-Protection', '0');
+    reply.header('X-Request-ID', _req.id);
     if (process.env.NODE_ENV === 'production') {
       reply.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     }

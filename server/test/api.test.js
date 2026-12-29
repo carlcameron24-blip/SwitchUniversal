@@ -36,6 +36,28 @@ describe('Switch Universal Core API — Phase 2 & Governance', async () => {
     assert.equal(body.governance, 'Switch Universal Connect Integrated (Pty) Ltd');
   });
 
+  test('GET /health/live and /health/ready expose liveness and readiness probes', async () => {
+    const live = await app.inject({ method: 'GET', url: '/health/live' });
+    assert.equal(live.statusCode, 200);
+    assert.equal(live.json().state, 'live');
+
+    const ready = await app.inject({ method: 'GET', url: '/health/ready' });
+    assert.equal(ready.statusCode, 200);
+    assert.equal(ready.json().state, 'ready');
+  });
+
+  test('request correlation IDs are generated and echoed', async () => {
+    const generated = await app.inject({ method: 'GET', url: '/health/live' });
+    assert.match(generated.headers['x-request-id'], /^[0-9a-f-]{36}$/);
+
+    const supplied = await app.inject({
+      method: 'GET',
+      url: '/health/live',
+      headers: { 'x-request-id': 'switch-universal-test-001' },
+    });
+    assert.equal(supplied.headers['x-request-id'], 'switch-universal-test-001');
+  });
+
   // 2. Providers Management & Verification
   test('GET /api/v1/providers lists seeded verified providers', async () => {
     const res = await app.inject({
