@@ -42,6 +42,7 @@ import { enterpriseRoutes } from './routes/enterprise.js';
 import { webAppRoutes } from './routes/webApp.js';
 import { v70ArchitectureRoutes } from './routes/v70Architecture.js';
 import { downloadsRoutes } from './routes/downloads.js';
+import { commerceRoutes } from './routes/commerce.js';
 import { createRateLimiter } from './middleware/rateLimit.js';
 
 export async function buildServer(): Promise<FastifyInstance> {
@@ -188,6 +189,7 @@ export async function buildServer(): Promise<FastifyInstance> {
   await server.register(webAppRoutes);
   await server.register(v70ArchitectureRoutes);
   await server.register(downloadsRoutes);
+  await server.register(commerceRoutes);
 
   return server;
 }

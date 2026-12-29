@@ -26,6 +26,11 @@ import androidx.compose.ui.unit.sp
 import com.example.switchuniversal.data.model.*
 import com.example.switchuniversal.data.repository.AetherAutopilotRepository
 import com.example.switchuniversal.data.repository.AetherNetRepository
+import com.example.switchuniversal.data.repository.CatalogCurrency
+import com.example.switchuniversal.data.repository.DirectInternetPlan
+import com.example.switchuniversal.data.repository.InternetPlanCatalog
+import com.example.switchuniversal.data.repository.PlanSegment
+import com.example.switchuniversal.ui.components.DirectPlanCheckoutDialog
 import com.example.switchuniversal.ui.components.GovernanceFooterNotice
 import com.example.ui.theme.*
 import java.util.UUID
@@ -65,6 +70,15 @@ fun AetherNetSuperScreen(
     var selectedProspectRegion by remember { mutableStateOf("All") }
     var showAddProspectDialog by remember { mutableStateOf(false) }
     var showLeadBotsDialog by remember { mutableStateOf(false) }
+    var planSegmentFilter by remember { mutableStateOf<PlanSegment?>(null) }
+    var activeDirectPlan by remember { mutableStateOf<DirectInternetPlan?>(null) }
+    val catalogCurrency = remember(selectedCurrency) {
+        CatalogCurrency.entries.find { it.code == selectedCurrency.code } ?: CatalogCurrency.ZAR
+    }
+    val filteredDirectAetherPlans = remember(planSegmentFilter) {
+        if (planSegmentFilter == null) InternetPlanCatalog.aetherNetPlans
+        else InternetPlanCatalog.aetherNetPlans.filter { it.segment == planSegmentFilter }
+    }
 
     val filteredProspects = remember(prospects, selectedProspectRegion) {
         if (selectedProspectRegion == "All") prospects
@@ -109,7 +123,7 @@ fun AetherNetSuperScreen(
         }
     }
 
-    val sectionTitles = listOf("Autopilot (18)", "Prospects (${prospects.size})", "SUPER-OS", "Plans (5)", "Utilities (7)", "AI Team (15)", "Auto & Ref")
+    val sectionTitles = listOf("Autopilot (18)", "Prospects (${prospects.size})", "SUPER-OS", "Plans (12)", "Utilities (7)", "AI Team (15)", "Auto & Ref")
     val continents = remember {
         listOf("All") + AetherNetRepository.utilityProviders.map { it.continent }.distinct()
     }
@@ -496,17 +510,45 @@ fun AetherNetSuperScreen(
                 }
 
                 3 -> {
-                    items(AetherNetRepository.plans, key = { it.id }) { plan ->
+                    item {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            item {
+                                FilterChip(
+                                    selected = planSegmentFilter == null,
+                                    onClick = { planSegmentFilter = null },
+                                    label = { Text("All Plans (12)", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                    modifier = Modifier.heightIn(min = 48.dp).testTag("aether_seg_ALL")
+                                )
+                            }
+                            item {
+                                FilterChip(
+                                    selected = planSegmentFilter == PlanSegment.CUSTOMER,
+                                    onClick = { planSegmentFilter = PlanSegment.CUSTOMER },
+                                    label = { Text("Customers (6)", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                    modifier = Modifier.heightIn(min = 48.dp).testTag("aether_seg_CUSTOMER")
+                                )
+                            }
+                            item {
+                                FilterChip(
+                                    selected = planSegmentFilter == PlanSegment.BUSINESS,
+                                    onClick = { planSegmentFilter = PlanSegment.BUSINESS },
+                                    label = { Text("Business (6)", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                                    modifier = Modifier.heightIn(min = 48.dp).testTag("aether_seg_BUSINESS")
+                                )
+                            }
+                        }
+                    }
+                    items(filteredDirectAetherPlans, key = { it.sku }) { plan ->
                         Card(
                             colors = CardDefaults.cardColors(containerColor = QuantumNavyCard),
                             border = BorderStroke(
                                 1.dp,
-                                if (plan.isQuadPlay) ElectricCyan.copy(alpha = 0.7f) else QuantumNavyBorder
+                                if (plan.popular) QuantumGold else if (plan.segment == PlanSegment.BUSINESS) ElectricCyan.copy(alpha = 0.7f) else QuantumNavyBorder
                             ),
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("aether_plan_card_${plan.id}")
+                                .testTag("aether_plan_card_${plan.sku}")
                         ) {
                             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Row(
@@ -516,42 +558,44 @@ fun AetherNetSuperScreen(
                                 ) {
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(plan.name, color = NeutralTextWhite, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                                        Text("${plan.speedLabel} • ${plan.channelsLabel}", color = ElectricCyan, fontSize = 11.sp)
+                                        Text("${plan.speedLabel} • ${plan.sku}", color = ElectricCyan, fontSize = 11.sp)
                                     }
                                     Column(horizontalAlignment = Alignment.End) {
                                         Text(
-                                            text = plan.formattedPrice(selectedCurrency),
-                                            color = if (plan.isFreeTier) PhotonicsGreen else QuantumGold,
-                                            fontSize = 18.sp,
+                                            text = plan.formatMonthly(catalogCurrency),
+                                            color = if (plan.isFreePlan) PhotonicsGreen else QuantumGold,
+                                            fontSize = 17.sp,
                                             fontWeight = FontWeight.Black,
                                             fontFamily = FontFamily.Monospace
                                         )
                                         Text(
-                                            text = if (plan.isFreeTier) "FOREVER" else "/mo • ${plan.metricLabel}",
+                                            text = if (plan.isFreePlan) "FOREVER" else "Dep: ${plan.formatDeposit(catalogCurrency)}",
                                             color = NeutralTextMuted,
                                             fontSize = 9.sp
                                         )
                                     }
                                 }
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    AetherStatusBadge(plan.segment.label.uppercase(), if (plan.segment == PlanSegment.BUSINESS) ElectricCyan else PhotonicsGreen)
                                     AetherStatusBadge("ZERO CONTRACTS", PhotonicsGreen)
-                                    if (plan.isQuadPlay) AetherStatusBadge("QUAD-PLAY", ElectricCyan)
+                                    if (plan.popular) AetherStatusBadge("POPULAR", QuantumGold)
                                 }
+                                Text("${plan.highlight} • ${plan.voiceMins} mins • ${plan.aiTokens} tokens", color = QuantumGold, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                                 plan.features.forEach { feat ->
                                     Text("• $feat", color = NeutralTextMuted, fontSize = 11.sp)
                                 }
                                 Button(
-                                    onClick = {
-                                        onRequestPlan(plan, selectedCurrency)
-                                        bannerMsg = "Selected ${plan.name} (${plan.formattedPrice(selectedCurrency)}) — zero-contract intent staged."
-                                    },
-                                    colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = Color.Black),
+                                    onClick = { activeDirectPlan = plan },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = if (plan.popular || plan.segment == PlanSegment.BUSINESS) QuantumGold else ElectricCyan,
+                                        contentColor = Color.Black
+                                    ),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .heightIn(min = 48.dp)
-                                        .testTag("aether_plan_btn_${plan.id}")
+                                        .testTag("aether_plan_btn_${plan.sku}")
                                 ) {
-                                    Text(if (plan.isFreeTier) "Activate Free Tier Intent" else "Select Plan (HTTP 402 Checkout)", fontWeight = FontWeight.Bold)
+                                    Text(if (plan.isFreePlan) "Activate Free Plan" else "Buy Plan Now (HTTP 402 Escrow)", fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -888,6 +932,17 @@ fun AetherNetSuperScreen(
                 bannerMsg = "Bots added ${newOnes.size} verified corporate portals across selected region."
             },
             onDismiss = { showLeadBotsDialog = false }
+        )
+    }
+
+    activeDirectPlan?.let { plan ->
+        DirectPlanCheckoutDialog(
+            plan = plan,
+            initialCurrency = catalogCurrency,
+            onDismiss = { activeDirectPlan = null },
+            onOrderCreated = { receipt ->
+                bannerMsg = "Order ${receipt.orderRef} staged (${receipt.status}) — Due: ${InternetPlanCatalog.formatZar(receipt.amountDueNowZar.toDouble())}."
+            }
         )
     }
 }

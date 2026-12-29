@@ -24,9 +24,14 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.switchuniversal.data.repository.CatalogCurrency
+import com.example.switchuniversal.data.repository.DirectInternetPlan
 import com.example.switchuniversal.data.repository.IlluminatedConnectRepository
 import com.example.switchuniversal.data.repository.IlluminatedCurrency
 import com.example.switchuniversal.data.repository.IlluminatedPricingTier
+import com.example.switchuniversal.data.repository.InternetPlanCatalog
+import com.example.switchuniversal.data.repository.PlanSegment
+import com.example.switchuniversal.ui.components.DirectPlanCheckoutDialog
 import com.example.switchuniversal.ui.components.GovernanceFooterNotice
 import com.example.switchuniversal.ui.components.SwitchBrandLogoBadge
 import com.example.ui.theme.*
@@ -154,6 +159,16 @@ fun IlluminatedConnectScreen(
 @Composable
 private fun IlluminatedPricingTab() {
     var selectedCurrency by remember { mutableStateOf(IlluminatedConnectRepository.supportedCurrencies.first()) }
+    var directSegmentFilter by remember { mutableStateOf<PlanSegment?>(null) }
+    var activeCheckoutPlan by remember { mutableStateOf<DirectInternetPlan?>(null) }
+    var lastOrderBanner by remember { mutableStateOf<String?>(null) }
+    val catalogCurrency = remember(selectedCurrency) {
+        CatalogCurrency.entries.find { it.code == selectedCurrency.code } ?: CatalogCurrency.ZAR
+    }
+    val filteredDirectPlans = remember(directSegmentFilter) {
+        if (directSegmentFilter == null) InternetPlanCatalog.illuminatedPlans
+        else InternetPlanCatalog.illuminatedPlans.filter { it.segment == directSegmentFilter }
+    }
 
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
@@ -227,6 +242,78 @@ private fun IlluminatedPricingTab() {
             }
         }
 
+        item { SectionHeading("Direct Buy — All 18 Paid Plans (Zero R0 Tiers)", QuantumGold) }
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                lastOrderBanner?.let { msg ->
+                    Surface(
+                        color = PhotonicsGreen.copy(alpha = 0.14f),
+                        border = BorderStroke(1.dp, PhotonicsGreen.copy(alpha = 0.55f)),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(msg, color = PhotonicsGreen, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(10.dp))
+                    }
+                }
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item {
+                        FilterChip(
+                            selected = directSegmentFilter == null,
+                            onClick = { directSegmentFilter = null },
+                            label = { Text("All (18)", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("ic_direct_filter_ALL")
+                        )
+                    }
+                    item {
+                        FilterChip(
+                            selected = directSegmentFilter == PlanSegment.CUSTOMER,
+                            onClick = { directSegmentFilter = PlanSegment.CUSTOMER },
+                            label = { Text("Customers (6)", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("ic_direct_filter_CUSTOMER")
+                        )
+                    }
+                    item {
+                        FilterChip(
+                            selected = directSegmentFilter == PlanSegment.BUSINESS,
+                            onClick = { directSegmentFilter = PlanSegment.BUSINESS },
+                            label = { Text("Business / BPO (12)", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("ic_direct_filter_BUSINESS")
+                        )
+                    }
+                }
+            }
+        }
+        items(filteredDirectPlans, key = { it.sku }) { plan ->
+            val accent = if (plan.segment == PlanSegment.BUSINESS) ElectricCyan else PhotonicsGreen
+            Card(
+                colors = CardDefaults.cardColors(containerColor = QuantumNavySurface.copy(alpha = 0.92f)),
+                border = BorderStroke(1.dp, if (plan.popular) QuantumGold else accent.copy(alpha = 0.45f)),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth().testTag("ic_direct_plan_${plan.sku}")
+            ) {
+                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(plan.name, color = NeutralTextWhite, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                            Text("${plan.segment.label} • ${plan.speedLabel} • ${plan.sku}", color = accent, fontSize = 10.sp)
+                        }
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text(plan.formatMonthly(catalogCurrency), color = QuantumGold, fontSize = 14.sp, fontWeight = FontWeight.Black, fontFamily = FontFamily.Monospace)
+                            Text("Dep: ${plan.formatDeposit(catalogCurrency)}", color = NeutralTextMuted, fontSize = 9.sp)
+                        }
+                    }
+                    Text("${plan.highlight} • ${plan.voiceMins} mins • ${plan.aiTokens} AI tokens", color = NeutralTextMuted, fontSize = 11.sp)
+                    Button(
+                        onClick = { activeCheckoutPlan = plan },
+                        colors = ButtonDefaults.buttonColors(containerColor = if (plan.popular) QuantumGold else ElectricCyan, contentColor = Color.Black),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("ic_buy_btn_${plan.sku}")
+                    ) {
+                        Text("Buy Plan Now (HTTP 402 Escrow)", fontWeight = FontWeight.Black)
+                    }
+                }
+            }
+        }
+
         item { SectionHeading("Global AI + Human BPO Pods (60s Cloud Activation)", ElectricCyan) }
         items(IlluminatedConnectRepository.bpoPods, key = { it.id }) { PricingRowCard(it, ElectricCyan, selectedCurrency) }
 
@@ -239,6 +326,17 @@ private fun IlluminatedPricingTab() {
         item { FinancialTrajectoryCard() }
 
         item { GovernanceFooterNotice() }
+    }
+
+    activeCheckoutPlan?.let { plan ->
+        DirectPlanCheckoutDialog(
+            plan = plan,
+            initialCurrency = catalogCurrency,
+            onDismiss = { activeCheckoutPlan = null },
+            onOrderCreated = { receipt ->
+                lastOrderBanner = "Staged ${receipt.orderRef} (${receipt.status}) — Due: ${InternetPlanCatalog.formatZar(receipt.amountDueNowZar.toDouble())}."
+            }
+        )
     }
 }
 
