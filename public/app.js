@@ -1,4 +1,61 @@
 (() => {
+  const enquiryForm = document.getElementById("customerEnquiryForm");
+  const enquiryStatus = document.getElementById("customerEnquiryStatus");
+  const enquirySubmit = document.getElementById("customerEnquirySubmit");
+
+  if (enquiryForm) {
+    enquiryForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!enquiryForm.reportValidity()) return;
+
+      const formData = new FormData(enquiryForm);
+      const payload = {
+        customerName: String(formData.get("customerName") || "").trim(),
+        email: String(formData.get("email") || "").trim(),
+        telephone: String(formData.get("telephone") || "").trim(),
+        postalCode: String(formData.get("postalCode") || "").trim(),
+        country: String(formData.get("country") || "South Africa").trim(),
+        serviceCategory: String(formData.get("serviceCategory") || "Internet"),
+        budgetMonthlyZar: Number(formData.get("budgetMonthlyZar") || 0),
+        customerRequirements: String(formData.get("customerRequirements") || "").trim(),
+        leadSource: "Switch Universal Public Portal",
+        consentGiven: formData.get("consentGiven") === "on"
+      };
+
+      enquirySubmit.disabled = true;
+      enquirySubmit.textContent = "Sending...";
+      enquiryStatus.textContent = "";
+
+      try {
+        const response = await fetch("/api/v1/crm/enquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.message || "The enquiry could not be submitted.");
+        }
+        enquiryStatus.textContent = `Received — CRM reference ${result.data.enquiryId}.`;
+        enquiryForm.reset();
+      } catch (error) {
+        enquiryStatus.textContent = error instanceof Error ? error.message : "The enquiry could not be submitted.";
+      } finally {
+        enquirySubmit.disabled = false;
+        enquirySubmit.textContent = "Send enquiry";
+      }
+    });
+  }
+
+  fetch("/api/v1/webapp/status")
+    .then((response) => response.ok ? response.json() : null)
+    .then((status) => {
+      if (!status) return;
+      const portalCount = document.getElementById("portalCount");
+      if (portalCount) portalCount.textContent = String(status.portalCount);
+    })
+    .catch(() => {});
+
   const entities = [
     { name: "Switch Universal CORE", role: "AS329000 BGP backbone, 195 countries, 45 currencies & SwitchID PQC-1024.", gold: false },
     { name: "SwitchCare Universal BPO", role: "24/7 omnichannel care, coaching & SLA escalation.", gold: false },

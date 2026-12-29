@@ -47,6 +47,49 @@ describe('Switch Universal Group — Cross-Platform Web App & PWA Server', () =>
     assert.ok(res.body.includes('apple-touch-icon'));
     assert.ok(res.body.includes('pwa.js'));
     assert.ok(res.body.includes('Open &amp; Install on Any Device Worldwide'));
+    assert.ok(res.body.includes('customer-enquiry'));
+    assert.ok(res.body.includes('customerEnquiryForm'));
+  });
+
+  it('customer portal enquiry is captured with consent and returned as a CRM lead', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/crm/enquiries',
+      headers: { 'content-type': 'application/json' },
+      payload: {
+        customerName: 'Public Portal Test',
+        email: 'portal@example.com',
+        telephone: '+27 73 000 0000',
+        country: 'South Africa',
+        postalCode: '4068',
+        serviceCategory: 'Connectivity',
+        budgetMonthlyZar: 899,
+        customerRequirements: 'SME fibre coverage request',
+        leadSource: 'Switch Universal Public Portal',
+        consentGiven: true,
+      },
+    });
+
+    assert.equal(res.statusCode, 201);
+    assert.equal(res.json().success, true);
+    assert.match(res.json().data.enquiryId, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+
+    const listRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/crm/enquiries',
+      headers: { authorization: 'Bearer su-live-admin-token-2026' },
+    });
+    assert.equal(listRes.statusCode, 200);
+    const captured = listRes.json().data.find((item) => item.id === res.json().data.enquiryId);
+    assert.ok(captured);
+    assert.equal(captured.customerName, 'Public Portal Test');
+    assert.equal(captured.email, 'portal@example.com');
+    assert.equal(captured.country, 'South Africa');
+    assert.equal(captured.serviceCategory, 'Connectivity');
+    assert.equal(captured.customerRequirements, 'SME fibre coverage request');
+    assert.equal(captured.leadSource, 'Switch Universal Public Portal');
+    assert.equal(captured.pipelineStage, 'NEW');
+    assert.equal(captured.consentGiven, true);
   });
 
   it('serves manifest.webmanifest, sw.js, offline.html, and cross-platform icons with proper headers', async () => {

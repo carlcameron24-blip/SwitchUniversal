@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Switch Universal CORE — Residential &amp; SME Connectivity</title>
+  <title>Switch Universal Group — Connectivity, AI, Commerce &amp; Customer Services</title>
+  <meta name="description" content="Explore Switch Universal Group customer services and submit an enquiry directly to the Switch Universal CRM." />
+  <meta property="og:title" content="Switch Universal Group" />
+  <meta property="og:description" content="Connecting people, providers and possibilities across connectivity, AI, commerce and customer services." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./logo.png" />
   <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="stylesheet" href="./styles.css" />
   <!-- su-pwa-meta -->
@@ -37,6 +42,13 @@
   </header>
 
   <main class="container">
+    <section class="readiness-strip" aria-label="Platform readiness">
+      <div><span class="status-dot"></span><strong>Platform available</strong></div>
+      <div><span id="portalCount">18</span> customer portals</div>
+      <div>Secure enquiry capture</div>
+      <div>Live settled revenue: <strong>ACTUAL R0.00</strong></div>
+    </section>
+
     <!-- Hero + Separate Storefronts Directory -->
     <section class="hero card">
       <div class="hero-copy">
@@ -175,6 +187,69 @@
           </div>
         </article>
       </div>
+    </section>
+
+    <section class="section lead-section" id="customer-enquiry" aria-labelledby="customer-enquiry-title">
+      <div class="lead-copy">
+        <p class="eyebrow">START A CUSTOMER CONVERSATION</p>
+        <h2 id="customer-enquiry-title">Tell us what you need</h2>
+        <p class="lead">Residential, SME, BPO, AI, marketplace or travel interest: submit one consented enquiry and it enters the Switch Universal CRM for follow-up.</p>
+        <ul class="lead-benefits">
+          <li>One customer intake</li>
+          <li>Privacy-consented capture</li>
+          <li>CRM-ready follow-up</li>
+        </ul>
+      </div>
+      <form class="lead-form" id="customerEnquiryForm">
+        <div class="form-grid">
+          <label>
+            Full name
+            <input name="customerName" autocomplete="name" required maxlength="120" />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" required maxlength="160" />
+          </label>
+          <label>
+            Phone
+            <input name="telephone" type="tel" autocomplete="tel" required maxlength="40" />
+          </label>
+          <label>
+            Postal code
+            <input name="postalCode" autocomplete="postal-code" required maxlength="20" />
+          </label>
+          <label>
+            Country
+            <input name="country" autocomplete="country-name" value="South Africa" required maxlength="80" />
+          </label>
+          <label>
+            Product interest
+            <select name="serviceCategory" required>
+              <option value="Internet">Connectivity & Internet</option>
+              <option value="BPO">Customer care & BPO</option>
+              <option value="AI">AI gateway</option>
+              <option value="Marketplace">SwitchList marketplace</option>
+              <option value="Wealth">Wealth & FSP referral</option>
+              <option value="Travel">Travel & insurance referral</option>
+              <option value="Enterprise">Enterprise & SME</option>
+            </select>
+          </label>
+          <label>
+            Monthly budget (ZAR)
+            <input name="budgetMonthlyZar" type="number" min="0" step="100" value="0" />
+          </label>
+        </div>
+        <label>
+          Requirements
+          <textarea name="customerRequirements" rows="4" maxlength="1000" placeholder="Coverage location, users, capacity or service goals"></textarea>
+        </label>
+        <label class="consent-row">
+          <input name="consentGiven" type="checkbox" required />
+          <span>I consent to being contacted about this enquiry and understand it is handled under the Switch Universal privacy process.</span>
+        </label>
+        <button class="btn btn-gold" type="submit" id="customerEnquirySubmit">Send enquiry</button>
+        <p class="form-status" id="customerEnquiryStatus" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <!-- 9-Entity Architecture Grid -->

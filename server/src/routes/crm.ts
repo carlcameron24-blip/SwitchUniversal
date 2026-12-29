@@ -8,6 +8,12 @@ import { store } from '../db/inMemoryStore.js';
 import { authenticate } from '../middleware/auth.js';
 import type { CrmPipelineStage } from '../types/index.js';
 
+function csvCell(value: unknown): string {
+  let text = String(value ?? '');
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
 export const crmRoutes: FastifyPluginAsync = async (fastify) => {
   // Public or lead capture enquiry submission (requires explicit user consent)
   fastify.post('/api/v1/crm/enquiries', async (request, reply) => {
@@ -164,19 +170,19 @@ export const crmRoutes: FastifyPluginAsync = async (fastify) => {
       ];
 
       const rows = enquiries.map((e) => [
-        `"${e.id}"`,
-        `"${e.customerName.replace(/"/g, '""')}"`,
-        `"${e.email}"`,
-        `"${e.telephone}"`,
-        `"${e.country}"`,
-        `"${e.postalCode}"`,
-        `"${e.serviceCategory}"`,
-        e.budgetMonthlyZar.toFixed(2),
-        `"${e.pipelineStage}"`,
-        `"${(e.selectedOfferTitle || 'None').replace(/"/g, '""')}"`,
-        `"${e.leadSource}"`,
-        `"${e.consentTimestamp}"`,
-        `"${e.createdAt}"`,
+        csvCell(e.id),
+        csvCell(e.customerName),
+        csvCell(e.email),
+        csvCell(e.telephone),
+        csvCell(e.country),
+        csvCell(e.postalCode),
+        csvCell(e.serviceCategory),
+        csvCell(e.budgetMonthlyZar.toFixed(2)),
+        csvCell(e.pipelineStage),
+        csvCell(e.selectedOfferTitle || 'None'),
+        csvCell(e.leadSource),
+        csvCell(e.consentTimestamp),
+        csvCell(e.createdAt),
       ]);
 
       const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
