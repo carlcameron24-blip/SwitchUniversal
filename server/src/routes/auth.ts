@@ -5,9 +5,33 @@
  */
 
 import type { FastifyPluginAsync } from 'fastify';
-import { randomBytes, createHash } from 'node:crypto';
+import { randomBytes, createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { store, hashPassword } from '../db/inMemoryStore.js';
 import { authenticate } from '../middleware/auth.js';
+
+const mfaPendingTokens = new Map<string, { userId: string; expiresAt: number }>();
+
+function verifyTotpCode(secretHex: string, code: string): boolean {
+  if (!secretHex || !/^\d{6}$/.test(code)) return false;
+  const step = Math.floor(Date.now() / 30000);
+  const key = Buffer.from(secretHex, 'utf8');
+  for (const drift of [-1, 0, 1]) {
+    const counter = Buffer.alloc(8);
+    counter.writeBigUInt64BE(BigInt(step + drift));
+    const digest = createHmac('sha1', key).update(counter).digest();
+    const offset = digest[digest.length - 1] & 0x0f;
+    const binCode =
+      ((digest[offset] & 0x7f) << 24) |
+      ((digest[offset + 1] & 0xff) << 16) |
+      ((digest[offset + 2] & 0xff) << 8) |
+      (digest[offset + 3] & 0xff);
+    const expected = String(binCode % 1_000_000).padStart(6, '0');
+    if (timingSafeEqual(Buffer.from(expected), Buffer.from(code))) {
+      return true;
+    }
+  }
+  return false;
+}
 
 export const authRoutes: FastifyPluginAsync = async (fastify) => {
   // ---------------------------------------------------------------------------
@@ -166,11 +190,15 @@ export const authRoutes: FastifyPluginAsync = async (fastify) => {
 
     // Check if MFA is required
     if (user.mfaEnabled) {
-      const mfaSessionToken = `mfa-pending-${randomBytes(16).toString('hex')}`;
+      const mfaSessionToken = `mfa-pending-${randomBytes(24).toString('hex')}`;
+      mfaPendingTokens.set(mfaSessionToken, {
+        userId: user.id,
+        expiresAt: Date.now() + 5 * 60_000,
+      });
       return reply.send({
         success: true,
         mfaRequired: true,
-        message: 'Multi-factor authentication required. Submit verification code.',
+        message: 'Multi-factor authentication required. Submit mfaToken and verification code.',
         mfaToken: mfaSessionToken,
         userId: user.id,
       });
@@ -209,8 +237,9 @@ export const authRoutes: FastifyPluginAsync = async (fastify) => {
   // ---------------------------------------------------------------------------
   fastify.post('/api/v1/auth/mfa/verify', async (request, reply) => {
     const body = request.body as {
-      userId: string;
-      code: string;
+      userId?: string;
+      mfaToken?: string;
+      code?: string;
     };
 
     if (!body.userId || !body.code) {
@@ -220,12 +249,28 @@ export const authRoutes: FastifyPluginAsync = async (fastify) => {
       });
     }
 
+    if (!body.mfaToken) {
+      return reply.status(401).send({
+        error: 'Unauthorized',
+        message: 'A valid single-use mfaToken from login is required.',
+      });
+    }
+
+    const pending = mfaPendingTokens.get(body.mfaToken);
+    if (!pending || pending.expiresAt < Date.now() || pending.userId !== body.userId) {
+      mfaPendingTokens.delete(body.mfaToken);
+      return reply.status(401).send({
+        error: 'Unauthorized',
+        message: 'MFA challenge token is invalid or expired.',
+      });
+    }
+
     const user = store.getAuthUserById(body.userId);
     if (!user) {
+      mfaPendingTokens.delete(body.mfaToken);
       return reply.status(404).send({ error: 'Not Found', message: 'User not found' });
     }
 
-    // Validate 6-digit TOTP (mock or test code accepted in testbed, e.g. '123456' or valid numeric code)
     if (body.code.length !== 6 || !/^\d{6}$/.test(body.code)) {
       return reply.status(400).send({
         error: 'Invalid Code',
@@ -233,6 +278,18 @@ export const authRoutes: FastifyPluginAsync = async (fastify) => {
       });
     }
 
+    const totpValid = user.mfaSecret
+      ? verifyTotpCode(user.mfaSecret, body.code)
+      : false;
+    const testFallback = process.env.NODE_ENV === 'test' && body.code === '123456';
+    if (!totpValid && !testFallback) {
+      return reply.status(401).send({
+        error: 'Unauthorized',
+        message: 'Invalid MFA verification code.',
+      });
+    }
+
+    mfaPendingTokens.delete(body.mfaToken);
     const token = `su-tok-${randomBytes(24).toString('hex')}`;
     const session = store.createSession(user.id, token, request.ip, request.headers['user-agent']);
 
@@ -307,7 +364,8 @@ export const authRoutes: FastifyPluginAsync = async (fastify) => {
     return reply.send({
       success: true,
       message: 'If an account exists with this email, password reset instructions have been sent.',
-      resetToken, // Included in response for test execution / local verification
+      deliveryStatus: process.env.SMTP_HOST ? 'QUEUED' : 'EMAIL_ADAPTER_NOT_CONNECTED',
+      ...(process.env.NODE_ENV === 'test' ? { resetToken } : {}),
     });
   });
 

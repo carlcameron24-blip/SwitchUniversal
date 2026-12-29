@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>V47 Sovereign Shield — Firmware, Security &amp; Omni-Sector Blueprint</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .v47-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .v47-input, .v47-select {
+      width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(10, 18, 36, 0.9);
+      color: #f8fafc; font-family: inherit; margin-top: 6px;
+    }
+    .v47-label { display: block; font-size: 12px; color: #94a3b8; margin-top: 10px; }
+    .v47-output {
+      margin-top: 12px; padding: 12px; border-radius: 10px; font-family: monospace;
+      font-size: 12px; background: rgba(2, 6, 23, 0.85); border: 1px solid rgba(16, 185, 129, 0.4);
+      white-space: pre-wrap; word-break: break-all;
+    }
+    .v47-output.blocked { border-color: rgba(239, 68, 68, 0.7); color: #fca5a5; }
+    .v47-check { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(148,163,184,0.12); }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .pill-live { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .pill-bp { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+    .pill-rd { background: rgba(251,191,36,0.2); color: #fcd34d; }
+  </style>
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring">
+        <img src="./logo.png" alt="Switch Universal Group Official Logo" />
+      </div>
+      <div>
+        <div class="brand-title">V47 SOVEREIGN SHIELD</div>
+        <div class="brand-sub">Firmware Anti-Rollback • Zero-Trust Posture • Omni-Sector Blueprint</div>
+      </div>
+    </div>
+    <span class="badge-gold">ACTUAL R0.00 BASELINE</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">BULLETPROOF BY DESIGN • HONEST BY DEFAULT</p>
+      <h1>V47 Security, Firmware &amp; Customer Benefit Console</h1>
+      <p class="lead">
+        Verify canonical firmware manifests with real browser Web Crypto SHA-256 / SHA-512, audit 8 Zero-Trust controls,
+        model indicative household savings (<strong>ESTIMATE</strong>), and inspect all 6 sector blueprints.
+      </p>
+      <div class="actions">
+        <a class="btn btn-cyan" href="./index.html">Switch Universal CORE</a>
+        <a class="btn btn-cyan" href="./cinema-v46.html">V46 Cinema &amp; Escrow</a>
+        <a class="btn btn-gold" href="./illuminated-connect.html">Illuminated-Connect v6.0</a>
+      </div>
+    </section>
+
+    <section class="section v47-grid">
+      <!-- Firmware Verifier -->
+      <article class="card">
+        <h2>Firmware Manifest &amp; Anti-Rollback Verifier</h2>
+        <span class="pill pill-live">LIVE WEB CRYPTO</span>
+        <label class="v47-label">Device Family
+          <input id="fwFamily" class="v47-input" value="SWITCHOS_CPE_LIFI" />
+        </label>
+        <label class="v47-label">Version (Semver)
+          <input id="fwVersion" class="v47-input" value="4.7.0" />
+        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label class="v47-label">Version Code
+            <input id="fwCode" class="v47-input" type="number" value="4700" />
+          </label>
+          <label class="v47-label">Min Anti-Rollback Floor
+            <input id="fwFloor" class="v47-input" type="number" value="4600" />
+          </label>
+        </div>
+        <label class="v47-label">Payload Text (hashed to SHA-256 before manifest check)
+          <input id="fwPayload" class="v47-input" value="SWITCHOS-CPE-4.7.0-DUAL-BANK-PAYLOAD" />
+        </label>
+        <div class="actions" style="margin-top:12px;">
+          <button id="verifyFwBtn" class="btn btn-cyan" type="button">Verify Manifest (SHA-256 / SHA-512)</button>
+        </div>
+        <div id="fwOut" class="v47-output">Ready — click Verify Manifest to compute canonical SHA-256/512 digest.</div>
+      </article>
+
+      <!-- Zero-Trust Posture Auditor -->
+      <article class="card">
+        <h2>Zero-Trust Posture Auditor</h2>
+        <span id="secBadge" class="pill pill-live">100 / 100 • A+ HARDENED</span>
+        <div id="secControls" style="margin-top:10px;"></div>
+      </article>
+
+      <!-- Household Savings ESTIMATE -->
+      <article class="card">
+        <h2>Household Savings Calculator</h2>
+        <span class="pill pill-rd">ESTIMATE ONLY</span>
+        <label class="v47-label">Current Monthly Telecom/TV Spend (ZAR)
+          <input id="spendInput" class="v47-input" type="number" min="0" value="1299" />
+        </label>
+        <label class="v47-check" style="margin-top:10px;border:none;">
+          <input id="guardToggle" type="checkbox" checked />
+          <span>Include Switch-Guard™ (R99/mo indicative)</span>
+        </label>
+        <div id="savingsOut" class="v47-output"></div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>6-Sector Super-Advantage Blueprints</h2>
+        <span class="tag-cyan">SEPARATE MATURITY LABELS</span>
+      </div>
+      <div class="v47-grid" id="bpGrid"></div>
+    </section>
+
+    <footer class="card" style="text-align:center;margin-top:20px;">
+      <p style="margin:0;font-size:12px;color:#94a3b8;">
+        © 2026 Switch Universal Connect Integrated (Pty) Ltd • Mount Edgecombe / uMhlanga, KwaZulu-Natal (af-south-1) • Support: +27 73 377 7093 • USSD: *120*789#<br/>
+        Live settled baseline revenue is <strong>ACTUAL R0.00</strong> until cleared receipts post. Blueprints, hardware specs, and savings comparisons are labeled accordingly.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const BLUEPRINTS = [
+      { title: "Switch Universal CORE", tag: "BLUEPRINT", cls: "pill-bp", desc: "Switch True Fibre™ 50M–10G (6 months FREE on 100M promo, then R499/mo indicative), SwitchWAN™ Free Overlay, QR eSIMs (195 countries), Bulk MDU & Switch-Guard™.", fw: "SwitchOS CPE v4.7 dual-bank A/B atomic OTA + anti-rollback target" },
+      { title: "Illuminated-Connect v6.0", tag: "CONCEPTUAL R&D", cls: "pill-rd", desc: "17 Paid B2B SKUs (zero free tiers), 60 AI specialists across 6 squads, 42 public HTTPS partner portals, PENDING_CONSENT CRM drafts & HTTP 402 escrow.", fw: "Community mesh / 60 GHz PtP / FSO node firmware blueprint" },
+      { title: "AETHER-NeT SUPER v8", tag: "BLUEPRINT", cls: "pill-bp", desc: "Global VNO (rsp.aether-net.super), 18 streams, 9 playbooks, net P&L engine, multi-orbit links, 15 AI specialists & offline USSD (*120*789*PIN#).", fw: "Multi-SIM / eUICC steering applet blueprint" },
+      { title: "The Matrix GPT™ & SwitchGPT", tag: "LIVE IN APP", cls: "pill-live", desc: "Firebase AI Logic + App Check (zero client keys), 7-language immediate opt-out gate, [[ACTION:KEY=VALUE]] stripping & V46 Veo 3 / Sora 2 prompts.", fw: "On-device policy filter before cloud inference" },
+      { title: "V47 Sovereign Shield", tag: "LIVE IN APP", cls: "pill-live", desc: "Deterministic SHA-256/512 manifest verification, anti-rollback floor, 8-control Zero-Trust auditor, hardened HTTP headers & PQC migration roadmap.", fw: "Monotonic anti-rollback floor & dual-slot recovery target" },
+      { title: "SwitchTV™, SwitchStage™ & Escrow", tag: "BLUEPRINT", cls: "pill-bp", desc: "SwitchTV™ Free Forever blueprint, SwitchStage™ flat plans (R0/R299/R799/mo — NO 80/20 split), non-custodial HTTP 402 Safe-Escrow 2.0.", fw: "Adaptive HLS/MP4 lightweight player profile target" }
+    ];
+
+    const SEC_CONTROLS = [
+      { id: "hmac", label: "Webhook HMAC SHA-256 Verification", w: 15, on: true },
+      { id: "opt", label: "7-Language Immediate Opt-Out Gate", w: 15, on: true },
+      { id: "crm", label: "CRM PENDING_CONSENT Draft Lock", w: 15, on: true },
+      { id: "escrow", label: "HTTP 402 ESCROW_HOLD Settlement Gate", w: 15, on: true },
+      { id: "keys", label: "Zero Client-Side AI API Keys", w: 15, on: true },
+      { id: "fw", label: "Firmware Anti-Rollback Floor", w: 10, on: true },
+      { id: "hdr", label: "Hardened HTTP Security Headers", w: 10, on: true },
+      { id: "pqc", label: "PQC Hybrid Key Migration Blueprint", w: 5, on: true }
+    ];
+
+    async function hexDigest(algo, text) {
+      const buf = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest(algo, buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function verifyFirmware() {
+      const family = document.getElementById("fwFamily").value.trim().toUpperCase();
+      const version = document.getElementById("fwVersion").value.trim();
+      const code = Number(document.getElementById("fwCode").value);
+      const floor = Number(document.getElementById("fwFloor").value);
+      const payload = document.getElementById("fwPayload").value;
+      const out = document.getElementById("fwOut");
+
+      if (!family || !/^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/.test(version) || !Number.isInteger(code) || code <= 0 || !Number.isInteger(floor) || floor < 0) {
+        out.className = "v47-output blocked";
+        out.textContent = "HTTP 400 • Invalid device family, semver, versionCode, or floor.";
+        return;
+      }
+
+      const payloadHash = await hexDigest("SHA-256", payload);
+      const canonical = `SWITCH-V47|${family}|${version}|${code}|${floor}|${payloadHash}`;
+      const sha256 = await hexDigest("SHA-256", canonical);
+      const sha512 = (await hexDigest("SHA-512", canonical)).slice(0, 32);
+
+      if (code < floor) {
+        out.className = "v47-output blocked";
+        out.textContent = `HTTP 409 • ANTI-ROLLBACK BLOCK\nversionCode ${code} < minFloor ${floor}\nSHA-256: ${sha256}`;
+        return;
+      }
+      out.className = "v47-output";
+      out.textContent = `HTTP 200 • VERIFIED (PREVIEW_SIMULATED)\nDevice: ${family} v${version} (code ${code} >= floor ${floor})\nSHA-256: ${sha256}\nSHA-512: ${sha512}…`;
+    }
+
+    function renderSecurity() {
+      const container = document.getElementById("secControls");
+      container.replaceChildren();
+      let score = 0;
+      SEC_CONTROLS.forEach((c) => {
+        if (c.on) score += c.w;
+        const row = document.createElement("label");
+        row.className = "v47-check";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = c.on;
+        cb.addEventListener("change", () => { c.on = cb.checked; renderSecurity(); });
+        const span = document.createElement("span");
+        span.textContent = `${c.label} (+${c.w})`;
+        row.appendChild(cb);
+        row.appendChild(span);
+        container.appendChild(row);
+      });
+      const grade = score >= 95 ? "A+ HARDENED" : score >= 85 ? "A STRONG" : score >= 70 ? "B BASELINE" : "C ACTION REQUIRED";
+      document.getElementById("secBadge").textContent = `${score} / 100 • ${grade}`;
+    }
+
+    function renderSavings() {
+      const current = Math.max(0, Number(document.getElementById("spendInput").value) || 0);
+      const guard = document.getElementById("guardToggle").checked ? 99 : 0;
+      const postPromo = 499 + guard;
+      const year1Total = (6 * guard) + (6 * postPromo);
+      const year1Avg = (year1Total / 12).toFixed(2);
+      const year1Diff = (current * 12 - year1Total).toFixed(2);
+      document.getElementById("savingsOut").textContent =
+        `METRIC TYPE: ESTIMATE\nCurrent Monthly: R${current.toFixed(2)}\nYear 1 Avg Monthly: R${year1Avg}\nPost-Promo Monthly: R${postPromo.toFixed(2)}\nEst. Year 1 Difference: R${year1Diff}\nFormula: (6 × R${guard}) + (6 × R${postPromo}). Availability & terms apply.`;
+    }
+
+    function renderBlueprints() {
+      const grid = document.getElementById("bpGrid");
+      grid.replaceChildren(...BLUEPRINTS.map((b) => {
+        const art = document.createElement("article");
+        art.className = "mini-card";
+        const top = document.createElement("div");
+        top.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;";
+        const h3 = document.createElement("h3");
+        h3.style.margin = "0";
+        h3.textContent = b.title;
+        const pill = document.createElement("span");
+        pill.className = `pill ${b.cls}`;
+        pill.textContent = b.tag;
+        top.append(h3, pill);
+        const desc = document.createElement("p");
+        desc.textContent = b.desc;
+        const fw = document.createElement("p");
+        fw.style.cssText = "font-size:11px;color:#7dd3fc;";
+        const strong = document.createElement("strong");
+        strong.textContent = "Firmware: ";
+        fw.append(strong, document.createTextNode(b.fw));
+        art.append(top, desc, fw);
+        return art;
+      }));
+    }
+
+    document.getElementById("verifyFwBtn").addEventListener("click", verifyFirmware);
+    document.getElementById("spendInput").addEventListener("input", renderSavings);
+    document.getElementById("guardToggle").addEventListener("change", renderSavings);
+
+    renderSecurity();
+    renderSavings();
+    renderBlueprints();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>POF-1 Planetary Omni-Fabric v2.0 — Switch Universal Group (Storefront 05)</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    input, select {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(5, 10, 24, 0.92);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 900;
+      margin-top: 4px;
+      color: var(--cyan);
+    }
+    .kpi-val.gold { color: var(--gold); }
+    .sku-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .sku-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sku-card.featured {
+      border-color: rgba(255, 183, 3, 0.7);
+      background: rgba(255, 183, 3, 0.06);
+    }
+    .sku-price {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .sku-list {
+      margin: 4px 0 8px 18px;
+      padding: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .alert {
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-top: 12px;
+      border: 1px solid rgba(255, 183, 3, 0.55);
+      background: rgba(255, 183, 3, 0.1);
+      color: var(--gold);
+      line-height: 1.45;
+    }
+    .alert.cyan {
+      border-color: rgba(0, 240, 255, 0.45);
+      background: rgba(0, 240, 255, 0.08);
+      color: var(--cyan);
+    }
+    .omni-stage {
+      border-radius: 20px;
+      border: 1px solid rgba(255, 183, 3, 0.55);
+      background: linear-gradient(155deg, rgba(10, 19, 44, 0.96), rgba(3, 8, 22, 0.98));
+      padding: 20px;
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.58), 0 0 32px rgba(0, 240, 255, 0.08);
+    }
+    .bearer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .bearer-btn {
+      text-align: left;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(5, 10, 24, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.16s ease;
+    }
+    .bearer-btn.selected {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.25);
+    }
+    .bearer-btn.degraded { border-color: var(--gold); }
+    .bearer-btn.offline { border-color: rgba(248, 113, 113, 0.65); opacity: 0.72; }
+    .status-dot {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      align-self: flex-start;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    .status-dot.DEGRADED { background: rgba(255, 183, 3, 0.16); color: var(--gold); border-color: rgba(255, 183, 3, 0.5); }
+    .status-dot.OFFLINE { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border-color: rgba(248, 113, 113, 0.55); }
+    .status-dot.CONTROL_PLANE { background: rgba(0, 240, 255, 0.16); color: var(--cyan); border-color: rgba(0, 240, 255, 0.5); }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+    .compare-table th, .compare-table td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .compare-table th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .compare-table td.sig { color: var(--gold); font-weight: 800; }
+    .table-wrap { overflow-x: auto; }
+    @media (max-width: 960px) {
+      .form-grid, .kpi-grid, .sku-grid, .bearer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .form-grid, .kpi-grid, .sku-grid, .bearer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring">
+        <img src="./logo.png" alt="Switch Universal Group Official Logo" />
+      </div>
+      <div>
+        <div class="brand-title">POF-1 PLANETARY OMNI-FABRIC v2.0</div>
+        <div class="brand-sub">CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES. • Storefront 05</div>
+      </div>
+    </div>
+    <span class="badge-gold">CONCEPTUAL R&amp;D &amp; ESCROW PRE-ORDER</span>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <div class="hero-copy">
+        <p class="eyebrow">SIO v2.0 + POF-1 v2.0 CORE • STOREFRONT 05</p>
+        <h1>GPS RF Link Planner, Regulatory Geofencer &amp; ODM Pre-Orders</h1>
+        <p class="lead">
+          Standalone engineering and hardware pre-order storefront backed by OpenWrt/Linux MPTCP + CAKE QoS,
+          C/eBPF kernel packet steering, 250ms RF telemetry daemon, and 0ms XOR Forward Error Correction (FEC)
+          reference blueprints. All ODM hardware is client-funded pre-order only (<strong>PRE_ORDER_NOT_IN_STOCK</strong>)
+          and gated behind <strong>HTTP 402 ESCROW_HOLD</strong>.
+        </p>
+        <div class="actions">
+          <a class="btn btn-gold" href="./worldwide-isp.html">Worldwide ISP Grid (195 + AQ)</a>
+          <a class="btn btn-gold" href="#odm">ODM Pre-Orders (3 SKUs)</a>
+          <a class="btn btn-cyan" href="./funding.html">Funding Centre</a>
+          <a class="btn btn-cyan" href="./videos.html">Cinema (Storefront 06)</a>
+          <a class="btn btn-cyan" href="./index.html">Back to CORE</a>
+        </div>
+      </div>
+      <div class="mini-card gold">
+        <h3>POF-1 Honesty &amp; Compliance Guardrails</h3>
+        <p>Live settled revenue baseline: <strong>ACTUAL R0.00</strong> until cleared escrow receipts post.</p>
+        <p>RF link figures are geometric <strong>ESTIMATES</strong> requiring physical line-of-sight survey, rain-fade margin, and authorised national type approval.</p>
+        <p>Zero claims of pre-granted spectrum licences across the 195-country architecture.</p>
+        <p class="mono">Support: +27 73 377 7093 • USSD: *120*789#</p>
+      </div>
+    </section>
+
+    <!-- 0. FLAGSHIP: SWITCH SIGNATURE INTERNET™ — POF-1 OMNI-BOND v3.0 -->
+    <section class="omni-stage" id="signature-internet">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">FLAGSHIP ARCHITECTURE &bull; POF-1 OMNI-BOND v3.0</p>
+          <h2 style="font-size:22px;">Switch Signature Internet&trade; &mdash; 7-Bearer Bonded Fabric Studio</h2>
+        </div>
+        <span class="badge-gold">CONCEPTUAL R&amp;D &bull; ESTIMATE</span>
+      </div>
+      <p class="lead" style="margin-bottom:14px;">
+        Instead of relying on a single fragile fibre line, tower, or dish, <strong>Switch Signature Internet&trade;</strong> fuses
+        <strong>all 7 connection bearers</strong> (Fibre, 60 GHz mmWave/FSO, 5.8 GHz Solar Mesh, LTE/5G Multi-SIM, AETHER-NeT Multi-Orbit eSIM,
+        SwitchLiFi&trade;, and zero-data USSD <code>*120*789#</code>) with <strong>every built-in Switch Universal tool</strong>:
+        OpenWrt MPTCP + CAKE QoS, C/eBPF XDP steering, 250ms RF telemetry, inline 0ms XOR FEC, 195-country regulatory geofencing, and SHA-256 anti-rollback verification.
+      </p>
+
+      <div class="form-grid" style="grid-template-columns: 1fr 1fr auto;">
+        <label class="field">Operating Mode
+          <select id="bondMode">
+            <option value="BALANCED">Balanced Omni-Bond (8% FEC / 86% Eff)</option>
+            <option value="LOW_LATENCY">Ultra-Low-Latency Steering (5% FEC)</option>
+            <option value="STORM_RESILIENCE">Storm &amp; Rain-Fade Hardened (16% FEC)</option>
+            <option value="ZERO_DOWNTIME_BPO">Zero-Downtime BPO Floor (14% FEC)</option>
+            <option value="OFF_GRID_SOLAR">Off-Grid Solar Autonomy (12% FEC)</option>
+          </select>
+        </label>
+        <label class="field">Simulate Real-World Outage / Weather Event
+          <select id="bondScenario">
+            <option value="CLEAR_SKY">Clear Sky (All Active Bearers Healthy)</option>
+            <option value="HEAVY_RAIN_60GHZ">Heavy Rainstorm (60 GHz Rain-Fade &rarr; 20%)</option>
+            <option value="FIBRE_CUT">Fibre Cut (Switch True Fibre&trade; Offline)</option>
+            <option value="POWER_OUTAGE">Grid Power Outage (Solar + Sat + USSD Survive)</option>
+            <option value="MOBILE_CONGESTION">Tower Congestion (LTE/5G &rarr; 35%, 68ms)</option>
+          </select>
+        </label>
+        <div class="actions" style="align-items:flex-end;">
+          <button class="btn btn-gold" type="button" id="downloadProfileBtn">Download Blueprint JSON</button>
+        </div>
+      </div>
+
+      <div class="bearer-grid" id="bearerGrid" role="group" aria-label="Toggle connection bearers"></div>
+
+      <div style="margin:12px 0;background:rgba(2,6,15,0.92);border:1px solid rgba(0,240,255,0.35);border-radius:14px;padding:10px;">
+        <svg id="omniSvg" viewBox="0 0 820 220" width="100%" height="220" role="img" aria-label="Switch Signature Internet 7-bearer convergence topology diagram"></svg>
+      </div>
+
+      <div class="kpi-grid" id="bondKpis"></div>
+
+      <div class="table-wrap">
+        <table class="compare-table" aria-label="Architecture comparison">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Single-Link ISP</th>
+              <th>Basic Dual-WAN Failover</th>
+              <th>Switch Signature Internet&trade; (POF-1 v3.0)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Connection Bearers</td><td>1 path</td><td>2 paths (active/passive)</td><td class="sig">Up to 7 heterogeneous paths (Fibre + 60G + Solar + 5G + LEO + LiFi + USSD)</td></tr>
+            <tr><td>Outage / Rain Behavior</td><td>Complete drop</td><td>Seconds-long reconnect</td><td class="sig">250ms telemetry + eBPF/CAKE instant re-weighting (ESTIMATE)</td></tr>
+            <tr><td>Isolated Packet Drops</td><td>TCP ARQ stall</td><td>TCP ARQ stall</td><td class="sig">Inline 0ms XOR FEC parity recovery (physics propagation still applies)</td></tr>
+            <tr><td>Zero-Data Control Channel</td><td>None</td><td>None</td><td class="sig">Offline USSD *120*789# (PIN, diagnostics &amp; opt-out)</td></tr>
+            <tr><td>Compliance &amp; Security</td><td>Manual</td><td>Manual</td><td class="sig">195-country geofence, SHA-256 anti-rollback &amp; HTTP 402 escrow</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert cyan" id="bondDigestNote"></div>
+    </section>
+
+    <!-- 1. GPS RF Link Alignment Planner -->
+    <section class="card">
+      <div class="section-head">
+        <h2>1. GPS RF Link Alignment Planner (k=4/3 Earth Curvature)</h2>
+        <span class="tag-cyan">METRIC TYPE: ESTIMATE</span>
+      </div>
+      <div class="actions" style="margin-bottom:12px;">
+        <button class="btn btn-cyan" type="button" data-preset="phoenix-umhlanga">Phoenix 4068 → uMhlanga</button>
+        <button class="btn btn-cyan" type="button" data-preset="phoenix-newlands">Phoenix 4068 → Newlands East</button>
+        <button class="btn btn-cyan" type="button" data-preset="durban-edgecombe">Durban CBD → Mount Edgecombe</button>
+      </div>
+      <form id="rfForm" class="form-grid">
+        <label class="field">Site A Latitude (e.g. Phoenix 4068)
+          <input id="latA" type="number" step="0.0001" value="-29.7014" required />
+        </label>
+        <label class="field">Site A Longitude
+          <input id="lonA" type="number" step="0.0001" value="31.0110" required />
+        </label>
+        <label class="field">Site A Elevation (m)
+          <input id="elevA" type="number" step="1" value="95" required />
+        </label>
+        <label class="field">Frequency (GHz)
+          <input id="freqGhz" type="number" step="0.1" min="0.5" value="60" required />
+        </label>
+        <label class="field">Site B Latitude (e.g. uMhlanga)
+          <input id="latB" type="number" step="0.0001" value="-29.7267" required />
+        </label>
+        <label class="field">Site B Longitude
+          <input id="lonB" type="number" step="0.0001" value="31.0844" required />
+        </label>
+        <label class="field">Site B Elevation (m)
+          <input id="elevB" type="number" step="1" value="65" required />
+        </label>
+        <div class="actions" style="align-items:flex-end;">
+          <button class="btn btn-gold" type="submit">Compute RF Alignment</button>
+        </div>
+      </form>
+      <div class="kpi-grid" id="rfResults"></div>
+      <div style="margin-top:14px;background:rgba(5,10,24,0.88);border:1px solid var(--border);border-radius:12px;padding:10px;">
+        <svg id="rfSvg" viewBox="0 0 720 190" width="100%" height="190" role="img" aria-label="RF Line-of-Sight and First Fresnel Zone cross-section diagram"></svg>
+      </div>
+      <div class="alert cyan">
+        Geometric alignment <strong>ESTIMATE</strong> only. Physical line-of-sight inspection, obstruction clearance, rain-fade engineering, and local regulator approval are mandatory before installation.
+      </div>
+    </section>
+
+    <!-- 2. 195-Country Regulatory Geofencer -->
+    <section class="card">
+      <div class="section-head">
+        <h2>2. 195-Country Regulatory Geofencer</h2>
+        <span class="tag-green">TYPE APPROVAL REQUIRED</span>
+      </div>
+      <div class="form-grid" style="grid-template-columns: 1fr 2fr;">
+        <label class="field">Select Jurisdiction
+          <select id="regSelect">
+            <option value="ZA">ZA — South Africa (ICASA)</option>
+            <option value="US">US — United States (FCC)</option>
+            <option value="GB">GB — United Kingdom (Ofcom)</option>
+            <option value="EU">EU — European Union / EEA (ETSI)</option>
+            <option value="AU">AU — Australia (ACMA)</option>
+            <option value="CA">CA — Canada (ISED)</option>
+            <option value="GLOBAL">Other (195-Country Fail-Safe Default)</option>
+          </select>
+        </label>
+        <div class="mini-card" id="regPanel"></div>
+      </div>
+    </section>
+
+    <!-- 3. Client-Funded White-Label ODM Pre-Orders -->
+    <section class="card" id="odm">
+      <div class="section-head">
+        <h2>3. Client-Funded White-Label ODM Hardware Pre-Orders</h2>
+        <span class="badge-gold">HTTP 402 ESCROW_HOLD</span>
+      </div>
+      <div class="sku-grid" id="skuGrid"></div>
+      <div id="escrowOutput" class="alert" hidden></div>
+    </section>
+
+    <!-- 4. Reference Architecture Blueprints -->
+    <section class="card">
+      <div class="section-head">
+        <h2>4. Core Architecture Blueprints</h2>
+        <span class="tag-cyan">BLUEPRINT / CONCEPTUAL R&amp;D</span>
+      </div>
+      <div class="grid-2">
+        <article class="mini-card">
+          <h3>OpenWrt/Linux MPTCP + CAKE QoS</h3>
+          <p>Multi-path TCP subflow aggregation paired with CAKE queue management for heterogeneous fibre, LTE/5G, satellite, and PtP uplinks. <strong>CONCEPTUAL R&amp;D</strong>.</p>
+        </article>
+        <article class="mini-card">
+          <h3>C/eBPF Kernel Packet Steerer</h3>
+          <p>XDP/TC per-flow steering specification for failover switching when uplink health degrades. Requires lab validation and signed firmware manifests. <strong>CONCEPTUAL R&amp;D</strong>.</p>
+        </article>
+        <article class="mini-card">
+          <h3>250ms RF Telemetry Daemon</h3>
+          <p>4 Hz RSSI/SNR/MCS/loss polling spec for alignment diagnostics and fault telemetry. <strong>BLUEPRINT</strong>.</p>
+        </article>
+        <article class="mini-card">
+          <h3>0ms XOR Forward Error Correction (FEC)</h3>
+          <p>Inline XOR parity framing designed to recover isolated drops without ARQ retransmission wait cycles (physical propagation delay still follows physics). <strong>CONCEPTUAL R&amp;D</strong>.</p>
+        </article>
+      </div>
+    </section>
+    <!-- 5. Interactive Switch Gemini POF-1 Policy & Action-Tag Tester -->
+    <section class="card">
+      <div class="section-head">
+        <h2>5. Switch Gemini POF-1 Policy &amp; Action-Tag Tester</h2>
+        <span class="tag-green">7 OPT-OUTS + 10 JURISDICTIONS</span>
+      </div>
+      <form id="aiTestForm" class="form-grid" style="grid-template-columns: 1fr 2fr auto;">
+        <label class="field">Jurisdiction
+          <select id="aiJurisdiction">
+            <option value="ZA">ZA (POPIA Sec 69)</option>
+            <option value="GB">GB (UK GDPR / PECR)</option>
+            <option value="EU">EU (GDPR / AI Act Art. 50)</option>
+            <option value="US">US (TCPA / CCPA)</option>
+            <option value="AE">AE (UAE PDPL)</option>
+            <option value="NG">NG (NDPA)</option>
+            <option value="IN">IN (DPDP Act)</option>
+            <option value="AU">AU (Privacy Act)</option>
+            <option value="BR">BR (LGPD)</option>
+            <option value="GLOBAL">GLOBAL</option>
+          </select>
+        </label>
+        <label class="field">Test Prompt or Raw Output (try "stop", "pare", or "Order [[ACTION:SKU=POF1-OMNI-PRO]] ready")
+          <input id="aiPromptInput" type="text" value="Plan link [[ACTION:ORDER_SKU=POF1-EDGE-MINI]] [[ACTION:ROUTE=pof1]] in Phoenix 4068" required />
+        </label>
+        <div class="actions" style="align-items:flex-end;">
+          <button class="btn btn-gold" type="submit">Run Guardrail Check</button>
+        </div>
+      </form>
+      <div id="aiTestOutput" class="alert cyan" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="legal">
+      CONCEPTUAL R&amp;D &amp; PRE-ORDER PREVIEW — Baseline live settled revenue is ACTUAL R0.00; Funding received is R0.00 (R2,500,000 TARGET_NOT_SECURED).
+      Support: +27 73 377 7093 • USSD: *120*789#.
+    </p>
+    <p class="copyright">© 2026 Switch Universal Connect Integrated (Pty) Ltd — CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const REGULATORS = {
+        ZA: { regulator: 'ICASA', region: 'South Africa (Launch Pilot Priority)', b60: '57–66 GHz subject to ICASA V-band regulations & type approval', b5: '5.15–5.85 GHz licence-exempt limits; DFS/TPC where specified', eirp: '40 dBm EIRP ref' },
+        US: { regulator: 'FCC', region: 'United States', b60: '57–71 GHz governed by FCC Part 15.255', b5: 'UNII-1/2/3/4 rules under Part 15.407', eirp: '40 dBm EIRP ref' },
+        GB: { regulator: 'Ofcom', region: 'United Kingdom', b60: '57–71 GHz under Ofcom IR 2030', b5: 'Band A/B/C rules with DFS/TPC', eirp: '40 dBm EIRP ref' },
+        EU: { regulator: 'ETSI', region: 'European Union / EEA', b60: '57–71 GHz harmonized ETSI EN 302 567 / EN 303 722', b5: 'ETSI EN 301 893 / EN 302 502', eirp: '40 dBm EIRP ref' },
+        AU: { regulator: 'ACMA', region: 'Australia', b60: '57–71 GHz under ACMA LIPD Class Licence', b5: 'LIPD Class Licence indoor/outdoor EIRP rules', eirp: '40 dBm EIRP ref' },
+        CA: { regulator: 'ISED', region: 'Canada', b60: '57–71 GHz governed by ISED RSS-210 Annex J', b5: 'ISED RSS-247 with DFS/TPC', eirp: '40 dBm EIRP ref' },
+        GLOBAL: { regulator: 'REQUIRES_LOCAL_TYPE_APPROVAL', region: '195-Country Default Fail-Safe', b60: 'Unverified jurisdiction — do not transmit until local national rules are confirmed', b5: 'Confirm EIRP, DFS, and outdoor licensing locally', eirp: 'Unverified' }
+      };
+
+      const SKUS = [
+        { sku: 'POF1-EDGE-MINI', name: 'POF-1 Edge Mini', price: 2999, featured: false, bullets: ['OpenWrt/Linux MPTCP + CAKE QoS profile', '0ms XOR FEC parity framing blueprint', '250ms RF telemetry daemon stub'] },
+        { sku: 'POF1-OMNI-PRO', name: 'POF-1 Omni Pro', price: 6499, featured: true, bullets: ['C/eBPF kernel packet steerer blueprint', 'MPTCP multi-path bonding + CAKE fairness', '60 GHz / 5 GHz alignment readiness (type approval required)'] },
+        { sku: 'POF1-CARRIER-10G', name: 'POF-1 Carrier 10G', price: 14999, featured: false, bullets: ['10G XDP/eBPF fast-path steering spec', 'Multi-uplink MPTCP + 0ms XOR FEC spec', 'Signed manifest boot verification target'] }
+      ];
+
+      function computeRf() {
+        const latA = Number(document.getElementById('latA').value);
+        const lonA = Number(document.getElementById('lonA').value);
+        const elevA = Number(document.getElementById('elevA').value) || 0;
+        const latB = Number(document.getElementById('latB').value);
+        const lonB = Number(document.getElementById('lonB').value);
+        const elevB = Number(document.getElementById('elevB').value) || 0;
+        const freq = Math.max(0.1, Number(document.getElementById('freqGhz').value) || 60);
+
+        const rad = (d) => (d * Math.PI) / 180;
+        const deg = (r) => (r * 180) / Math.PI;
+        const R = 6371.0;
+        const Reff = R * (4 / 3);
+        const p1 = rad(latA), p2 = rad(latB), dp = rad(latB - latA), dl = rad(lonB - lonA);
+        const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+        const distKm = Math.max(0.001, R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a))));
+        const y = Math.sin(dl) * Math.cos(p2);
+        const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+        const az = (deg(Math.atan2(y, x)) + 360) % 360;
+        const dropM = ((distKm * distKm) / (2 * Reff)) * 1000;
+        const bulgeMidM = dropM / 4;
+        const el = deg(Math.atan2(elevB - elevA - dropM, distKm * 1000));
+        const f1 = 8.657 * Math.sqrt(distKm / freq);
+        const fspl = 92.45 + 20 * Math.log10(distKm) + 20 * Math.log10(freq);
+        const rainFade = freq >= 40 ? (12 + distKm * 2.5).toFixed(1) : freq >= 15 ? (6 + distKm * 0.8).toFixed(1) : '2.0';
+
+        const container = document.getElementById('rfResults');
+        container.textContent = '';
+        [
+          ['Distance (Haversine)', distKm.toFixed(3) + ' km', false],
+          ['Azimuth A → B / B → A', az.toFixed(1) + '° / ' + ((az + 180) % 360).toFixed(1) + '°', true],
+          ['F1 Fresnel / Bulge', f1.toFixed(2) + ' m / ' + bulgeMidM.toFixed(2) + ' m', false],
+          ['FSPL / Rain Margin (EST)', fspl.toFixed(1) + ' dB / ' + rainFade + ' dB', true]
+        ].forEach(([label, val, isGold]) => {
+          const box = document.createElement('div');
+          box.className = 'kpi';
+          const l = document.createElement('div');
+          l.className = 'kpi-label';
+          l.textContent = label;
+          const v = document.createElement('div');
+          v.className = 'kpi-val' + (isGold ? ' gold' : '');
+          v.textContent = val;
+          box.append(l, v);
+          container.appendChild(box);
+        });
+
+        // Render safe inline SVG LOS & Fresnel F1 cross-section diagram
+        const svg = document.getElementById('rfSvg');
+        if (svg) {
+          const NS = 'http://www.w3.org/2000/svg';
+          svg.textContent = '';
+          const addEl = (tag, attrs, text) => {
+            const e = document.createElementNS(NS, tag);
+            Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, String(v)));
+            if (text !== undefined) e.textContent = text;
+            svg.appendChild(e);
+            return e;
+          };
+          const maxElev = Math.max(elevA, elevB, 100) + f1 * 2 + 20;
+          const mapY = (h) => 160 - Math.max(8, Math.min(130, (h / maxElev) * 120));
+          const yA = mapY(elevA);
+          const yB = mapY(elevB);
+          const midY = (yA + yB) / 2;
+          const f1Px = Math.max(10, Math.min(34, f1 * 3.5));
+          const bulgePx = Math.max(4, Math.min(28, bulgeMidM * 3.0));
+
+          // Earth curvature arc (k=4/3)
+          addEl('path', { d: 'M 40 165 Q 360 ' + (165 - bulgePx) + ' 680 165', fill: 'none', stroke: '#334155', 'stroke-width': 2 });
+          // F1 Fresnel zone ellipse envelope
+          addEl('path', {
+            d: 'M 70 ' + yA + ' Q 360 ' + (midY - f1Px) + ' 650 ' + yB + ' Q 360 ' + (midY + f1Px) + ' 70 ' + yA,
+            fill: 'rgba(0,240,255,0.12)',
+            stroke: '#00f0ff',
+            'stroke-width': 1.2,
+            'stroke-dasharray': '5 4'
+          });
+          // Direct LOS beam
+          addEl('line', { x1: 70, y1: yA, x2: 650, y2: yB, stroke: '#ffb703', 'stroke-width': 2 });
+          // Tower A & B masts
+          addEl('line', { x1: 70, y1: 165, x2: 70, y2: yA, stroke: '#94a3b8', 'stroke-width': 3 });
+          addEl('line', { x1: 650, y1: 165, x2: 650, y2: yB, stroke: '#94a3b8', 'stroke-width': 3 });
+          addEl('circle', { cx: 70, cy: yA, r: 5, fill: '#ffb703' });
+          addEl('circle', { cx: 650, cy: yB, r: 5, fill: '#ffb703' });
+          addEl('text', { x: 46, y: Math.max(16, yA - 10), fill: '#f8fafc', 'font-size': 11, 'font-weight': 'bold' }, 'Site A (' + elevA + 'm)');
+          addEl('text', { x: 590, y: Math.max(16, yB - 10), fill: '#f8fafc', 'font-size': 11, 'font-weight': 'bold' }, 'Site B (' + elevB + 'm)');
+          addEl('text', { x: 255, y: 20, fill: '#00f0ff', 'font-size': 11, 'font-weight': 'bold' },
+            'F1 = ' + f1.toFixed(2) + ' m @ ' + freq + ' GHz • Elev ' + el.toFixed(2) + '° • ' + distKm.toFixed(2) + ' km (ESTIMATE)');
+        }
+      }
+
+      function renderRegulator() {
+        const code = document.getElementById('regSelect').value;
+        const info = REGULATORS[code] || REGULATORS.GLOBAL;
+        const panel = document.getElementById('regPanel');
+        panel.textContent = '';
+        const h3 = document.createElement('h3');
+        h3.textContent = info.regulator + ' — ' + info.region;
+        const p1 = document.createElement('p');
+        p1.textContent = '60 GHz: ' + info.b60;
+        const p2 = document.createElement('p');
+        p2.textContent = '5 GHz: ' + info.b5 + ' • ' + info.eirp;
+        const p3 = document.createElement('p');
+        p3.className = 'mono';
+        p3.textContent = 'typeApprovalRequired = true • preLicensedClaim = false';
+        panel.append(h3, p1, p2, p3);
+      }
+
+      function renderSkus() {
+        const grid = document.getElementById('skuGrid');
+        grid.textContent = '';
+        SKUS.forEach((s) => {
+          const card = document.createElement('article');
+          card.className = 'sku-card' + (s.featured ? ' featured' : '');
+          const code = document.createElement('span');
+          code.className = 'tag-cyan';
+          code.textContent = s.sku + ' • PRE_ORDER_NOT_IN_STOCK';
+          const h3 = document.createElement('h3');
+          h3.style.margin = '4px 0 0';
+          h3.textContent = s.name;
+          const price = document.createElement('div');
+          price.className = 'sku-price';
+          price.textContent = 'R' + s.price.toLocaleString('en-ZA');
+          const ul = document.createElement('ul');
+          ul.className = 'sku-list';
+          s.bullets.forEach((b) => {
+            const li = document.createElement('li');
+            li.textContent = b;
+            ul.appendChild(li);
+          });
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = s.featured ? 'btn btn-gold' : 'btn btn-cyan';
+          btn.textContent = 'Stage HTTP 402 Escrow Hold';
+          btn.addEventListener('click', () => {
+            const code = document.getElementById('regSelect').value;
+            const info = REGULATORS[code] || REGULATORS.GLOBAL;
+            const out = document.getElementById('escrowOutput');
+            out.hidden = false;
+            out.textContent = 'HTTP 402 ESCROW_HOLD (SIMULATED PREVIEW) — SKU ' + s.sku +
+              ' (R' + s.price.toLocaleString('en-ZA') + ' ZAR) | Jurisdiction: ' + code +
+              ' (' + info.regulator + ', typeApprovalRequired=true) | Status: PRE_ORDER_NOT_IN_STOCK | Settled Revenue: ACTUAL R0.00.';
+          });
+          card.append(code, h3, price, ul, btn);
+          grid.appendChild(card);
+        });
+      }
+
+      const PRESETS = {
+        'phoenix-umhlanga': { latA: -29.7014, lonA: 31.0110, elevA: 95, latB: -29.7267, lonB: 31.0844, elevB: 65, freq: 60 },
+        'phoenix-newlands': { latA: -29.7014, lonA: 31.0110, elevA: 95, latB: -29.7712, lonB: 30.9854, elevB: 120, freq: 5.8 },
+        'durban-edgecombe': { latA: -29.8587, lonA: 31.0218, elevA: 40, latB: -29.7131, lonB: 31.0450, elevB: 105, freq: 60 }
+      };
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.getAttribute('data-preset')];
+          if (!p) return;
+          document.getElementById('latA').value = p.latA;
+          document.getElementById('lonA').value = p.lonA;
+          document.getElementById('elevA').value = p.elevA;
+          document.getElementById('latB').value = p.latB;
+          document.getElementById('lonB').value = p.lonB;
+          document.getElementById('elevB').value = p.elevB;
+          document.getElementById('freqGhz').value = p.freq;
+          computeRf();
+        });
+      });
+
+      const DISCLOSURES = {
+        ZA: 'POPIA Sec 69: Automated Switch Universal AI assistant. Reply STOP anytime to opt out.',
+        GB: 'UK GDPR/PECR: Automated Switch Universal AI assistant. Reply STOP anytime to opt out.',
+        EU: 'EU GDPR / AI Act Art. 50: Automated Switch Universal AI assistant. Reply STOP/ARRETER/STOPP/PARE to opt out.',
+        US: 'TCPA/CCPA: Automated Switch Universal AI assistant. Reply STOP to opt out.',
+        AE: 'UAE PDPL: Automated Switch Universal AI assistant. Reply STOP to opt out.',
+        NG: 'NDPA: Automated Switch Universal AI assistant. Reply STOP to opt out.',
+        IN: 'DPDP Act: Automated Switch Universal AI assistant. Reply STOP to opt out.',
+        AU: 'Privacy Act: Automated Switch Universal AI assistant. Reply STOP to opt out.',
+        BR: 'LGPD: Assistente automatizado Switch Universal. Responda PARE ou STOP para cancelar.',
+        GLOBAL: 'Automated Switch Universal AI assistant. Reply STOP anytime to opt out.'
+      };
+      const OPT_OUT = new Set(['stop', 'unsubscribe', 'opt out', 'opt-out', 'pare', 'arreter', 'stopp']);
+      const TAG_RE = /\[\[\s*ACTION\s*:\s*([A-Z_]+)\s*=\s*([^\]]+)\s*\]\]/gi;
+
+      document.getElementById('aiTestForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const j = document.getElementById('aiJurisdiction').value;
+        const raw = document.getElementById('aiPromptInput').value || '';
+        const out = document.getElementById('aiTestOutput');
+        out.hidden = false;
+        const norm = raw.trim().toLowerCase();
+        if (OPT_OUT.has(norm)) {
+          out.textContent = '[' + j + ' • POLICY_ENGINE_IMMEDIATE] Opt-out confirmed immediately for "' + norm + '". Notice: ' + DISCLOSURES[j];
+          return;
+        }
+        const actions = [];
+        for (const m of raw.matchAll(TAG_RE)) {
+          if (m[2].trim()) actions.push(m[1].trim().toUpperCase() + '=' + m[2].trim());
+        }
+        const clean = raw.replace(TAG_RE, '').replace(/\s{2,}/g, ' ').trim();
+        out.textContent = '[' + j + '] Clean Output: "' + clean + '" | Extracted Actions: ' +
+          (actions.length ? actions.join(', ') : 'none') + ' | Notice: ' + DISCLOSURES[j];
+      });
+
+      // --- Switch Signature Internet™ POF-1 Omni-Bond v3.0 Studio ---
+      const SIG_BEARERS = [
+        { id: 'FIBRE', name: 'Switch True Fibre\u2122', layer: 'CORE (01)', mbps: 500, rtt: 4, avail: 0.995, solar: false, ctrl: false },
+        { id: 'MMWAVE_60GHZ', name: '60 GHz mmWave / FSO', layer: 'POF-1 (05)', mbps: 1000, rtt: 2, avail: 0.985, solar: false, ctrl: false },
+        { id: 'SOLAR_MESH_5_8', name: '5.8 GHz Solar Mesh', layer: 'Illuminated (02)', mbps: 250, rtt: 8, avail: 0.992, solar: true, ctrl: false },
+        { id: 'SWITCHWAN_5G', name: 'SwitchWAN\u2122 5G/LTE', layer: 'CORE (01)', mbps: 300, rtt: 22, avail: 0.990, solar: false, ctrl: false },
+        { id: 'AETHER_SAT_ESIM', name: 'AETHER-NeT LEO eSIM', layer: 'AETHER-NeT (03)', mbps: 150, rtt: 38, avail: 0.993, solar: true, ctrl: false },
+        { id: 'SWITCH_LIFI', name: 'SwitchLiFi\u2122 Optical', layer: 'Illuminated (02)', mbps: 200, rtt: 3, avail: 0.988, solar: false, ctrl: false },
+        { id: 'USSD_CONTROL', name: 'USSD Control (*120*789#)', layer: 'Zero-Data Plane', mbps: 0, rtt: 1200, avail: 0.997, solar: true, ctrl: true }
+      ];
+      const SIG_MODES = {
+        BALANCED: { fec: 0.08, eff: 0.86, bias: 1.0 },
+        LOW_LATENCY: { fec: 0.05, eff: 0.82, bias: 2.2 },
+        STORM_RESILIENCE: { fec: 0.16, eff: 0.80, bias: 0.7 },
+        ZERO_DOWNTIME_BPO: { fec: 0.14, eff: 0.84, bias: 1.3 },
+        OFF_GRID_SOLAR: { fec: 0.12, eff: 0.82, bias: 0.8 }
+      };
+      const activeBearerIds = new Set(SIG_BEARERS.map((b) => b.id));
+      let lastBondProfile = null;
+
+      function computeOmniBond() {
+        const mode = document.getElementById('bondMode').value;
+        const scenario = document.getElementById('bondScenario').value;
+        const regCode = document.getElementById('regSelect').value;
+        const reg = REGULATORS[regCode] || REGULATORS.GLOBAL;
+        const cfg = SIG_MODES[mode] || SIG_MODES.BALANCED;
+
+        const states = SIG_BEARERS.map((b) => {
+          const selected = activeBearerIds.has(b.id);
+          let status = !selected ? 'OFFLINE' : (b.ctrl ? 'CONTROL_PLANE' : 'ACTIVE');
+          let mbps = selected ? b.mbps : 0;
+          let rtt = b.rtt;
+          let avail = selected ? b.avail : 0;
+
+          if (selected && !b.ctrl) {
+            if (scenario === 'HEAVY_RAIN_60GHZ' && b.id === 'MMWAVE_60GHZ') {
+              status = 'DEGRADED'; mbps = Math.round(b.mbps * 0.2); rtt = b.rtt + 9; avail = 0.90;
+            } else if (scenario === 'FIBRE_CUT' && b.id === 'FIBRE') {
+              status = 'OFFLINE'; mbps = 0; avail = 0;
+            } else if (scenario === 'POWER_OUTAGE' && !b.solar) {
+              if (b.id === 'FIBRE' || b.id === 'MMWAVE_60GHZ' || b.id === 'SWITCH_LIFI') {
+                status = 'OFFLINE'; mbps = 0; avail = 0;
+              } else {
+                status = 'DEGRADED'; mbps = Math.round(b.mbps * 0.65); rtt = Math.round(b.rtt * 1.35); avail = 0.95;
+              }
+            } else if (scenario === 'MOBILE_CONGESTION' && b.id === 'SWITCHWAN_5G') {
+              status = 'DEGRADED'; mbps = Math.round(b.mbps * 0.35); rtt = 68; avail = 0.94;
+            }
+          }
+          const score = selected && !b.ctrl && mbps > 0
+            ? (mbps * (mode === 'OFF_GRID_SOLAR' && b.solar ? 1.8 : 1.0)) / Math.pow(Math.max(rtt, 1), cfg.bias * 0.35)
+            : 0;
+          return { ...b, selected, status, effMbps: mbps, effRtt: rtt, effAvail: avail, score, weightPct: 0 };
+        });
+
+        const healthy = states.filter((s) => s.selected && !s.ctrl && s.effMbps > 0);
+        const totalScore = healthy.reduce((a, b) => a + b.score, 0);
+        let usedPct = 0;
+        healthy.forEach((s, i) => {
+          const pct = i === healthy.length - 1 ? Math.max(0, 100 - usedPct) : Math.round((s.score / Math.max(totalScore, 1)) * 100);
+          s.weightPct = pct; usedPct += pct;
+        });
+
+        const rawSum = healthy.reduce((a, b) => a + b.effMbps, 0);
+        const bondedMbps = Math.round(rawSum * (1 - cfg.fec) * cfg.eff * 10) / 10;
+        const failProb = healthy.reduce((a, b) => a * (1 - b.effAvail), 1);
+        const availPct = healthy.length > 0 ? Math.min(99.999, Math.round((1 - failProb) * 100000) / 1000) : 0;
+        const minRtt = healthy.length > 0 ? Math.min(...healthy.map((b) => b.effRtt)) : null;
+        const ussdOn = activeBearerIds.has('USSD_CONTROL');
+
+        const grid = document.getElementById('bearerGrid');
+        grid.textContent = '';
+        states.forEach((s) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'bearer-btn' + (s.selected ? ' selected' : '') +
+            (s.status === 'DEGRADED' ? ' degraded' : '') +
+            (s.status === 'OFFLINE' ? ' offline' : '');
+          btn.setAttribute('aria-pressed', String(s.selected));
+          const dot = document.createElement('span');
+          dot.className = 'status-dot ' + s.status;
+          dot.textContent = s.selected ? s.status : 'DISABLED';
+          const title = document.createElement('strong');
+          title.style.fontSize = '12px';
+          title.textContent = s.name;
+          const meta = document.createElement('span');
+          meta.style.cssText = 'font-size:10px;color:#94a3b8;';
+          meta.textContent = s.ctrl
+            ? s.layer + ' \u2022 Always-ready signaling'
+            : s.effMbps + ' Mbps \u2022 ' + s.effRtt + ' ms \u2022 Weight ' + s.weightPct + '%';
+          btn.append(dot, title, meta);
+          btn.addEventListener('click', () => {
+            if (activeBearerIds.has(s.id) && activeBearerIds.size > 1) activeBearerIds.delete(s.id);
+            else activeBearerIds.add(s.id);
+            computeOmniBond();
+          });
+          grid.appendChild(btn);
+        });
+
+        const kpis = document.getElementById('bondKpis');
+        kpis.textContent = '';
+        [
+          ['Bonded Throughput (EST)', bondedMbps + ' Mbps', true],
+          ['Parallel Availability', availPct + '%', false],
+          ['Fastest Healthy RTT', minRtt !== null ? minRtt + ' ms' : 'N/A', false],
+          ['Control & FEC Stack', (ussdOn ? '*120*789# ON' : 'USSD OFF') + ' \u2022 ' + Math.round(cfg.fec * 100) + '% FEC', true]
+        ].forEach(([lbl, val, gold]) => {
+          const box = document.createElement('div'); box.className = 'kpi';
+          const l = document.createElement('div'); l.className = 'kpi-label'; l.textContent = lbl;
+          const v = document.createElement('div'); v.className = 'kpi-val' + (gold ? ' gold' : ''); v.textContent = val;
+          box.append(l, v); kpis.appendChild(box);
+        });
+
+        // Safe inline SVG 7-bearer convergence diagram
+        const svg = document.getElementById('omniSvg');
+        const NS = 'http://www.w3.org/2000/svg';
+        svg.textContent = '';
+        const addEl = (tag, attrs, txt) => {
+          const e = document.createElementNS(NS, tag);
+          Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, String(v)));
+          if (txt !== undefined) e.textContent = txt;
+          svg.appendChild(e);
+        };
+        const coreX = 530; const coreY = 110;
+        states.forEach((s, idx) => {
+          const y = 24 + idx * 28;
+          const col = s.status === 'ACTIVE' ? '#10b981' : s.status === 'DEGRADED' ? '#ffb703' : s.status === 'CONTROL_PLANE' ? '#00f0ff' : '#f87171';
+          const w = s.status === 'ACTIVE' ? Math.max(2, Math.round(s.weightPct / 12)) : 1.5;
+          addEl('path', {
+            d: 'M 190 ' + y + ' C 340 ' + y + ', 360 ' + coreY + ', ' + (coreX - 88) + ' ' + coreY,
+            fill: 'none', stroke: col, 'stroke-width': w,
+            'stroke-dasharray': s.status === 'OFFLINE' ? '5 5' : s.status === 'CONTROL_PLANE' ? '3 3' : 'none',
+            opacity: s.status === 'OFFLINE' ? 0.35 : 0.9
+          });
+          addEl('rect', { x: 14, y: y - 10, width: 176, height: 20, rx: 6, fill: '#0b1533', stroke: col, 'stroke-width': 1 });
+          addEl('text', { x: 22, y: y + 4, fill: '#f8fafc', 'font-size': 10, 'font-weight': 'bold' },
+            s.name.slice(0, 20) + (s.ctrl ? ' [SIG]' : ' ' + s.weightPct + '%'));
+        });
+        addEl('rect', { x: coreX - 88, y: coreY - 46, width: 176, height: 92, rx: 14, fill: '#0b1533', stroke: '#ffb703', 'stroke-width': 2 });
+        addEl('text', { x: coreX, y: coreY - 16, fill: '#ffb703', 'font-size': 11, 'font-weight': 'bold', 'text-anchor': 'middle' }, 'POF-1 OMNI-BOND v3.0');
+        addEl('text', { x: coreX, y: coreY + 3, fill: '#00f0ff', 'font-size': 10, 'text-anchor': 'middle' }, 'MPTCP + CAKE + eBPF');
+        addEl('text', { x: coreX, y: coreY + 20, fill: '#10b981', 'font-size': 10, 'font-weight': 'bold', 'text-anchor': 'middle' }, bondedMbps + ' Mbps EST');
+        addEl('line', { x1: coreX + 88, y1: coreY, x2: 790, y2: coreY, stroke: '#00f0ff', 'stroke-width': 4 });
+        addEl('text', { x: 716, y: coreY - 12, fill: '#f8fafc', 'font-size': 10, 'font-weight': 'bold', 'text-anchor': 'middle' }, 'SIGNATURE');
+        addEl('text', { x: 716, y: coreY + 20, fill: '#ffb703', 'font-size': 10, 'font-weight': 'bold', 'text-anchor': 'middle' }, availPct + '% EST');
+
+        lastBondProfile = {
+          copyright: '\u00a9 2026 Switch Universal Connect Integrated (Pty) Ltd',
+          product: 'Switch Signature Internet \u2014 POF-1 Omni-Bond v3.0',
+          classification: 'CONCEPTUAL_R_AND_D_ESTIMATE',
+          settledRevenueBaseline: 'ACTUAL R0.00',
+          mode,
+          scenario,
+          regulator: reg.regulator,
+          typeApprovalRequired: true,
+          preLicensedClaim: false,
+          stack: 'OpenWrt/Linux MPTCP + CAKE QoS + C/eBPF XDP + 0ms XOR FEC + 250ms RF Daemon',
+          firmwareGuard: 'SHA-256 / SHA3-512 Anti-Rollback Manifest',
+          lpaEndpoint: 'rsp.aether-net.super',
+          ussdFallback: '*120*789#',
+          metrics: { rawSumMbps: rawSum, effectiveBondedMbps: bondedMbps, parallelAvailabilityPct: availPct, fastestHealthyRttMs: minRtt },
+          bearers: states.filter((s) => s.selected).map(({ id, status, effMbps, effRtt, weightPct }) => ({ id, status, effMbps, effRtt, weightPct }))
+        };
+
+        document.getElementById('bondDigestNote').textContent =
+          'Regulator Geofence: ' + regCode + ' (' + reg.regulator + ', typeApprovalRequired=true, preLicensedClaim=false) | ' +
+          'Scenario: ' + scenario + ' | Raw Sum: ' + rawSum + ' Mbps \u2192 Bonded EST: ' + bondedMbps + ' Mbps (' +
+          Math.round(cfg.eff * 100) + '% MPTCP eff, ' + Math.round(cfg.fec * 100) + '% XOR FEC overhead). Conceptual ESTIMATE only.';
+      }
+
+      document.getElementById('bondMode').addEventListener('change', computeOmniBond);
+      document.getElementById('bondScenario').addEventListener('change', computeOmniBond);
+      document.getElementById('downloadProfileBtn').addEventListener('click', () => {
+        if (!lastBondProfile) return;
+        const blob = new Blob([JSON.stringify(lastBondProfile, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'switch-signature-internet-pof1-v3.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('rfForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        computeRf();
+      });
+      document.getElementById('regSelect').addEventListener('change', () => {
+        renderRegulator();
+        computeOmniBond();
+      });
+
+      computeRf();
+      renderRegulator();
+      renderSkus();
+      computeOmniBond();
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

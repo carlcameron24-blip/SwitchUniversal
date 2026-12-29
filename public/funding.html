@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Flagship Command Centre — Interior, Exterior &amp; Funding Layout | Switch Universal Group</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    /* Flagship Architectural Exterior Hero */
+    .facility-hero {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 183, 3, 0.45);
+      min-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      background: #030816;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    @keyframes slowDrift {
+      0% { transform: scale(1.0) translate3d(0, 0, 0); }
+      50% { transform: scale(1.06) translate3d(-0.8%, -0.5%, 0); }
+      100% { transform: scale(1.0) translate3d(0, 0, 0); }
+    }
+    @keyframes tourProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .facility-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(1.08) contrast(1.05);
+      animation: slowDrift 22s ease-in-out infinite;
+    }
+    .facility-scrim {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 36px 28px 26px;
+      background: linear-gradient(180deg, rgba(3, 8, 22, 0.08) 0%, rgba(3, 8, 22, 0.72) 48%, rgba(3, 8, 22, 0.96) 100%);
+    }
+    .facility-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .stat-glass {
+      background: rgba(10, 19, 44, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .stat-glass.gold { border-color: rgba(255, 183, 3, 0.55); }
+    .stat-glass.green { border-color: rgba(16, 185, 129, 0.5); }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .stat-value {
+      font-size: 21px;
+      font-weight: 900;
+      margin-top: 4px;
+    }
+    .stat-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 15-Render Architectural Showcase & Interactive Viewer */
+    .tour-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-pill {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(5, 10, 24, 0.85);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .filter-pill:hover {
+      border-color: var(--cyan);
+      color: var(--text);
+    }
+    .filter-pill.active {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(255, 183, 3, 0.2));
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 14px rgba(255, 183, 3, 0.2);
+    }
+    .tour-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tour-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: rgba(8, 16, 36, 0.9);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tour-btn:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+    }
+    .tour-btn.playing {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(255, 183, 3, 0.12);
+    }
+    .showcase-stage {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .stage-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: #02060f;
+      aspect-ratio: 16 / 9;
+      cursor: zoom-in;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 240, 255, 0.08);
+    }
+    .stage-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.35s ease;
+      animation: slowDrift 18s ease-in-out infinite;
+    }
+    .stage-frame img.fading {
+      opacity: 0.15;
+    }
+    .stage-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      z-index: 2;
+    }
+    .stage-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .stage-progress-bar.running {
+      animation: tourProgress 4.5s linear infinite;
+    }
+    .stage-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(3, 8, 22, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 183, 3, 0.7);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      z-index: 2;
+    }
+    .stage-expand-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(3, 8, 22, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 800;
+      z-index: 2;
+    }
+    .stage-detail {
+      background: rgba(8, 16, 36, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stage-detail h3 {
+      margin: 0;
+      font-size: 19px;
+      color: var(--gold);
+    }
+    .stage-detail p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .spec-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .spec-chip {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--cyan);
+    }
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .thumb-btn {
+      position: relative;
+      padding: 0;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #02060f;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .thumb-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 240, 255, 0.65);
+    }
+    .thumb-btn.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(255, 183, 3, 0.25), 0 10px 24px rgba(255, 183, 3, 0.18);
+    }
+    .thumb-btn img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-cap {
+      padding: 6px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text);
+      background: rgba(5, 10, 24, 0.94);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(2, 6, 15, 0.94);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 12px;
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox img {
+      max-width: min(1400px, 95vw);
+      max-height: 76vh;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 183, 3, 0.5);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+      object-fit: contain;
+    }
+    .lightbox-bar {
+      width: min(1400px, 95vw);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text);
+      font-size: 13px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .facility-hero img,
+      .stage-frame img,
+      .stage-progress-bar.running {
+        animation: none !important;
+      }
+    }
+
+    /* Layout Zone Grid */
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .zone-card {
+      background: rgba(5, 10, 24, 0.85);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cyan);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .zone-card.gold { border-top-color: var(--gold); }
+    .zone-card h4 { margin: 0 0 4px; font-size: 12px; }
+    .zone-card p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+    /* Tranche Progress Bars */
+    .tranche-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .tranche-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transition: width 0.25s ease;
+    }
+
+    /* Forms, Tables & Alerts */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    input, select {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(5, 10, 24, 0.92);
+      color: var(--text);
+      font-size: 13px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .table-wrap { overflow-x: auto; }
+    .alert {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-top: 10px;
+      border: 1px solid rgba(255, 183, 3, 0.5);
+      background: rgba(255, 183, 3, 0.1);
+      color: var(--gold);
+    }
+    .alert.ok { border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.1); color: var(--green); }
+    .alert.err { border-color: rgba(248, 113, 113, 0.6); background: rgba(248, 113, 113, 0.12); color: #fca5a5; }
+    .stage-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .stage-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(5, 10, 24, 0.8);
+      color: var(--muted);
+    }
+    .chart-shell {
+      margin: 12px 0 14px;
+      background: rgba(5, 10, 24, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-stats, .form-grid { grid-template-columns: repeat(2, 1fr); }
+      .showcase-stage { grid-template-columns: 1fr; }
+      .zone-grid { grid-template-columns: repeat(2, 1fr); }
+      .tranche-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero-stats, .form-grid, .zone-grid { grid-template-columns: 1fr; }
+      .thumb-strip { grid-template-columns: repeat(2, 1fr); }
+      .facility-scrim { padding: 24px 16px 18px; }
+    }
+  </style>
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring">
+        <img src="./logo.png" alt="Switch Universal Group Official Logo" />
+      </div>
+      <div>
+        <div class="brand-title">SWITCH UNIVERSAL FLAGSHIP COMMAND CENTRE</div>
+        <div class="brand-sub">CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES. • Mount Edgecombe / uMhlanga (af-south-1)</div>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="badge-gold">15 CONCEPTUAL RENDERS</span>
+      <span class="tag-green">ACTUAL R0.00 RECEIVED</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Architectural Exterior Hero -->
+    <section class="facility-hero" aria-label="Flagship Command Centre Exterior">
+      <img src="./images/img_cmd_exterior.jpg" alt="Conceptual dusk exterior render of the Switch Universal Flagship Command Centre in uMhlanga" />
+      <div class="facility-scrim">
+        <div class="facility-pill-row">
+          <span class="badge-gold">CONCEPTUAL FACILITY DESIGN</span>
+          <span class="tag-cyan">EXTERIOR • INTERIOR • LAYOUT</span>
+          <span class="tag-green">ZERO FABRICATED FUNDING</span>
+        </div>
+        <h1 style="margin:0 0 8px;">Flagship Command Centre &amp; Capital Readiness Hub</h1>
+        <p class="lead" style="max-width:780px;margin-bottom:14px;color:#e2e8f0;">
+          Coastal obsidian-glass architecture integrating the central NOC amphitheatre, executive funding boardroom,
+          POF-1 RF innovation lab, and live capital-governance controls. Target launch priority:
+          <strong>ZA (Phoenix 4068 &amp; Newlands East pilot), US, GB, AU, CA</strong>.
+        </p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#architecture">Explore 15 Facility Views</a>
+          <a class="btn btn-cyan" href="#governance">Funding &amp; Evidence Gates</a>
+          <a class="btn btn-cyan" href="./pof1-fabric.html">POF-1 Omni-Fabric (05)</a>
+          <a class="btn btn-cyan" href="./videos.html">Cinema Studio (06)</a>
+          <a class="btn btn-cyan" href="./index.html">Back to CORE</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-glass gold">
+            <div class="stat-label">Capital Campaign Target</div>
+            <div class="stat-value" style="color:var(--gold);">R2,500,000</div>
+            <div class="stat-sub">TARGET_NOT_SECURED</div>
+          </div>
+          <div class="stat-glass green">
+            <div class="stat-label">Verified Funds Received</div>
+            <div class="stat-value" style="color:var(--green);">R0.00</div>
+            <div class="stat-sub">ACTUAL settled baseline</div>
+          </div>
+          <div class="stat-glass">
+            <div class="stat-label">Standalone Storefronts</div>
+            <div class="stat-value" style="color:var(--cyan);">6 / 9 Entities</div>
+            <div class="stat-sub">Phase 1 independent</div>
+          </div>
+          <div class="stat-glass">
+            <div class="stat-label">Expense Allocated</div>
+            <div class="stat-value" id="heroAllocatedVal" style="color:var(--cyan);">R0.00</div>
+            <div class="stat-sub">HTTP 409 double-funding lock</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15-Render Interactive Architectural Showcase -->
+    <section class="card" id="architecture">
+      <div class="section-head">
+        <h2>Architectural Concept Gallery — 15-View Flagship Campus Tour</h2>
+        <span class="badge-gold">CONCEPTUAL R&amp;D RENDERS</span>
+      </div>
+      <div class="tour-toolbar">
+        <div class="filter-pills" id="filterPills" role="group" aria-label="Filter architectural views by category"></div>
+        <div class="tour-controls">
+          <button type="button" class="tour-btn" id="prevViewBtn" aria-label="Previous render">&larr; Prev</button>
+          <button type="button" class="tour-btn playing" id="autoTourBtn" aria-pressed="true">&#10074;&#10074; Auto-Tour</button>
+          <button type="button" class="tour-btn" id="nextViewBtn" aria-label="Next render">Next &rarr;</button>
+          <button type="button" class="tour-btn" id="fullscreenBtn" aria-label="Open fullscreen view">&#x26F6; Fullscreen</button>
+        </div>
+      </div>
+      <div class="showcase-stage">
+        <div class="stage-frame" id="stageFrame" role="button" tabindex="0" aria-label="Open selected architectural render fullscreen">
+          <img id="stageImg" src="./images/img_cmd_exterior.jpg" alt="Selected Command Centre architectural render" />
+          <span class="stage-badge" id="stageBadge">01 / 15 • EXTERIOR</span>
+          <span class="stage-expand-hint">Click to Expand &#x26F6;</span>
+          <div class="stage-progress-track" aria-hidden="true">
+            <div class="stage-progress-bar running" id="stageProgressBar"></div>
+          </div>
+        </div>
+        <div class="stage-detail">
+          <div>
+            <p class="eyebrow" id="stageEyebrow">FLAGSHIP ARCHITECTURE • uMHLANGA / af-south-1</p>
+            <h3 id="stageTitle">Coastal Obsidian Exterior &amp; Entry Plaza</h3>
+            <p id="stageDesc">Sculpted dark obsidian glass facade, vertical warm-gold louver fins, electric cyan perimeter lighting, reflective water mirror, and drought-tolerant coastal landscaping.</p>
+          </div>
+          <div class="spec-chips" id="stageSpecs"></div>
+          <p style="font-size:11px;color:#94a3b8;">
+            <strong>Tip:</strong> Use &larr; / &rarr; arrow keys or toggle Auto-Tour for a continuous walkthrough.<br />
+            <strong>Honesty Notice:</strong> Architectural concept renders illustrating target Phase 2+ flagship design; not yet constructed or financed.
+          </p>
+        </div>
+      </div>
+      <div class="thumb-strip" id="thumbStrip" role="tablist" aria-label="Select facility view"></div>
+
+      <div class="zone-grid">
+        <div class="zone-card gold"><h4>Zone A • Entry Atrium</h4><p>Curved reception, partner lounge &amp; visitor credentialing gate.</p></div>
+        <div class="zone-card"><h4>Zone B • NOC Amphitheatre</h4><p>Tiered operator consoles facing curved global telemetry wall.</p></div>
+        <div class="zone-card gold"><h4>Zone C • Funding Suite</h4><p>Acoustic glass boardroom for SEDFA, NYDA, TIA &amp; investor reviews.</p></div>
+        <div class="zone-card"><h4>Zone D • POF-1 RF Lab</h4><p>Dish &amp; mmWave test benches, anodized racks &amp; calibration rigs.</p></div>
+        <div class="zone-card"><h4>Zone E • Secure Core</h4><p>Access-controlled rack corridor &amp; dual-path fibre demarc.</p></div>
+      </div>
+    </section>
+
+    <!-- Tranche Allocation Progress Cards -->
+    <section class="card" id="governance">
+      <div class="section-head">
+        <h2>Capital Tranches &amp; Planned Allocation Progress</h2>
+        <span class="badge-gold">TARGET_NOT_SECURED • R0.00 RECEIVED</span>
+      </div>
+      <div class="tranche-grid" id="trancheGrid"></div>
+    </section>
+
+    <!-- 1. SEDFA / NYDA / TIA Readiness Gate -->
+    <section class="card">
+      <div class="section-head">
+        <h2>1. SEDFA / NYDA / TIA Readiness Evidence Gate (7 States)</h2>
+        <span class="tag-cyan">CHECKBOX != PROOF</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item ID</th>
+              <th>Agency</th>
+              <th>Requirement</th>
+              <th>State</th>
+              <th>Evidence Document Ref</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="readinessBody"></tbody>
+        </table>
+      </div>
+      <div id="readinessMsg" class="alert ok" hidden></div>
+    </section>
+
+    <!-- 2. Expense-Level Funding Allocation (Double-Funding Blocker) -->
+    <section class="card">
+      <div class="section-head">
+        <h2>2. Expense-Level Funding Allocation Register</h2>
+        <span class="badge-gold">HTTP 409 DOUBLE_FUNDING_BLOCKED</span>
+      </div>
+      <form id="allocForm" class="form-grid">
+        <label class="field">Expense Line ID
+          <input id="allocId" type="text" placeholder="e.g. EXP-PILOT-001" required />
+        </label>
+        <label class="field">Description
+          <input id="allocDesc" type="text" placeholder="e.g. Phoenix 4068 Pilot CPE Batch" required />
+        </label>
+        <label class="field">Source Tranche
+          <select id="allocTranche">
+            <option value="SEDFA_BLENDED">SEDFA_BLENDED (Cap R2,000,000)</option>
+            <option value="PRIVATE_INVESTMENT">PRIVATE_INVESTMENT (Cap R300,000)</option>
+            <option value="EQUIPMENT_SPONSORSHIP">EQUIPMENT_SPONSORSHIP (Cap R200,000)</option>
+          </select>
+        </label>
+        <label class="field">Amount (ZAR)
+          <input id="allocAmount" type="number" min="1" step="1" placeholder="125000" required />
+        </label>
+        <div class="actions">
+          <button class="btn btn-gold" type="submit">Allocate Expense Line</button>
+        </div>
+      </form>
+      <div id="allocMsg" class="alert ok" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Expense Line ID</th>
+              <th>Description</th>
+              <th>Tranche</th>
+              <th>Amount (ZAR)</th>
+            </tr>
+          </thead>
+          <tbody id="allocBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 13-Stage Investor CRM Pipeline -->
+    <section class="card">
+      <div class="section-head">
+        <h2>3. 13-Stage Investor CRM Pipeline</h2>
+        <span class="tag-cyan">VERBAL INTEREST != COMMITTED</span>
+      </div>
+      <div class="stage-strip" id="stageStrip"></div>
+      <form id="investorForm" class="form-grid">
+        <label class="field">Organization
+          <input id="invOrg" type="text" placeholder="e.g. KZN Growth Fund" required />
+        </label>
+        <label class="field">Pipeline Stage
+          <select id="invStage"></select>
+        </label>
+        <label class="field">Verbal Interest Only?
+          <select id="invVerbal">
+            <option value="true">Yes (committedZar must be 0)</option>
+            <option value="false">No (requires APPROVED / CLOSED)</option>
+          </select>
+        </label>
+        <label class="field">Committed ZAR
+          <input id="invCommitted" type="number" min="0" step="1" value="0" />
+        </label>
+        <div class="actions">
+          <button class="btn btn-cyan" type="submit">Add Pipeline Entry</button>
+        </div>
+      </form>
+      <div id="invMsg" class="alert ok" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Organization</th>
+              <th>Stage</th>
+              <th>Verbal Only</th>
+              <th>Committed (ZAR)</th>
+            </tr>
+          </thead>
+          <tbody id="invBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Editable 18-Month Financial Model + Live SVG Chart -->
+    <section class="card">
+      <div class="section-head">
+        <h2>4. Editable 18-Month Financial Model</h2>
+        <span class="badge-gold">METRIC TYPE: PROJECTION</span>
+      </div>
+      <div class="form-grid">
+        <label class="field">Scenario
+          <select id="modelScenario">
+            <option value="CONSERVATIVE">CONSERVATIVE (0.65x)</option>
+            <option value="BASE" selected>BASE (1.00x)</option>
+            <option value="UPSIDE">UPSIDE (1.45x)</option>
+          </select>
+        </label>
+        <label class="field">Monthly Burn (ZAR)
+          <input id="modelBurn" type="number" min="0" step="1000" value="95000" />
+        </label>
+        <label class="field">Base Monthly Adds
+          <input id="modelAdds" type="number" min="0" step="1" value="30" />
+        </label>
+        <label class="field">ARPU (ZAR)
+          <input id="modelArpu" type="number" min="0" step="10" value="499" />
+        </label>
+      </div>
+      <div class="chart-shell">
+        <svg id="modelChart" viewBox="0 0 760 210" width="100%" height="210" role="img" aria-label="18-month projected revenue vs burn chart"></svg>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Projected Active Customers</th>
+              <th>Projected Revenue (ZAR)</th>
+              <th>Projected Burn (ZAR)</th>
+              <th>Projected Net (ZAR)</th>
+              <th>Cumulative Cash from R0 (ZAR)</th>
+            </tr>
+          </thead>
+          <tbody id="modelBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Fullscreen architectural render">
+    <div class="lightbox-bar">
+      <strong id="lightboxTitle" style="color:var(--gold);">Coastal Obsidian Exterior &amp; Entry Plaza</strong>
+      <div class="tour-controls">
+        <button type="button" class="tour-btn" id="lbPrevBtn">&larr; Prev</button>
+        <button type="button" class="tour-btn" id="lbNextBtn">Next &rarr;</button>
+        <button type="button" class="tour-btn" id="lbCloseBtn">Close (Esc)</button>
+      </div>
+    </div>
+    <img id="lightboxImg" src="./images/img_cmd_exterior.jpg" alt="Fullscreen architectural render" />
+    <div class="lightbox-bar" style="color:var(--muted);font-size:12px;">
+      <span id="lightboxCaption"></span>
+      <span class="badge-gold">CONCEPTUAL RENDER • NOT YET BUILT</span>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p class="legal">
+      CONCEPTUAL FACILITY RENDERS &amp; PROJECTION TOOL — Baseline live settled revenue is ACTUAL R0.00 and secured funding is R0.00 (TARGET_NOT_SECURED).
+      Support: +27 73 377 7093 • USSD: *120*789#.
+    </p>
+    <p class="copyright">© 2026 Switch Universal Connect Integrated (Pty) Ltd — CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const FACILITY_VIEWS = [
+        {
+          id: 'exterior',
+          category: 'EXTERIOR',
+          code: 'EXTERIOR',
+          short: '01 Exterior Plaza',
+          eyebrow: 'FLAGSHIP ARCHITECTURE • uMHLANGA / af-south-1',
+          title: 'Coastal Obsidian Exterior & Entry Plaza',
+          src: './images/img_cmd_exterior.jpg',
+          desc: 'Sculpted dark obsidian glass facade, vertical warm-gold architectural louver fins, subtle electric cyan perimeter under-lighting, reflective stone forecourt, and coastal palms.',
+          specs: ['Obsidian Glass Facade', 'Gold Solar Louvers', 'Cyan Perimeter Glow', 'Reflective Entry Plaza']
+        },
+        {
+          id: 'aerial_night',
+          category: 'EXTERIOR',
+          code: 'AERIAL NIGHT',
+          short: '02 Night Aerial',
+          eyebrow: 'CAMPUS MASTERPLAN • COASTAL NIGHTSCAPE',
+          title: 'Bird\u2019s-Eye Night Campus Aerial',
+          src: './images/img_cmd_aerial_night.jpg',
+          desc: 'Elevated twilight aerial revealing the illuminated flagship campus nestled along the KwaZulu-Natal coastal ridge with sculptural roofline lighting and perimeter security geometry.',
+          specs: ['Coastal Ridge Site', '360\u00b0 Halo Lighting', 'Solar Roof Array', 'Integrated Campus']
+        },
+        {
+          id: 'helipad_crown',
+          category: 'EXTERIOR',
+          code: 'ROOF CROWN',
+          short: '03 Helipad & Uplink',
+          eyebrow: 'TELEMETRY CROWN • INDIAN OCEAN HORIZON',
+          title: 'Solar Roof Crown & Satellite Telemetry Deck',
+          src: './images/img_cmd_helipad_crown.jpg',
+          desc: 'Sweeping matte-black solar louver canopy framed in warm gold lighting alongside symmetric parabolic microwave uplink dishes and a cyan-ringed rooftop helipad deck.',
+          specs: ['Solar Louver Canopy', 'Parabolic Uplink Deck', 'Helipad Beacon Ring', 'Ocean Horizon']
+        },
+        {
+          id: 'courtyard_water',
+          category: 'EXTERIOR',
+          code: 'COURTYARD',
+          short: '04 Water Courtyard',
+          eyebrow: 'BIOPHILIC SANCTUARY • REFLECTION COURT',
+          title: 'Sunken Courtyard & Reflection Pool',
+          src: './images/img_cmd_courtyard_water.jpg',
+          desc: 'Low-angle dusk sanctuary featuring cantilevered obsidian walkways hovering above a mirror-still black infinity pool, cyan waterline ribbons, and gold-uplit architectural arches.',
+          specs: ['Infinity Water Mirror', 'Cantilevered Walkways', 'Fever Tree Arches', 'Subtle Dusk Mist']
+        },
+        {
+          id: 'sky_lounge',
+          category: 'EXTERIOR',
+          code: 'SKY TERRACE',
+          short: '05 Sky Terrace',
+          eyebrow: 'EXECUTIVE HOSPITALITY • ROOFTOP LOUNGE',
+          title: 'Cantilevered Coastal Sky Lounge & Terrace',
+          src: './images/img_cmd_sky_lounge.jpg',
+          desc: 'Cantilevered rooftop terrace with an infinity reflection edge, sculptural fire trough, warm cedar soffits, and panoramic sunset views for visiting partners and investors.',
+          specs: ['Infinity Edge Terrace', 'Linear Fire Trough', 'Warm Cedar Soffit', 'Partner Hospitality']
+        },
+        {
+          id: 'atrium_lobby',
+          category: 'INTERIOR',
+          code: 'GRAND ATRIUM',
+          short: '06 Grand Atrium',
+          eyebrow: 'ARRIVAL EXPERIENCE • DOUBLE-HEIGHT LOBBY',
+          title: 'Double-Height Atrium & Sculptural Staircase',
+          src: './images/img_cmd_atrium_lobby.jpg',
+          desc: 'Dramatic arrival atrium anchored by a sweeping helical staircase, inlaid cyan terrazzo light channels, warm brass balconies, and credentialed visitor check-in gates.',
+          specs: ['Helical Staircase', 'Cyan Terrazzo Lines', 'Brass Mezzanine', 'Visitor Credentialing']
+        },
+        {
+          id: 'optical_tunnel',
+          category: 'INTERIOR',
+          code: 'PHOTONICS PORTAL',
+          short: '07 Optical Tunnel',
+          eyebrow: 'ARRIVAL THRESHOLD • ONE-POINT PERSPECTIVE',
+          title: 'Photonics & Optical Fiber Arrival Corridor',
+          src: './images/img_cmd_optical_tunnel.jpg',
+          desc: 'Hypnotic curved obsidian-and-glass tunnel lined with rhythmic cyan and warm amber-gold fiber-optic light ribs reflecting across mirror-polished dark terrazzo into the NOC portal.',
+          specs: ['Fiber Light Ribs', 'Mirrored Terrazzo', 'Volumetric Portal', 'Zero-Glare Acoustics']
+        },
+        {
+          id: 'noc',
+          category: 'INTERIOR',
+          code: 'NOC HALL',
+          short: '08 NOC Amphitheatre',
+          eyebrow: 'CENTRAL OPERATIONS • TIERED AMPHITHEATRE',
+          title: 'Central NOC & Global Telemetry Hall',
+          src: './images/img_cmd_interior_noc.jpg',
+          desc: 'Curved panoramic network topology wall paired with tiered dark-slate operator consoles, acoustic walnut wall slats, indirect warm-gold cove lighting, and polished terrazzo flooring.',
+          specs: ['Curved Telemetry Wall', 'Tiered Operator Arc', 'Walnut Acoustic Slats', '24/7 Ergonomic Layout']
+        },
+        {
+          id: 'noc_mezzanine',
+          category: 'INTERIOR',
+          code: 'VIP MEZZANINE',
+          short: '09 VIP Overlook',
+          eyebrow: 'EXECUTIVE GALLERY • GLASS MEZZANINE',
+          title: 'VIP Glass Mezzanine Overlooking the NOC',
+          src: './images/img_cmd_noc_mezzanine.jpg',
+          desc: 'Elevated smoked-glass gallery with warm brushed-brass balustrades and leather lounge seating looking directly down across the live glowing amphitheatre tiers.',
+          specs: ['Smoked Glass Gallery', 'Brass Balustrade', 'Investor Viewing Deck', 'Acoustic Isolation']
+        },
+        {
+          id: 'ai_studio',
+          category: 'INTERIOR',
+          code: 'AI THEATRE',
+          short: '10 AI Studio',
+          eyebrow: 'DIVISION 08 • IMMERSIVE PRESENTATION',
+          title: '270\u00b0 Curved LED AI Intelligence Theatre',
+          src: './images/img_cmd_ai_studio.jpg',
+          desc: 'Wrap-around ultra-fine-pitch LED canvas crowned by suspended warm-gold acoustic halo rings for live architecture demos, Matrix GPT\u2122 briefings, and cinematic showcases.',
+          specs: ['270\u00b0 LED Canvas', 'Suspended Gold Halos', 'Spatial Audio Array', 'Demo & Briefing Stage']
+        },
+        {
+          id: 'boardroom',
+          category: 'INTERIOR',
+          code: 'BOARDROOM',
+          short: '11 Funding Suite',
+          eyebrow: 'CAPITAL GOVERNANCE • INVESTOR SUITE',
+          title: 'Executive Funding & Strategy Boardroom',
+          src: './images/img_cmd_boardroom.jpg',
+          desc: 'Curved low-iron glass overlooking the twilight coast, sculpted dark walnut and honed basalt table, recessed gold ceiling halo lighting, and acoustic ceiling panels for capital reviews.',
+          specs: ['Twilight Coastal View', 'Walnut & Basalt Table', 'Gold Halo Lighting', 'SEDFA / Investor Ready']
+        },
+        {
+          id: 'layout',
+          category: 'INFRASTRUCTURE',
+          code: '3D LAYOUT',
+          short: '12 Floor Plan',
+          eyebrow: 'SPATIAL PLANNING • ISOMETRIC CUTAWAY',
+          title: 'Single-Level Integrated Campus Floor Plan',
+          src: './images/img_cmd_layout_blueprint.jpg',
+          desc: 'Clear zoning uniting the curved arrival atrium, central NOC amphitheatre, executive funding boardroom, POF-1 RF engineering lab, and access-controlled server corridor.',
+          specs: ['5 Functional Zones', 'Zero-Cross Flow', 'Acoustic Separation', 'Secure Core Access']
+        },
+        {
+          id: 'rflab',
+          category: 'INFRASTRUCTURE',
+          code: 'POF-1 LAB',
+          short: '13 RF Lab',
+          eyebrow: 'HARDWARE R&D • WIRELESS BENCH',
+          title: 'POF-1 RF & Hardware Engineering Lab',
+          src: './images/img_cmd_rf_lab.jpg',
+          desc: 'Matte charcoal anodized racks with cool cyan edge lighting, brushed steel benches, parabolic microwave and mmWave antenna gimbal test rig, and honed concrete lab floor.',
+          specs: ['mmWave Gimbal Rig', 'Anodized Cyan Racks', 'Honed Concrete Floor', 'Type-Approval Prep']
+        },
+        {
+          id: 'server_vault',
+          category: 'INFRASTRUCTURE',
+          code: 'CORE VAULT',
+          short: '14 Server Vault',
+          eyebrow: 'TIER-III CONCEPT • FIBER INTERCONNECT',
+          title: 'Symmetrical Core Data-Centre Corridor',
+          src: './images/img_cmd_server_vault.jpg',
+          desc: 'Mirror-symmetric obsidian server corridor illuminated by overhead cyan fiber-optic raceways and warm-gold floor guidance strips with dual-path cold-aisle containment.',
+          specs: ['Dual-Path Containment', 'Cyan Fiber Raceways', 'Gold Floor Guides', 'Biometric Airlock']
+        },
+        {
+          id: 'security_bunker',
+          category: 'INFRASTRUCTURE',
+          code: 'ZERO-TRUST SOC',
+          short: '15 Security SOC',
+          eyebrow: 'CYBER RESILIENCE • SOVEREIGN SANCTUARY',
+          title: 'Zero-Trust SOC & Global Threat Sanctuary',
+          src: './images/img_cmd_security_bunker.jpg',
+          desc: 'Shielded cyber-defence sanctuary anchored by an illuminated midnight-navy globe centerpiece, backlit vertical acoustic fins, and dedicated Switch-Guard\u2122 incident pods.',
+          specs: ['Illuminated Globe', 'Backlit Acoustic Fins', 'Air-Gapped Pods', '24/7 Threat Monitoring']
+        }
+      ];
+
+      const CATEGORIES = ['ALL', 'EXTERIOR', 'INTERIOR', 'INFRASTRUCTURE'];
+      let activeCategory = 'ALL';
+      let activeViewId = FACILITY_VIEWS[0].id;
+      let autoTourPlaying = true;
+      let autoTourTimer = null;
+      const TOUR_MS = 4500;
+
+      function getFilteredViews() {
+        if (activeCategory === 'ALL') return FACILITY_VIEWS;
+        return FACILITY_VIEWS.filter((v) => v.category === activeCategory);
+      }
+
+      function getActiveIndex(list) {
+        const idx = list.findIndex((v) => v.id === activeViewId);
+        return idx >= 0 ? idx : 0;
+      }
+
+      function restartProgressBar() {
+        const bar = document.getElementById('stageProgressBar');
+        bar.classList.remove('running');
+        void bar.offsetWidth;
+        if (autoTourPlaying) bar.classList.add('running');
+      }
+
+      function stepView(delta) {
+        const list = getFilteredViews();
+        const nextIdx = (getActiveIndex(list) + delta + list.length) % list.length;
+        activeViewId = list[nextIdx].id;
+        renderGallery(true);
+        if (autoTourPlaying) resetAutoTourTimer();
+      }
+
+      function resetAutoTourTimer() {
+        if (autoTourTimer) clearInterval(autoTourTimer);
+        if (autoTourPlaying) {
+          autoTourTimer = setInterval(() => {
+            const list = getFilteredViews();
+            const nextIdx = (getActiveIndex(list) + 1) % list.length;
+            activeViewId = list[nextIdx].id;
+            renderGallery(true);
+          }, TOUR_MS);
+        }
+        restartProgressBar();
+      }
+
+      function updateLightbox() {
+        const lb = document.getElementById('lightbox');
+        if (lb.hidden) return;
+        const list = getFilteredViews();
+        const idx = getActiveIndex(list);
+        const view = list[idx];
+        document.getElementById('lightboxImg').src = view.src;
+        document.getElementById('lightboxImg').alt = view.title;
+        document.getElementById('lightboxTitle').textContent =
+          String(idx + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0') + ' • ' + view.title;
+        document.getElementById('lightboxCaption').textContent = view.desc;
+      }
+
+      function renderFilters() {
+        const container = document.getElementById('filterPills');
+        container.textContent = '';
+        CATEGORIES.forEach((cat) => {
+          const count = cat === 'ALL' ? FACILITY_VIEWS.length : FACILITY_VIEWS.filter((v) => v.category === cat).length;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill' + (activeCategory === cat ? ' active' : '');
+          btn.textContent = cat + ' (' + count + ')';
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            const list = getFilteredViews();
+            if (!list.some((v) => v.id === activeViewId)) activeViewId = list[0].id;
+            renderFilters();
+            renderGallery(true);
+            if (autoTourPlaying) resetAutoTourTimer();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderGallery(animate) {
+        const list = getFilteredViews();
+        const idx = getActiveIndex(list);
+        const view = list[idx];
+        activeViewId = view.id;
+
+        const stageImg = document.getElementById('stageImg');
+        if (animate) {
+          stageImg.classList.add('fading');
+          setTimeout(() => {
+            stageImg.src = view.src;
+            stageImg.alt = view.title;
+            stageImg.classList.remove('fading');
+          }, 120);
+        } else {
+          stageImg.src = view.src;
+          stageImg.alt = view.title;
+        }
+
+        document.getElementById('stageBadge').textContent =
+          String(idx + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0') + ' • ' + view.code;
+        document.getElementById('stageEyebrow').textContent = view.eyebrow;
+        document.getElementById('stageTitle').textContent = view.title;
+        document.getElementById('stageDesc').textContent = view.desc;
+
+        const chips = document.getElementById('stageSpecs');
+        chips.textContent = '';
+        view.specs.forEach((s) => {
+          const span = document.createElement('span');
+          span.className = 'spec-chip';
+          span.textContent = s;
+          chips.appendChild(span);
+        });
+
+        const strip = document.getElementById('thumbStrip');
+        strip.textContent = '';
+        list.forEach((v, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'thumb-btn' + (v.id === activeViewId ? ' active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', String(v.id === activeViewId));
+          const img = document.createElement('img');
+          img.src = v.src;
+          img.alt = v.title;
+          img.loading = 'lazy';
+          const cap = document.createElement('div');
+          cap.className = 'thumb-cap';
+          cap.textContent = v.short;
+          btn.append(img, cap);
+          btn.addEventListener('click', () => {
+            activeViewId = v.id;
+            renderGallery(true);
+            if (autoTourPlaying) resetAutoTourTimer();
+          });
+          strip.appendChild(btn);
+        });
+
+        restartProgressBar();
+        updateLightbox();
+      }
+
+      document.getElementById('prevViewBtn').addEventListener('click', () => stepView(-1));
+      document.getElementById('nextViewBtn').addEventListener('click', () => stepView(1));
+      document.getElementById('lbPrevBtn').addEventListener('click', () => stepView(-1));
+      document.getElementById('lbNextBtn').addEventListener('click', () => stepView(1));
+
+      document.getElementById('autoTourBtn').addEventListener('click', (e) => {
+        autoTourPlaying = !autoTourPlaying;
+        const btn = e.currentTarget;
+        btn.classList.toggle('playing', autoTourPlaying);
+        btn.setAttribute('aria-pressed', String(autoTourPlaying));
+        btn.textContent = autoTourPlaying ? '\u275a\u275a Auto-Tour' : '\u25b6 Auto-Tour';
+        resetAutoTourTimer();
+      });
+
+      function openLightbox() {
+        document.getElementById('lightbox').hidden = false;
+        updateLightbox();
+      }
+      function closeLightbox() {
+        document.getElementById('lightbox').hidden = true;
+      }
+
+      document.getElementById('fullscreenBtn').addEventListener('click', openLightbox);
+      document.getElementById('stageFrame').addEventListener('click', openLightbox);
+      document.getElementById('stageFrame').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); }
+      });
+      document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox') closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+        if (e.key === 'ArrowRight') stepView(1);
+        else if (e.key === 'ArrowLeft') stepView(-1);
+        else if (e.key === 'Escape') closeLightbox();
+      });
+
+      renderFilters();
+      resetAutoTourTimer();
+
+      const READINESS_STATES = [
+        'NOT_STARTED', 'IN_PROGRESS', 'EVIDENCE_REQUIRED',
+        'UNDER_REVIEW', 'VERIFIED', 'NOT_ELIGIBLE', 'REQUIRES_SEDFA_CONFIRMATION'
+      ];
+      const STAGES = [
+        'DISCOVERED', 'QUALIFIED', 'CONTACT_READY', 'OUTREACH_PREPARED',
+        'CONTACTED', 'RESPONSE_RECEIVED', 'MEETING_REQUESTED', 'MEETING_COMPLETED',
+        'DUE_DILIGENCE', 'TERM_SHEET', 'APPROVED', 'DECLINED', 'CLOSED'
+      ];
+      const TRANCHES = [
+        { code: 'SEDFA_BLENDED', label: 'SEDFA / Blended Finance', cap: 2000000, status: 'REQUIRES_SEDFA_CONFIRMATION' },
+        { code: 'PRIVATE_INVESTMENT', label: 'Private Investment', cap: 300000, status: 'NOT_STARTED' },
+        { code: 'EQUIPMENT_SPONSORSHIP', label: 'Equipment & Tech Sponsorship', cap: 200000, status: 'NOT_STARTED' }
+      ];
+      const TRANCHE_CAPS = { SEDFA_BLENDED: 2000000, PRIVATE_INVESTMENT: 300000, EQUIPMENT_SPONSORSHIP: 200000 };
+
+      const readinessItems = [
+        { itemId: 'sedfa-cipc', agency: 'SEDFA', requirement: 'Verified CIPC registration & beneficial ownership certificate', state: 'EVIDENCE_REQUIRED', evidenceRef: '' },
+        { itemId: 'sedfa-tax', agency: 'SEDFA', requirement: 'SARS tax compliance PIN / verification', state: 'EVIDENCE_REQUIRED', evidenceRef: '' },
+        { itemId: 'sedfa-eligibility', agency: 'SEDFA', requirement: 'Formal blended-finance programme eligibility confirmation', state: 'REQUIRES_SEDFA_CONFIRMATION', evidenceRef: '' },
+        { itemId: 'nyda-profile', agency: 'NYDA', requirement: 'Applicant profile & supporting documentation check', state: 'NOT_STARTED', evidenceRef: '' },
+        { itemId: 'tia-rd', agency: 'TIA', requirement: 'Technology innovation technical validation dossier', state: 'IN_PROGRESS', evidenceRef: '' }
+      ];
+
+      const allocations = new Map();
+      const investorLeads = [];
+
+      function showMsg(id, text, isErr) {
+        const el = document.getElementById(id);
+        el.hidden = false;
+        el.className = 'alert ' + (isErr ? 'err' : 'ok');
+        el.textContent = text;
+      }
+
+      function zar(n) {
+        return 'R' + Number(n).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function renderTranches() {
+        const grid = document.getElementById('trancheGrid');
+        grid.textContent = '';
+        let grandAlloc = 0;
+        TRANCHES.forEach((t) => {
+          let sum = 0;
+          allocations.forEach((a) => { if (a.sourceTranche === t.code) sum += a.amountZar; });
+          grandAlloc += sum;
+          const pct = Math.min(100, Math.round((sum / t.cap) * 100));
+
+          const card = document.createElement('div');
+          card.className = 'tranche-card';
+          const lbl = document.createElement('div');
+          lbl.className = 'stat-label';
+          lbl.textContent = t.label;
+          const val = document.createElement('div');
+          val.style.cssText = 'font-size:18px;font-weight:900;color:var(--gold);margin-top:4px;';
+          val.textContent = zar(t.cap);
+          const track = document.createElement('div');
+          track.className = 'progress-track';
+          const fill = document.createElement('div');
+          fill.className = 'progress-fill';
+          fill.style.width = pct + '%';
+          track.appendChild(fill);
+          const meta = document.createElement('div');
+          meta.style.cssText = 'font-size:11px;color:var(--muted);';
+          meta.textContent = 'Received: R0.00 • Planned Alloc: ' + zar(sum) + ' (' + pct + '%) • ' + t.status;
+          card.append(lbl, val, track, meta);
+          grid.appendChild(card);
+        });
+        document.getElementById('heroAllocatedVal').textContent = zar(grandAlloc);
+      }
+
+      function renderReadiness() {
+        const tbody = document.getElementById('readinessBody');
+        tbody.textContent = '';
+        readinessItems.forEach((item) => {
+          const tr = document.createElement('tr');
+          const idTd = document.createElement('td'); idTd.className = 'mono'; idTd.textContent = item.itemId;
+          const agTd = document.createElement('td'); agTd.textContent = item.agency;
+          const reqTd = document.createElement('td'); reqTd.textContent = item.requirement;
+          const stTd = document.createElement('td');
+          const sel = document.createElement('select');
+          READINESS_STATES.forEach((s) => {
+            const opt = document.createElement('option'); opt.value = s; opt.textContent = s;
+            if (s === item.state) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          stTd.appendChild(sel);
+          const refTd = document.createElement('td');
+          const inp = document.createElement('input'); inp.type = 'text';
+          inp.placeholder = 'Doc ref (required for VERIFIED)'; inp.value = item.evidenceRef;
+          refTd.appendChild(inp);
+          const actTd = document.createElement('td');
+          const btn = document.createElement('button'); btn.type = 'button';
+          btn.className = 'btn btn-cyan'; btn.textContent = 'Save';
+          btn.addEventListener('click', () => {
+            const newState = sel.value;
+            const ref = inp.value.trim();
+            if (newState === 'VERIFIED' && ref.length < 4) {
+              showMsg('readinessMsg', 'HTTP 422: VERIFIED requires an evidenceRef (>= 4 chars). A checkbox is not proof of eligibility.', true);
+              return;
+            }
+            item.state = newState;
+            item.evidenceRef = ref;
+            showMsg('readinessMsg', 'Updated ' + item.itemId + ' → ' + item.state + (ref ? ' (' + ref + ')' : '') + '.', false);
+          });
+          actTd.appendChild(btn);
+          tr.append(idTd, agTd, reqTd, stTd, refTd, actTd);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderAllocations() {
+        const tbody = document.getElementById('allocBody');
+        tbody.textContent = '';
+        if (allocations.size === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 4; td.style.color = '#94a3b8';
+          td.textContent = 'No expense lines allocated yet. Try submitting the same ID twice to verify HTTP 409 DOUBLE_FUNDING_BLOCKED.';
+          tr.appendChild(td); tbody.appendChild(tr);
+        } else {
+          allocations.forEach((a) => {
+            const tr = document.createElement('tr');
+            [a.expenseLineId, a.description, a.sourceTranche, zar(a.amountZar)].forEach((val, idx) => {
+              const td = document.createElement('td');
+              if (idx === 0) td.className = 'mono';
+              td.textContent = val; tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+        }
+        renderTranches();
+      }
+
+      document.getElementById('allocForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('allocId').value.trim().toUpperCase();
+        const desc = document.getElementById('allocDesc').value.trim();
+        const tranche = document.getElementById('allocTranche').value;
+        const amount = Number(document.getElementById('allocAmount').value);
+        if (!id || !desc || !Number.isFinite(amount) || amount <= 0) {
+          showMsg('allocMsg', 'HTTP 400: Valid Expense Line ID, description, and positive ZAR amount required.', true); return;
+        }
+        if (allocations.has(id)) {
+          const prev = allocations.get(id);
+          showMsg('allocMsg', 'HTTP 409 DOUBLE_FUNDING_BLOCKED: ' + id + ' is already allocated to ' + prev.sourceTranche + ' (' + zar(prev.amountZar) + ').', true); return;
+        }
+        let sum = 0;
+        allocations.forEach((a) => { if (a.sourceTranche === tranche) sum += a.amountZar; });
+        if (sum + amount > TRANCHE_CAPS[tranche]) {
+          showMsg('allocMsg', 'HTTP 422: Tranche cap exceeded for ' + tranche + ' (' + zar(sum + amount) + ' > ' + zar(TRANCHE_CAPS[tranche]) + ').', true); return;
+        }
+        allocations.set(id, { expenseLineId: id, description: desc, sourceTranche: tranche, amountZar: amount });
+        showMsg('allocMsg', 'HTTP 201: Allocated ' + id + ' to ' + tranche + ' (' + zar(amount) + ').', false);
+        renderAllocations();
+      });
+
+      const stageStrip = document.getElementById('stageStrip');
+      const stageSel = document.getElementById('invStage');
+      STAGES.forEach((s) => {
+        const pill = document.createElement('span'); pill.className = 'stage-pill'; pill.textContent = s; stageStrip.appendChild(pill);
+        const opt = document.createElement('option'); opt.value = s; opt.textContent = s; stageSel.appendChild(opt);
+      });
+
+      function renderInvestors() {
+        const tbody = document.getElementById('invBody');
+        tbody.textContent = '';
+        if (investorLeads.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td'); td.colSpan = 4; td.style.color = '#94a3b8';
+          td.textContent = 'No investor leads logged yet (ACTUAL secured capital: R0.00).';
+          tr.appendChild(td); tbody.appendChild(tr); return;
+        }
+        investorLeads.forEach((l) => {
+          const tr = document.createElement('tr');
+          [l.organization, l.stage, l.verbalInterestOnly ? 'YES (verbal only)' : 'NO', zar(l.committedZar)].forEach((val) => {
+            const td = document.createElement('td'); td.textContent = val; tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('investorForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const org = document.getElementById('invOrg').value.trim();
+        const stage = document.getElementById('invStage').value;
+        const verbalOnly = document.getElementById('invVerbal').value === 'true';
+        const committed = Number(document.getElementById('invCommitted').value || 0);
+        if (!org || committed < 0) {
+          showMsg('invMsg', 'HTTP 400: Organization and non-negative committed amount required.', true); return;
+        }
+        if (verbalOnly && committed > 0) {
+          showMsg('invMsg', 'HTTP 422: Verbal interest cannot be recorded as committed investment.', true); return;
+        }
+        if (committed > 0 && stage !== 'APPROVED' && stage !== 'CLOSED') {
+          showMsg('invMsg', 'HTTP 422: Committed investment requires stage APPROVED or CLOSED (received ' + stage + ').', true); return;
+        }
+        investorLeads.push({ organization: org, stage, verbalInterestOnly: verbalOnly, committedZar: committed });
+        showMsg('invMsg', 'HTTP 201: Logged ' + org + ' at stage ' + stage + '.', false);
+        renderInvestors();
+      });
+
+      function renderModel() {
+        const scenario = document.getElementById('modelScenario').value;
+        const mult = scenario === 'CONSERVATIVE' ? 0.65 : scenario === 'UPSIDE' ? 1.45 : 1.0;
+        const burn = Math.max(0, Number(document.getElementById('modelBurn').value) || 0);
+        const baseAdds = Math.max(0, Number(document.getElementById('modelAdds').value) || 0);
+        const arpu = Math.max(0, Number(document.getElementById('modelArpu').value) || 0);
+        const tbody = document.getElementById('modelBody');
+        tbody.textContent = '';
+
+        const rows = [];
+        let active = 0; let cumCash = 0;
+        for (let m = 1; m <= 18; m++) {
+          const adds = Math.round(baseAdds * mult * (1 + (m - 1) * 0.08));
+          active = Math.max(0, Math.round(active * 0.97) + adds);
+          const rev = Math.round(active * arpu * 100) / 100;
+          const net = Math.round((rev - burn) * 100) / 100;
+          cumCash = Math.round((cumCash + net) * 100) / 100;
+          rows.push({ m, active, rev, burn, net, cumCash });
+          const tr = document.createElement('tr');
+          ['M' + String(m).padStart(2, '0'), String(active), zar(rev), zar(burn), zar(net), zar(cumCash)].forEach((val, idx) => {
+            const td = document.createElement('td'); if (idx === 0) td.className = 'mono';
+            td.textContent = val; tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        }
+
+        // Safe SVG bar chart (Projected Revenue vs Monthly Burn)
+        const svg = document.getElementById('modelChart');
+        const NS = 'http://www.w3.org/2000/svg';
+        svg.textContent = '';
+        const add = (tag, attrs, txt) => {
+          const el = document.createElementNS(NS, tag);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+          if (txt !== undefined) el.textContent = txt;
+          svg.appendChild(el);
+        };
+        const maxVal = Math.max(1000, burn, ...rows.map((r) => r.rev));
+        const chartH = 148; const baseY = 178; const slotW = 38;
+        rows.forEach((r, i) => {
+          const x = 44 + i * slotW;
+          const h = Math.max(2, (r.rev / maxVal) * chartH);
+          add('rect', { x, y: baseY - h, width: 22, height: h, rx: 4, fill: r.rev >= burn ? '#10b981' : '#00f0ff', opacity: 0.88 });
+          add('text', { x: x + 11, y: 196, fill: '#94a3b8', 'font-size': 9, 'text-anchor': 'middle' }, 'M' + r.m);
+        });
+        const burnY = baseY - (burn / maxVal) * chartH;
+        add('line', { x1: 36, y1: burnY, x2: 736, y2: burnY, stroke: '#ffb703', 'stroke-width': 2, 'stroke-dasharray': '6 4' });
+        add('text', { x: 44, y: 18, fill: '#ffb703', 'font-size': 11, 'font-weight': 'bold' },
+          'PROJECTION (' + scenario + ') — Revenue bars (cyan/green) vs Burn line ' + zar(burn) + ' • Peak M18: ' + zar(rows[17].rev));
+      }
+
+      ['modelScenario', 'modelBurn', 'modelAdds', 'modelArpu'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderModel);
+        document.getElementById(id).addEventListener('change', renderModel);
+      });
+
+      renderGallery();
+      renderReadiness();
+      renderAllocations();
+      renderInvestors();
+      renderModel();
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

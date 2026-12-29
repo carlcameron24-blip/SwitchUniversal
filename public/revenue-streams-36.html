@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Switch Universal V60 — Revenue, Profit &amp; Fast-Cash Command Center</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring"><img src="./logo.png" alt="Switch Universal Group Official Logo" /></div>
+      <div>
+        <div class="brand-title">REVENUE, PROFIT &amp; FAST-CASH COMMAND CENTER</div>
+        <div class="brand-sub">36 Ranked Streams &bull; Margin Calculator &bull; HTTP 402 Quote Closer &bull; ACTUAL R0.00 Baseline</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="badge-cyan" href="./edge-gallery.html" style="text-decoration:none;">EDGE GALLERY</a>
+      <a class="badge-cyan" href="./crm-global-leads.html" style="text-decoration:none;">GLOBAL CRM</a>
+      <a class="badge-gold" href="./omni-supply-command.html" style="text-decoration:none;">&larr; OMNI-SUPPLY</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">ESTIMATE &amp; BLUEPRINT &bull; ZERO FABRICATED SETTLED REVENUE</p>
+      <h1>Accelerate Revenue, Gross Profit &amp; Cash Flow Across All 9 Entities</h1>
+      <p class="lead">
+        Ranked by <strong>time-to-first-cash</strong> and <strong>zero-founder-capex</strong> efficiency.
+        Calculate net profit margins in 9 indicative currencies, generate instant <strong>HTTP 402 Escrow Quotes</strong>
+        with WhatsApp close links and USSD references, and convert verified leads cleanly.
+        Live settled baseline today remains <strong>ACTUAL R0.00</strong> until cleared receipts post.
+      </p>
+      <div class="grid-3" id="velocityKpis" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="section card">
+      <p class="eyebrow">UNIT ECONOMICS &amp; DEAL CLOSER (ESTIMATE)</p>
+      <h2>Interactive Profit Margin Calculator &amp; HTTP 402 Quote Builder</h2>
+      <div class="grid-2" style="gap:14px;margin-top:10px;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label class="small" for="skuSelect">High-Velocity Commercial SKU</label>
+          <select id="skuSelect" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;"></select>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label class="small" for="unitsInput">Units / Seats</label>
+              <input id="unitsInput" type="number" min="1" max="50000" value="10" style="width:100%;padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+            </div>
+            <div>
+              <label class="small" for="currencySelect">Currency (Indicative)</label>
+              <select id="currencySelect" style="width:100%;padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;"></select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label class="small" for="discountInput">Discount % (0–40)</label>
+              <input id="discountInput" type="number" min="0" max="40" step="0.5" value="0" style="width:100%;padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+            </div>
+            <div>
+              <label class="small" for="commInput">Reseller Comm % (0–35)</label>
+              <input id="commInput" type="number" min="0" max="35" step="0.5" value="10" style="width:100%;padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;">
+            <div>
+              <label class="small" for="buyerOrgInput">Buyer / Organisation Name (for Quote)</label>
+              <input id="buyerOrgInput" type="text" placeholder="e.g. eThekwini Property Group" style="width:100%;padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+            </div>
+            <div>
+              <label class="small" for="jurSelect">Jurisdiction</label>
+              <select id="jurSelect" style="width:100%;padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;">
+                <option value="ZA">ZA (POPIA)</option>
+                <option value="GB">GB (UK GDPR)</option>
+                <option value="EU">EU (AI Act)</option>
+                <option value="US">US (TCPA)</option>
+                <option value="AE">AE (PDPL)</option>
+                <option value="NG">NG (NDPA)</option>
+                <option value="IN">IN (DPDP)</option>
+                <option value="AU">AU (Privacy)</option>
+                <option value="BR">BR (LGPD)</option>
+                <option value="GLOBAL">GLOBAL</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions" style="margin-top:4px;">
+            <button type="button" class="btn btn-gold" id="generateQuoteBtn">Generate HTTP 402 Quote &amp; WhatsApp Link</button>
+          </div>
+        </div>
+
+        <div style="background:#050a18;border:1px solid #22d3ee55;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="color:#f59e0b;font-size:12px;">LIVE PROFIT BREAKDOWN (ESTIMATE)</strong>
+            <span id="econModeBadge" class="badge-cyan" style="font-size:10px;">ESTIMATE • ACTUAL R0.00</span>
+          </div>
+          <div id="econResults" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;"></div>
+          <div id="quoteOutputBox" style="display:none;margin-top:6px;border-top:1px solid #1c2c58;padding-top:10px;font-size:11px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card">
+      <p class="eyebrow">30-DAY ZERO-FOUNDER-CAPEX EXECUTION SEQUENCE</p>
+      <h2>Fast-Cash Rollout Playbook</h2>
+      <div class="grid-3" id="playbookGrid" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="section card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <h2 style="margin:0;">All 36 Revenue Streams — Velocity &amp; Margin Ranking</h2>
+        <input id="streamSearch" type="search" placeholder="Search stream, entity, SKU..." style="padding:8px 10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;min-width:220px;" />
+      </div>
+      <div class="actions" style="margin-top:10px;">
+        <button type="button" class="btn btn-gold" data-vel="ALL">All Velocity</button>
+        <button type="button" class="btn btn-cyan" data-vel="DAYS_0_7">0–7 Days (Fastest)</button>
+        <button type="button" class="btn btn-cyan" data-vel="DAYS_8_30">8–30 Days</button>
+        <button type="button" class="btn btn-cyan" data-vel="DAYS_31_90">31–90 Days</button>
+        <button type="button" class="btn btn-cyan" data-vel="RD_90_PLUS">R&amp;D 90+</button>
+      </div>
+      <div class="actions" style="margin-top:6px;">
+        <button type="button" class="btn btn-gold" data-track="ALL">All Tracks</button>
+        <button type="button" class="btn btn-cyan" data-track="PRE_CLEARED_HTTP_402_ESCROW">Track A Escrow</button>
+        <button type="button" class="btn btn-cyan" data-track="PROMO_DEFERRED_6M_FREE_SUBSCRIPTION">6M Free Promo</button>
+        <button type="button" class="btn btn-cyan" data-track="RECURRING_MONTHLY_EMANDATE_OR_CARD">Recurring Monthly</button>
+        <button type="button" class="btn btn-cyan" data-track="APPROVED_ENTERPRISE_NET30_INVOICE">Enterprise Net-30</button>
+      </div>
+      <div style="overflow-x:auto;margin-top:10px;">
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Score</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">ID</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Revenue Stream</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Entity</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Time to Cash</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Margin Band</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Track</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Live Settled</th>
+            </tr>
+          </thead>
+          <tbody id="streamsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="legal">ESTIMATE / BLUEPRINT — Live settled revenue is ACTUAL R0.00. Capital target: R2,500,000 TARGET_NOT_SECURED. Support: +27 73 377 7093 &bull; USSD: *120*789#.</p>
+    <p class="copyright">&copy; 2026 Switch Universal Connect Integrated (Pty) Ltd</p>
+  </footer>
+
+  <script>
+    (() => {
+      const COPYRIGHT = "© 2026 Switch Universal Connect Integrated (Pty) Ltd";
+      const FX = {
+        ZAR: { sym: "R", r: 1 },
+        USD: { sym: "$", r: 0.055 },
+        GBP: { sym: "£", r: 0.043 },
+        EUR: { sym: "€", r: 0.051 },
+        AUD: { sym: "A$", r: 0.084 },
+        CAD: { sym: "C$", r: 0.075 },
+        AED: { sym: "AED ", r: 0.202 },
+        NGN: { sym: "₦", r: 85.0 },
+        INR: { sym: "₹", r: 4.6 }
+      };
+
+      const LOCAL_SKUS = [
+        { sku: "ESIM-GLOBAL-10GB", title: "AETHER-NeT / CORE Global QR eSIM (10 GB)", unitPriceZar: 399, directCogsZar: 165, feePct: 2.9, commPct: 12, depZar: 399, track: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { sku: "BPO-POD-STARTER-5", title: "Illuminated-Connect BPO Starter Pod (5 Seats)", unitPriceZar: 9999, directCogsZar: 4100, feePct: 2.6, commPct: 10, depZar: 2499, track: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { sku: "MATRIX-GPT-PRO", title: "The Matrix GPT™ Studio Pro Plan", unitPriceZar: 499, directCogsZar: 135, feePct: 2.9, commPct: 15, depZar: 0, track: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { sku: "MATRIX-GPT-TEAM", title: "The Matrix GPT™ Enterprise Studio", unitPriceZar: 4999, directCogsZar: 1450, feePct: 2.6, commPct: 12, depZar: 0, track: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { sku: "SWITCH-GUARD-WARRANTY", title: "Switch-Guard™ Tariff Warranty Add-On", unitPriceZar: 99, directCogsZar: 24, feePct: 3.1, commPct: 10, depZar: 0, track: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { sku: "SWITCH-STAGE-PRO", title: "SwitchStage™ Creator Flat Pro", unitPriceZar: 299, directCogsZar: 65, feePct: 2.9, commPct: 12, depZar: 0, track: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { sku: "BULK-MDU-UNIT", title: "Bulk MDU Estate Connectivity (Per Unit)", unitPriceZar: 249, directCogsZar: 142, feePct: 1.5, commPct: 8, depZar: 0, track: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { sku: "FIBRE-100M-POSTPROMO", title: "Switch True Fibre™ 100 Mbps (Post-6M Promo)", unitPriceZar: 499, directCogsZar: 315, feePct: 2.2, commPct: 10, depZar: 0, track: "PROMO_DEFERRED_6M_FREE_SUBSCRIPTION" },
+        { sku: "SWITCHCARE-BPO-SEAT", title: "SwitchCare 24/7 Omnichannel BPO SLA Seat", unitPriceZar: 14999, directCogsZar: 8900, feePct: 1.2, commPct: 7, depZar: 0, track: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { sku: "SWITCHLIST-ESCROW-FEE", title: "SwitchList Safe-Escrow 2.0 Mediation Fee", unitPriceZar: 149, directCogsZar: 22, feePct: 2.9, commPct: 10, depZar: 149, track: "PRE_CLEARED_HTTP_402_ESCROW" }
+      ];
+
+      let skus = LOCAL_SKUS;
+      let streams = [
+        { id: "STR-08", title: "100% Digital QR eSIM Packs (195 Countries)", entity: "Switch Universal CORE", velocityTier: "DAYS_0_7", marginBand: "45–58% EST", priorityScore: 98, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-14", title: "7-Day Pilot Deposit Escrow Gate Fees", entity: "Illuminated-Connect", velocityTier: "DAYS_0_7", marginBand: "Escrow hold", priorityScore: 96, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-18", title: "Matrix GPT™ SaaS Tiers (R0–R4,999/mo)", entity: "SwitchGPT & Matrix GPT™", velocityTier: "DAYS_0_7", marginBand: "65–74% EST", priorityScore: 95, settlementTrack: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { id: "STR-09", title: "Illuminated-Connect BPO Starter Pods (5 Tiers)", entity: "Illuminated-Connect", velocityTier: "DAYS_0_7", marginBand: "48–59% EST", priorityScore: 94, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-04", title: "Switch-Guard™ Tariff Warranty Add-On", entity: "Switch Universal CORE", velocityTier: "DAYS_0_7", marginBand: "68–76% EST", priorityScore: 92, settlementTrack: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { id: "STR-05", title: "SwitchStage™ Flat Creator Plans (No 80/20 Split)", entity: "Switch Universal CORE", velocityTier: "DAYS_0_7", marginBand: "70–78% EST", priorityScore: 90, settlementTrack: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { id: "STR-21", title: "SwitchList Safe-Escrow 2.0 Mediation", entity: "SwitchList Universal", velocityTier: "DAYS_0_7", marginBand: "78–85% EST", priorityScore: 89, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-24", title: "SwitchVoyage Global Travel eSIM Bundles", entity: "SwitchVoyage & Insure", velocityTier: "DAYS_0_7", marginBand: "20–35% EST", priorityScore: 88, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-28", title: "AETHER-NeT Global VNO eSIM Pools", entity: "AETHER-NeT SUPER v8", velocityTier: "DAYS_0_7", marginBand: "40–55% EST", priorityScore: 87, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-07", title: "Zero-Data USSD *120*789# Spaza Channel", entity: "Switch Universal CORE", velocityTier: "DAYS_0_7", marginBand: "8–15% EST", priorityScore: 85, settlementTrack: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { id: "STR-02", title: "SwitchWAN™ Dual-Bonded Failover Overlay", entity: "Switch Universal CORE", velocityTier: "DAYS_8_30", marginBand: "50–65% EST", priorityScore: 84, settlementTrack: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { id: "STR-03", title: "Bulk MDU Estate Connectivity Contracts", entity: "Switch Universal CORE", velocityTier: "DAYS_8_30", marginBand: "35–43% EST", priorityScore: 83, settlementTrack: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { id: "STR-01", title: "Switch True Fibre™ Residential Referrals (50M–10G)", entity: "Switch Universal CORE", velocityTier: "DAYS_8_30", marginBand: "28–37% EST", priorityScore: 82, settlementTrack: "PROMO_DEFERRED_6M_FREE_SUBSCRIPTION" },
+        { id: "STR-19", title: "Matrix GPT™ Metered API Gateway", entity: "SwitchGPT & Matrix GPT™", velocityTier: "DAYS_8_30", marginBand: "55–70% EST", priorityScore: 81, settlementTrack: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { id: "STR-22", title: "SwitchList KYB Featured Listings", entity: "SwitchList Universal", velocityTier: "DAYS_8_30", marginBand: "75–85% EST", priorityScore: 80, settlementTrack: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { id: "STR-16", title: "SwitchCare AI Triage & QA Audits", entity: "SwitchCare BPO", velocityTier: "DAYS_8_30", marginBand: "58–68% EST", priorityScore: 79, settlementTrack: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { id: "STR-17", title: "Switch Academy Certification Cohorts", entity: "SwitchCare BPO", velocityTier: "DAYS_8_30", marginBand: "55–68% EST", priorityScore: 77, settlementTrack: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { id: "STR-10", title: "Illuminated-Connect 500+ Enterprise Hubs", entity: "Illuminated-Connect", velocityTier: "DAYS_31_90", marginBand: "38–48% EST", priorityScore: 76, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-15", title: "SwitchCare 24/7 Omnichannel BPO Retainers", entity: "SwitchCare BPO", velocityTier: "DAYS_31_90", marginBand: "32–41% EST", priorityScore: 75, settlementTrack: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { id: "STR-13", title: "Wholesale Carrier & Voice/AI Trunks (5 SKUs)", entity: "Illuminated-Connect", velocityTier: "DAYS_31_90", marginBand: "28–40% EST", priorityScore: 74, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-12", title: "Commercial / EV / Quantum R&D Tiers (3 SKUs)", entity: "Illuminated-Connect", velocityTier: "DAYS_31_90", marginBand: "35–45% EST", priorityScore: 73, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-11", title: "Community Mesh / Solar / PtP Tiers (4 SKUs)", entity: "Illuminated-Connect", velocityTier: "DAYS_31_90", marginBand: "30–42% EST", priorityScore: 71, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-20", title: "Sovereign Compliance & Prompt Audits", entity: "SwitchGPT & Matrix GPT™", velocityTier: "DAYS_31_90", marginBand: "60–75% EST", priorityScore: 70, settlementTrack: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { id: "STR-23", title: "SwitchWealth Authorised FSP Referrals", entity: "SwitchWealth Universal", velocityTier: "DAYS_31_90", marginBand: "Referral EST", priorityScore: 68, settlementTrack: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { id: "STR-25", title: "SwitchInsure Authorised Broker Referrals", entity: "SwitchVoyage & Insure", velocityTier: "DAYS_31_90", marginBand: "Referral EST", priorityScore: 67, settlementTrack: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { id: "STR-30", title: "AETHER-NeT IoT & Fleet Telemetry SIMs", entity: "AETHER-NeT SUPER v8", velocityTier: "DAYS_31_90", marginBand: "45–58% EST", priorityScore: 66, settlementTrack: "RECURRING_MONTHLY_EMANDATE_OR_CARD" },
+        { id: "STR-31", title: "AETHER-NeT 70/30 Franchise Licensing", entity: "AETHER-NeT SUPER v8", velocityTier: "DAYS_31_90", marginBand: "50–65% EST", priorityScore: 65, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-06", title: "SwitchTV™ Free-Forever Sponsor Slots", entity: "Switch Universal CORE", velocityTier: "DAYS_31_90", marginBand: "50–65% EST", priorityScore: 64, settlementTrack: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { id: "STR-26", title: "Switch Research Market & RF Studies", entity: "Switch Research", velocityTier: "DAYS_31_90", marginBand: "55–70% EST", priorityScore: 63, settlementTrack: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { id: "STR-27", title: "PQC & 10-Jurisdiction Readiness Audits", entity: "Switch Research", velocityTier: "DAYS_31_90", marginBand: "60–72% EST", priorityScore: 62, settlementTrack: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { id: "STR-36", title: "White-Label Sovereign Platform SaaS", entity: "Switch Universal CORE", velocityTier: "DAYS_31_90", marginBand: "70–82% EST", priorityScore: 61, settlementTrack: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { id: "STR-35", title: "Public Clinics & Schools Grant Rollouts", entity: "Switch Universal CORE", velocityTier: "RD_90_PLUS", marginBand: "Grant/DFI", priorityScore: 55, settlementTrack: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { id: "STR-34", title: "Micro-Solar & LiFePO4 Edge Backup Kits", entity: "Illuminated-Connect", velocityTier: "RD_90_PLUS", marginBand: "25–35% EST", priorityScore: 52, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-29", title: "AETHER-NeT Maritime/Multi-Orbit Links", entity: "AETHER-NeT SUPER v8", velocityTier: "RD_90_PLUS", marginBand: "25–38% EST", priorityScore: 49, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" },
+        { id: "STR-33", title: "POF-1 Optical Core Design Engineering", entity: "POF-1 Fabric v3.0", velocityTier: "RD_90_PLUS", marginBand: "45–55% EST", priorityScore: 47, settlementTrack: "APPROVED_ENTERPRISE_NET30_INVOICE" },
+        { id: "STR-32", title: "POF-1 ODM Hardware (1G–100G)", entity: "POF-1 Fabric v3.0", velocityTier: "RD_90_PLUS", marginBand: "22–32% EST", priorityScore: 45, settlementTrack: "PRE_CLEARED_HTTP_402_ESCROW" }
+      ];
+
+      let playbook = [
+        { phase: "DAYS 0–7", title: "Instant Prepaid Cash (Zero Capex)", focus: "QR eSIMs, Matrix GPT™ seats, BPO pilot deposits & Switch-Guard™ add-ons with HTTP 402 gating." },
+        { phase: "DAYS 8–30", title: "Recurring & Reseller Scale", focus: "Bulk MDU estates, SwitchWAN™ upsells, verified CRM CSV outreach & 8–15% commission partners." },
+        { phase: "DAYS 31–90", title: "Enterprise & High-ACV Contracts", focus: "500+ seat hubs, SwitchCare SLA retainers, PQC audits & token-gated Net-30 agreements." }
+      ];
+
+      let trackFilter = "ALL";
+      let velFilter = "ALL";
+      let searchTerm = "";
+
+      const el = (id) => document.getElementById(id);
+      const fmt = (cur, n) => `${(FX[cur] || FX.ZAR).sym}${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      function makeKpi(label, value, color) {
+        const box = document.createElement("div");
+        box.style.cssText = "background:#050a18;border:1px solid #1c2c58;border-radius:10px;padding:10px;";
+        const l = document.createElement("div");
+        l.style.cssText = "font-size:10px;color:#94a3b8;";
+        l.textContent = label;
+        const v = document.createElement("div");
+        v.style.cssText = `font-size:15px;font-weight:800;font-family:monospace;color:${color};margin-top:2px;`;
+        v.textContent = value;
+        box.append(l, v);
+        return box;
+      }
+
+      function renderKpis() {
+        const c = (t) => streams.filter((s) => s.velocityTier === t).length;
+        el("velocityKpis").replaceChildren(
+          makeKpi("0–7 DAY FAST-CASH STREAMS", `${c("DAYS_0_7")} Streams`, "#34d399"),
+          makeKpi("8–30 DAY RECURRING STREAMS", `${c("DAYS_8_30")} Streams`, "#22d3ee"),
+          makeKpi("LIVE SETTLED BASELINE", "ACTUAL R0.00", "#f59e0b")
+        );
+      }
+
+      function renderPlaybook() {
+        el("playbookGrid").replaceChildren(...playbook.map((p) => {
+          const card = document.createElement("article");
+          card.className = "mini-card";
+          const h3 = document.createElement("h3");
+          h3.style.color = "#f59e0b";
+          h3.textContent = p.title;
+          const tag = document.createElement("div");
+          tag.className = "mono";
+          tag.style.cssText = "font-size:10px;color:#22d3ee;margin-bottom:4px;";
+          tag.textContent = p.phase;
+          const body = document.createElement("p");
+          body.textContent = p.focus;
+          card.append(tag, h3, body);
+          return card;
+        }));
+      }
+
+      function populateSelectors() {
+        el("skuSelect").replaceChildren(...skus.map((s) => {
+          const o = document.createElement("option");
+          o.value = s.sku;
+          o.textContent = `${s.title} — R${s.unitPriceZar.toLocaleString("en-US")}`;
+          return o;
+        }));
+        el("currencySelect").replaceChildren(...Object.keys(FX).map((code) => {
+          const o = document.createElement("option");
+          o.value = code;
+          o.textContent = code;
+          return o;
+        }));
+      }
+
+      function computeLocalEcon() {
+        const s = skus.find((x) => x.sku === el("skuSelect").value) || skus[0];
+        const units = Math.max(1, Math.min(50000, Math.floor(Number(el("unitsInput").value) || 1)));
+        const disc = Math.max(0, Math.min(40, Number(el("discountInput").value) || 0));
+        const comm = Math.max(0, Math.min(35, Number(el("commInput").value) || 0));
+        const cur = el("currencySelect").value || "ZAR";
+        const r = (FX[cur] || FX.ZAR).r;
+        const grossRev = s.unitPriceZar * units;
+        const netRev = grossRev * (1 - disc / 100);
+        const cogs = (s.directCogsZar ?? 0) * units;
+        const fee = netRev * ((s.feePct ?? s.processingFeePct ?? 2.9) / 100);
+        const grossProfit = netRev - cogs - fee;
+        const reseller = netRev * (comm / 100);
+        const netContrib = grossProfit - reseller;
+        const gmPct = netRev > 0 ? (grossProfit / netRev) * 100 : 0;
+        const nmPct = netRev > 0 ? (netContrib / netRev) * 100 : 0;
+        const dep = (s.depZar ?? s.upfrontDepositZar ?? 0) * units;
+        return { s, units, cur, r, netRev, cogs, fee, grossProfit, reseller, netContrib, gmPct, nmPct, dep };
+      }
+
+      function renderEcon() {
+        const e = computeLocalEcon();
+        el("econResults").replaceChildren(
+          makeKpi("EST. MONTHLY REVENUE", fmt(e.cur, e.netRev * e.r), "#f8fafc"),
+          makeKpi("EST. GROSS PROFIT", `${fmt(e.cur, e.grossProfit * e.r)} (${e.gmPct.toFixed(1)}%)`, "#22d3ee"),
+          makeKpi("EST. NET CONTRIBUTION / MO", `${fmt(e.cur, e.netContrib * e.r)} (${e.nmPct.toFixed(1)}%)`, "#34d399"),
+          makeKpi("EST. 12-MO CONTRIBUTION", fmt(e.cur, e.netContrib * 12 * e.r), "#f59e0b"),
+          makeKpi("UPFRONT ESCROW DEPOSIT", fmt(e.cur, e.dep * e.r), e.dep > 0 ? "#fbbf24" : "#94a3b8"),
+          makeKpi("RESELLER COMMISSION / MO", fmt(e.cur, e.reseller * e.r), "#cbd5e1")
+        );
+      }
+
+      function showQuoteResult(org, quoteId, gateState, httpStatus, ussdPin, waUrl, hashHex, modeLabel) {
+        const box = el("quoteOutputBox");
+        box.style.display = "block";
+        const hdr = document.createElement("div");
+        hdr.style.cssText = "font-weight:800;color:#34d399;margin-bottom:4px;";
+        hdr.textContent = `${quoteId} • HTTP ${httpStatus} ${gateState} (${modeLabel})`;
+        const meta = document.createElement("div");
+        meta.style.cssText = "color:#cbd5e1;font-family:monospace;word-break:break-all;margin-bottom:6px;";
+        meta.textContent = `Buyer: ${org} | USSD: ${ussdPin} | SHA-256: ${hashHex.slice(0, 24)}… | ACTUAL R0.00`;
+        const link = document.createElement("a");
+        link.href = waUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "btn btn-cyan";
+        link.style.cssText = "display:inline-block;text-decoration:none;font-size:11px;";
+        link.textContent = "Open WhatsApp Deal Closer (+27 73 377 7093)";
+        box.replaceChildren(hdr, meta, link);
+      }
+
+      async function generateQuote() {
+        const org = (el("buyerOrgInput").value || "Prospective Partner").trim();
+        const payload = {
+          organizationName: org,
+          sku: el("skuSelect").value,
+          units: Number(el("unitsInput").value) || 1,
+          discountPct: Number(el("discountInput").value) || 0,
+          resellerCommissionPct: Number(el("commInput").value) || 10,
+          currency: el("currencySelect").value || "ZAR",
+          jurisdictionCode: el("jurSelect").value || "ZA"
+        };
+        try {
+          const resp = await fetch("/api/v1/revenue/quote", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const q = await resp.json();
+          showQuoteResult(q.organizationName, q.quoteId, q.gateState, q.httpStatus, q.offlineUssdPin, q.whatsappCloseUrl, q.auditHashSha256, "LIVE_API");
+        } catch {
+          const e = computeLocalEcon();
+          const arr = new Uint32Array(1);
+          crypto.getRandomValues(arr);
+          const idNum = 100000 + (arr[0] % 899999);
+          const pin = 100000 + ((arr[0] * 7) % 899999);
+          const qid = `SU-QT-${idNum}`;
+          const ussd = `*120*789*${pin}#`;
+          const msg = `Quote ${qid} | ${org} | ${e.s.sku} x ${e.units} | Est: ${fmt(e.cur, e.netRev * e.r)}/mo | USSD: ${ussd} | ACTUAL R0.00 | ${COPYRIGHT}`;
+          const waUrl = `https://wa.me/27733777093?text=${encodeURIComponent(msg)}`;
+          const gate = e.s.track === "APPROVED_ENTERPRISE_NET30_INVOICE" ? "HOLD_APPROVAL_REQUIRED" : e.s.track === "PRE_CLEARED_HTTP_402_ESCROW" ? "ESCROW_HOLD" : "MANDATE_REQUIRED";
+          const code = gate === "HOLD_APPROVAL_REQUIRED" ? 403 : 402;
+          const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(msg)))).map((b) => b.toString(16).padStart(2, "0")).join("");
+          showQuoteResult(org, qid, gate, code, ussd, waUrl, digest, "PREVIEW_LOCAL");
+        }
+      }
+
+      function renderStreams() {
+        const body = el("streamsBody");
+        body.replaceChildren();
+        const q = searchTerm.trim().toLowerCase();
+        const list = streams.filter((s) => {
+          if (trackFilter !== "ALL" && s.settlementTrack !== trackFilter) return false;
+          if (velFilter !== "ALL" && s.velocityTier !== velFilter) return false;
+          if (q && !`${s.id} ${s.title} ${s.entity} ${s.settlementTrack}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        list.forEach((s) => {
+          const tr = document.createElement("tr");
+          [s.priorityScore, s.id, s.title, s.entity, s.velocityTier, s.marginBand, s.settlementTrack, "ACTUAL R0.00"].forEach((val, idx) => {
+            const td = document.createElement("td");
+            td.style.cssText = "padding:8px;border-bottom:1px solid #162244;";
+            if (idx === 0 || idx === 1 || idx === 4 || idx === 6) td.className = "mono";
+            if (idx === 0) td.style.color = "#f59e0b";
+            if (idx === 4 && val === "DAYS_0_7") td.style.color = "#34d399";
+            if (idx === 7) td.style.color = "#34d399";
+            td.textContent = String(val);
+            tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        });
+      }
+
+      async function hydrateFromApi() {
+        try {
+          const [sumRes, skuRes] = await Promise.all([
+            fetch("/api/v1/revenue/summary"),
+            fetch("/api/v1/revenue/skus")
+          ]);
+          if (sumRes.ok) {
+            const sum = await sumRes.json();
+            if (Array.isArray(sum.streams) && sum.streams.length) streams = sum.streams;
+            if (Array.isArray(sum.playbook30d) && sum.playbook30d.length) {
+              playbook = sum.playbook30d.map((p) => ({ phase: p.phase, title: p.title, focus: p.focus }));
+            }
+          }
+          if (skuRes.ok) {
+            const sk = await skuRes.json();
+            if (Array.isArray(sk.skus) && sk.skus.length) skus = sk.skus;
+          }
+          populateSelectors();
+          renderKpis();
+          renderPlaybook();
+          renderEcon();
+          renderStreams();
+        } catch {
+          // Offline static preview keeps local fallback clearly labeled
+        }
+      }
+
+      populateSelectors();
+      renderKpis();
+      renderPlaybook();
+      renderEcon();
+      renderStreams();
+
+      ["skuSelect", "unitsInput", "currencySelect", "discountInput", "commInput"].forEach((id) => {
+        el(id).addEventListener("input", renderEcon);
+        el(id).addEventListener("change", renderEcon);
+      });
+      el("generateQuoteBtn").addEventListener("click", generateQuote);
+      el("streamSearch").addEventListener("input", (ev) => {
+        searchTerm = ev.target.value || "";
+        renderStreams();
+      });
+      document.querySelectorAll("[data-track]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          trackFilter = btn.getAttribute("data-track") || "ALL";
+          document.querySelectorAll("[data-track]").forEach((b) => { b.className = b === btn ? "btn btn-gold" : "btn btn-cyan"; });
+          renderStreams();
+        });
+      });
+      document.querySelectorAll("[data-vel]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          velFilter = btn.getAttribute("data-vel") || "ALL";
+          document.querySelectorAll("[data-vel]").forEach((b) => { b.className = b === btn ? "btn btn-gold" : "btn btn-cyan"; });
+          renderStreams();
+        });
+      });
+      hydrateFromApi();
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

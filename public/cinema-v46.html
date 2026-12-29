@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Switch Universal V46 — Cinema &amp; HTTP 402 Escrow Console</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring">
+        <img src="./logo.png" alt="Switch Universal Group Official Logo" />
+      </div>
+      <div>
+        <div class="brand-title">SWITCH UNIVERSAL V46 CONSOLE</div>
+        <div class="brand-sub">Built While the World Slept • HTTP 402 Escrow &amp; Opt-Out Sanitizer</div>
+      </div>
+    </div>
+    <a class="badge-gold" href="./index.html" style="text-decoration:none;">← CORE HUB</a>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">V46 UNIFIED ORCHESTRATION • ZERO CLIENT API KEYS</p>
+      <h1>Cinema Storyboard, Escrow Ticket Preview &amp; Compliance Gate</h1>
+      <p class="lead">
+        Interactive V46 companion console matching <code>switch-gemini-v46.ts</code>, <code>switch_gemini_v46.py</code>,
+        and Android <code>V46CommandEngine.kt</code>. All escrow tickets generated here are <strong>PREVIEW / SIMULATED</strong>
+        until cleared receipts post (live settled baseline: <strong>ACTUAL R0.00</strong>).
+      </p>
+      <div class="actions">
+        <a class="btn btn-gold" href="./videos.html#showcase-film">Watch Maximum v7 29-Ch Showcase (5:45 HD)</a>
+        <a class="btn btn-cyan" href="./videos.html">Watch Brand Film (2:14 HD &bull; Maximum Edition)</a>
+        <a class="btn btn-cyan" href="./illuminated-connect.html">Illuminated-Connect v6.0</a>
+        <a class="btn btn-gold" href="./aether-net.html">AETHER-NeT SUPER v8</a>
+        <a class="btn btn-cyan" href="./matrix-gpt.html">The Matrix GPT™ (Div 08)</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>HTTP 402 ESCROW_HOLD Ticket Generator (SIMULATED PREVIEW)</h2>
+        <span class="tag-cyan">GSMA SGP.22 LPA</span>
+      </div>
+      <div class="card">
+        <div class="grid-4" style="margin-bottom:12px;">
+          <label class="mini-card">
+            <h3>Storefront</h3>
+            <select id="v46Storefront" style="min-height:42px;background:#050a18;color:#f8fafc;border:1px solid #1c2c58;border-radius:8px;padding:0 8px;">
+              <option value="SWITCH_CORE">SWITCH_CORE</option>
+              <option value="ILLUMINATED_CONNECT">ILLUMINATED_CONNECT</option>
+              <option value="AETHER_NET">AETHER_NET</option>
+              <option value="MATRIX_GPT">MATRIX_GPT</option>
+            </select>
+          </label>
+          <label class="mini-card">
+            <h3>SKU</h3>
+            <input id="v46Sku" value="FIBRE_100M_FREE6" style="min-height:42px;background:#050a18;color:#f8fafc;border:1px solid #1c2c58;border-radius:8px;padding:0 10px;" />
+          </label>
+          <label class="mini-card">
+            <h3>Currency</h3>
+            <select id="v46Currency" style="min-height:42px;background:#050a18;color:#f8fafc;border:1px solid #1c2c58;border-radius:8px;padding:0 8px;">
+              <option>ZAR</option><option>USD</option><option>GBP</option><option>EUR</option><option>AED</option><option>AUD</option><option>NGN</option><option>INR</option><option>BRL</option>
+            </select>
+          </label>
+          <label class="mini-card">
+            <h3>Jurisdiction</h3>
+            <select id="v46Jurisdiction" style="min-height:42px;background:#050a18;color:#f8fafc;border:1px solid #1c2c58;border-radius:8px;padding:0 8px;">
+              <option>ZA</option><option>GB</option><option>EU</option><option>US</option><option>AE</option><option>NG</option><option>IN</option><option>AU</option><option>BR</option><option>GLOBAL</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-gold" id="generateTicketBtn">Generate HTTP 402 Preview Ticket</button>
+        </div>
+        <pre id="ticketOutput" class="mono" style="margin-top:12px;background:#050a18;border:1px solid #1c2c58;border-radius:10px;padding:12px;overflow:auto;font-size:12px;">Click "Generate HTTP 402 Preview Ticket" to inspect LPA host routing, offline USSD PIN, and audit hash.</pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>7-Language Opt-Out &amp; [[ACTION:KEY=VALUE]] Sanitizer</h2>
+        <span class="tag-green">LIVE CHECK</span>
+      </div>
+      <div class="card">
+        <textarea id="sanitizerInput" rows="3" style="width:100%;background:#050a18;color:#f8fafc;border:1px solid #1c2c58;border-radius:10px;padding:10px;font-family:inherit;">Order queued [[ ACTION : STOREFRONT = AETHER_NET ]] cleanly [[ACTION:SKU_2=ESIM-10G]].</textarea>
+        <div class="actions" style="margin-top:10px;">
+          <button type="button" class="btn btn-cyan" id="sanitizeBtn">Run Compliance &amp; Action Sanitizer</button>
+          <button type="button" class="btn btn-gold" id="testOptOutBtn">Test Opt-Out ("stopp")</button>
+        </div>
+        <pre id="sanitizerOutput" class="mono" style="margin-top:12px;background:#050a18;border:1px solid #1c2c58;border-radius:10px;padding:12px;overflow:auto;font-size:12px;">Ready.</pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Built While the World Slept — Chapters 1–5 (Veo 3 / Sora 2 Prompts)</h2>
+        <span class="badge-gold">CINEMA V46</span>
+      </div>
+      <div class="grid-2" id="cinemaChapters"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="legal">PREVIEW / BLUEPRINT — Live settled revenue is ACTUAL R0.00 until cleared receipts post. Support: +27 73 377 7093 • USSD: *120*789#.</p>
+    <p class="copyright">© 2026 Switch Universal Connect Integrated (Pty) Ltd</p>
+  </footer>
+
+  <script>
+    (() => {
+      const COPYRIGHT = "© 2026 Switch Universal Connect Integrated (Pty) Ltd";
+      const OPT_OUT = new Set(["stop", "unsubscribe", "opt out", "opt-out", "pare", "arreter", "stopp"]);
+      const ACTION_RE = /\[\[\s*ACTION\s*:\s*([A-Z0-9_]+)\s*=\s*([^\]]+)\s*\]\]/gi;
+
+      const chapters = [
+        { n: 1, title: "Built While the World Slept — The Sleepless Architect's Breakthrough", prompt: "Cinematic 4K shot of an anonymous visionary software architect working at 3:27 AM in a sleek dark glass studio overlooking Durban & uMhlanga coastline lights, glowing cyan and emerald network maps, shallow depth of field.", url: "./index.html" },
+        { n: 2, title: "Switch Universal CORE — First 6 Months FREE Fibre + 195-Country eSIM", prompt: "Macro camera flies inside a glowing cyan fiber-optic strand into a modern home where a smartphone scans a QR eSIM in one second and a router self-connects in 60 seconds, 4K commercial style.", url: "./index.html" },
+        { n: 3, title: "Illuminated-Connect (OS v6.0) — Enterprise & 60 AI BPO Specialists", prompt: "Futuristic golden holographic command floor connecting 60 AI specialists, smart buildings, EV fleets, and high-capacity 60 GHz wireless relays across continents, 4K.", url: "./illuminated-connect.html" },
+        { n: 4, title: "AETHER-NeT SUPER v8 — Global VNO & Multi-Orbit Expedition Links", prompt: "Cinematic split-screen: an expedition vessel in polar waters and a high-altitude aircraft connected via glowing orbital LEO satellite beams and AETHER-NeT telemetry, 4K.", url: "./aether-net.html" },
+        { n: 5, title: "The Matrix GPT™ (Division 08) — 75+ Frontier AI Models Combined", prompt: "Sleek emerald and obsidian holographic creation studio where a single prompt materializes a playable 3D game, a full-stack web application, and a 4K film storyboard simultaneously, 4K.", url: "./matrix-gpt.html" }
+      ];
+
+      const grid = document.getElementById("cinemaChapters");
+      grid.replaceChildren(...chapters.map((c) => {
+        const art = document.createElement("article");
+        art.className = "mini-card";
+        const h3 = document.createElement("h3");
+        h3.textContent = `Chapter ${c.n}: ${c.title}`;
+        const p = document.createElement("p");
+        p.textContent = c.prompt;
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn btn-cyan";
+        copyBtn.dataset.copy = String(c.n);
+        copyBtn.textContent = "Copy Prompt";
+        const link = document.createElement("a");
+        link.className = "btn btn-gold";
+        link.href = c.url;
+        link.textContent = "Open Storefront";
+        actions.append(copyBtn, link);
+        art.append(h3, p, actions);
+        return art;
+      }));
+
+      grid.addEventListener("click", async (ev) => {
+        const btn = ev.target.closest("button[data-copy]");
+        if (!btn) return;
+        const ch = chapters.find((x) => String(x.n) === btn.dataset.copy);
+        if (!ch) return;
+        try {
+          await navigator.clipboard.writeText(ch.prompt);
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = "Copy Prompt"), 1500);
+        } catch {
+          btn.textContent = "Select & Copy";
+        }
+      });
+
+      document.getElementById("generateTicketBtn").addEventListener("click", async () => {
+        const sf = document.getElementById("v46Storefront").value;
+        const sku = (document.getElementById("v46Sku").value || "FIBRE_100M_FREE6").trim().toUpperCase();
+        const cur = document.getElementById("v46Currency").value;
+        const jur = document.getElementById("v46Jurisdiction").value;
+        const rand = (min, max) => {
+          const arr = new Uint32Array(1);
+          crypto.getRandomValues(arr);
+          return min + (arr[0] % (max - min));
+        };
+        const orderId = `SU-V46-${rand(100000, 999999)}`;
+        const pin = String(rand(100000, 999999));
+        const host = sf === "AETHER_NET" ? "rsp.aether-net.super" : "rsp.universalconnect.group";
+        const payload = `${orderId}:${sf}:${sku}:${cur}:${jur}:${Date.now()}`;
+        const buf = await crypto.subtle.digest("SHA-512", new TextEncoder().encode(payload));
+        const auditHash = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+        const out = {
+          copyright: COPYRIGHT,
+          mode: "PREVIEW_SIMULATED",
+          orderId,
+          storefront: sf,
+          sku,
+          currency: cur,
+          jurisdiction: jur,
+          httpStatus: 402,
+          gateState: "ESCROW_HOLD",
+          lpaActivationString: `LPA:1$${host}$${orderId}`,
+          offlineUssdPin: `*120*789*${pin}#`,
+          whatsappSupport: `https://wa.me/27733777093?text=${encodeURIComponent(`Order ${orderId} | Storefront: ${sf} | SKU: ${sku} | Ref: UMHLANGA-01`)}`,
+          auditHash
+        };
+        document.getElementById("ticketOutput").textContent = JSON.stringify(out, null, 2);
+      });
+
+      function runSanitizer(raw) {
+        const lower = raw.trim().toLowerCase();
+        if (OPT_OUT.has(lower)) {
+          return {
+            copyright: COPYRIGHT,
+            modelUsed: "POLICY_ENGINE_IMMEDIATE",
+            cleanText: "Opt-out confirmed immediately. You have been unsubscribed from automated Switch Universal Connect Integrated (Pty) Ltd messages.",
+            actions: [{ type: "OPT_OUT", value: lower }]
+          };
+        }
+        const actions = [];
+        for (const m of raw.matchAll(ACTION_RE)) {
+          if (m[2].trim()) actions.push({ type: m[1].trim().toUpperCase(), value: m[2].trim() });
+        }
+        const cleanText = raw.replace(ACTION_RE, "").replace(/[ \t]{2,}/g, " ").trim();
+        return { copyright: COPYRIGHT, modelUsed: "CLIENT_SANITIZER", cleanText, actions };
+      }
+
+      document.getElementById("sanitizeBtn").addEventListener("click", () => {
+        const val = document.getElementById("sanitizerInput").value;
+        document.getElementById("sanitizerOutput").textContent = JSON.stringify(runSanitizer(val), null, 2);
+      });
+
+      document.getElementById("testOptOutBtn").addEventListener("click", () => {
+        document.getElementById("sanitizerInput").value = "stopp";
+        document.getElementById("sanitizerOutput").textContent = JSON.stringify(runSanitizer("stopp"), null, 2);
+      });
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

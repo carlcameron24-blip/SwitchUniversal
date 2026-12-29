@@ -251,7 +251,14 @@ fun SwitchUniversalApp(viewModel: SwitchUniversalViewModel) {
                         viewModel.updateEnquiryStage(id, stage)
                     },
                     onDeleteEnquiry = { viewModel.deleteEnquiry(it) },
-                    onExportCsv = { viewModel.exportEnquiriesToCsv(it) }
+                    onExportCsv = { viewModel.exportEnquiriesToCsv(it) },
+                    onSyncAllLeads = { onDone -> viewModel.syncAllCuratedLeadsToCrm(onDone) },
+                    onImportBulkText = { text, isJson, onDone ->
+                        viewModel.importBulkLeadsFromText(text, isJson, onDone)
+                    },
+                    onUpdateEnquiryContact = { enquiry, website, email, phone, onDone ->
+                        viewModel.updateEnquiryContact(enquiry, website, email, phone, onDone)
+                    }
                 )
                 3 -> PartnerCommercialScreen(
                     partners = uiState.partners,

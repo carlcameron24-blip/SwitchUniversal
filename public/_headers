@@ -2,8 +2,15 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-XSS-Protection: 0
 
 /switch_universal_group_film.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=86400
+
+/switch_universal_showcase_film.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=86400
 
@@ -15,3 +22,17 @@
 
 /illuminated_connect/*.md
   Content-Type: text/markdown; charset=utf-8
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/sw.js
+  Content-Type: application/javascript; charset=utf-8
+  Cache-Control: no-cache, no-store, must-revalidate
+  Service-Worker-Allowed: /
+
+/icons/*.png
+  Content-Type: image/png
+  Cache-Control: public, max-age=604800
+

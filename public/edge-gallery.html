@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Switch Universal Group — Google AI Edge Gallery &amp; EmbeddingGemma 2 Video Moment Finder</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring"><img src="./logo.png" alt="Switch Universal Group Official Logo" /></div>
+      <div>
+        <div class="brand-title">GOOGLE AI EDGE GALLERY &amp; EMBEDDINGGEMMA 2 HUB</div>
+        <div class="brand-sub">8 On-Device Tools &bull; 6 Models (incl. Biomed 270M &amp; FunctionGemma 270M) &bull; Decision Lab &bull; All 9 Entities</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="badge-cyan" href="./revenue-streams-36.html" style="text-decoration:none;">REVENUE CMD</a>
+      <a class="badge-cyan" href="./crm-global-leads.html" style="text-decoration:none;">GLOBAL CRM</a>
+      <a class="badge-gold" href="./omni-supply-command.html" style="text-decoration:none;">&larr; OMNI-SUPPLY</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">HONEST ON-DEVICE ARCHITECTURE &bull; WEIGHTS_NOT_BUNDLED &bull; NOT_FOR_CLINICAL_DIAGNOSIS &bull; ACTUAL R0.00</p>
+      <h1>Every Google AI Edge Gallery, Decision Lab &amp; 270M Model Across Every Switch Universal Cylinder</h1>
+      <p class="lead">
+        Integrates <strong>EmbeddingGemma 2</strong> (~740M params, ~567 MB multimodal, <strong>768&rarr;512&rarr;256&rarr;128 MRL</strong>),
+        <strong>EmbeddingGemma for Biomedicine</strong> (270M text / 440M w/ vision, HAI-DEF — <em>non-clinical RAG &amp; clinic connectivity STR-35 only</em>),
+        <strong>Gemma 3 270M</strong>, <strong>FunctionGemma 270M</strong> (tool-calling router), and <strong>Gemma 4 E2B / E4B</strong> adapters across all 9 operating entities.
+        Neural <code>.litertlm</code> weights are honestly flagged <strong>WEIGHTS_NOT_BUNDLED</strong> (no fake cloud inference or medical advice).
+      </p>
+      <div class="grid-3" id="edgeKpis" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="section card">
+      <p class="eyebrow">EMBEDDINGGEMMA 2 &bull; INTERACTIVE VIDEO MOMENT FINDER (MAXIMUM v7 &bull; 5:45 HD + BRAND FILM 2:14 HD)</p>
+      <h2>Natural-Language Timeline Search &amp; Instant Scene Jump</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn btn-gold" id="cutShowcaseBtn">Global Showcase v7 (5:45 HD &bull; 29 Ch)</button>
+        <button type="button" class="btn btn-cyan" id="cutBrandBtn">Whole Brand Film (2:14 HD &bull; 16 Ch)</button>
+      </div>
+      <div class="grid-2" style="gap:14px;margin-top:10px;">
+        <div>
+          <div style="border-radius:12px;overflow:hidden;border:1px solid #22d3ee66;background:#02060f;">
+            <video id="filmVideo" src="./switch_universal_showcase_film.mp4" poster="./images/switch_showcase_poster.jpg" controls preload="metadata" style="width:100%;aspect-ratio:16/9;display:block;background:#000;"></video>
+          </div>
+          <div id="timelineBar" style="display:flex;gap:3px;margin-top:8px;height:22px;border-radius:6px;overflow:hidden;"></div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;font-family:monospace;margin-top:4px;">
+            <span>0:00 Launch</span>
+            <span id="momentModeBadge">LEXICAL_FALLBACK_NO_WEIGHTS • MRL 256d (67% smaller)</span>
+            <span id="timelineEndLabel">5:45 Finale</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="momentQuery" type="search" placeholder="Find moment: e.g. five official, partners, ai automation, fibre..." style="flex:1;min-width:180px;padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+            <select id="mrlDimSelect" aria-label="MRL Dimension" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;">
+              <option value="128">MRL 128d (-83%)</option>
+              <option value="256" selected>MRL 256d (-67%)</option>
+              <option value="512">MRL 512d (-33%)</option>
+              <option value="768">Full 768d (0%)</option>
+            </select>
+            <button type="button" class="btn btn-gold" id="findMomentBtn">Find Moment</button>
+          </div>
+          <div id="momentResults" style="max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card">
+      <p class="eyebrow">ALL 8 GOOGLE AI EDGE GALLERY TOOLS</p>
+      <h2>Tool Suite &amp; Honest Runtime Readiness</h2>
+      <div class="grid-2" id="toolsGrid" style="margin-top:10px;gap:10px;"></div>
+    </section>
+
+    <section class="section card">
+      <div class="grid-2" style="gap:14px;">
+        <div>
+          <p class="eyebrow">DECISION LAB V2 (4 PRESETS &bull; SINGLE-PASS SCHEMA)</p>
+          <h2>Boolean / Choice / Score Gate Evaluator</h2>
+          <div id="dlPresetsBar" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
+          <p id="dlPresetNote" style="font-size:11px;color:#fbbf24;margin:0 0 8px;">Select a Decision Lab preset above or edit context manually. Biomed preset enforces NOT_FOR_CLINICAL_DIAGNOSIS.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <select id="dlSchema" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;">
+              <option value="SCORE">SCORE (0–100 Priority Band)</option>
+              <option value="BOOLEAN">BOOLEAN (Pass / Hold Gate)</option>
+              <option value="CHOICE">CHOICE (Best Commercial Track)</option>
+            </select>
+            <textarea id="dlText" rows="3" placeholder="e.g. Bulk MDU partner https://partner.example.org interested in eSIM and BPO starter pod" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;"></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;">
+              <label><input id="dlHttps" type="checkbox" checked /> Verified https:// portal</label>
+              <label><input id="dlConsent" type="checkbox" /> Consent logged</label>
+              <label><input id="dlEscrow" type="checkbox" /> Escrow cleared</label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-cyan" id="dlRunBtn">Evaluate Schema</button>
+              <button type="button" class="btn btn-gold" id="biomedCheckBtn">Biomed 270M Safety Gate</button>
+            </div>
+            <pre id="dlOutput" style="background:#050a18;border:1px solid #1c2c58;border-radius:8px;padding:10px;font-size:11px;white-space:pre-wrap;color:#34d399;margin:0;">Ready.</pre>
+          </div>
+        </div>
+
+        <div>
+          <p class="eyebrow">FUNCTIONGEMMA 270M ROUTER &amp; AGENT SKILLS</p>
+          <h2>Safe Tool-Call Router &amp; Modular Skills</h2>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <input id="fnRouterPrompt" type="text" placeholder="Route prompt (e.g. check clinic connectivity, MRL storage, POPIA EU, CRM leads)" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+            <button type="button" class="btn btn-cyan" id="fnRouterBtn">Route via FunctionGemma 270M</button>
+            <pre id="fnRouterOutput" style="background:#050a18;border:1px solid #1c2c58;border-radius:8px;padding:10px;font-size:11px;white-space:pre-wrap;color:#f59e0b;margin:0;max-height:130px;overflow:auto;">Ready.</pre>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <select id="skillSelect" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;">
+              <option value="edge_mrl_dim_advisor">EmbeddingGemma 2 MRL Storage Advisor</option>
+              <option value="biomed_safety_check">EmbeddingGemma-Biomed 270M Safety Gate</option>
+              <option value="revenue_fast_cash_top5">Top 5 Fast-Cash Streams</option>
+              <option value="crm_blueprint_status">CRM &amp; Blueprint Capacity Audit</option>
+              <option value="opt_out_compliance_check">7-Word Opt-Out Gate Check</option>
+              <option value="jurisdiction_ai_disclosure">10-Jurisdiction AI Disclosure</option>
+            </select>
+            <input id="skillParam" type="text" placeholder="Optional param: message text, jurisdiction (ZA/EU/US...), or item count (10000)" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+            <button type="button" class="btn btn-gold" id="skillRunBtn">Run Agent Skill</button>
+            <pre id="skillOutput" style="background:#050a18;border:1px solid #1c2c58;border-radius:8px;padding:10px;font-size:11px;white-space:pre-wrap;color:#22d3ee;margin:0;max-height:190px;overflow:auto;">Ready.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card">
+      <p class="eyebrow">OFFICIAL MODEL ADAPTERS (WEIGHTS_NOT_BUNDLED &bull; 6 MODELS INCL. 270M BIOMED SUITE)</p>
+      <h2>Supported LiteRT, EmbeddingGemma 2, Biomed 270M, Gemma 3 &amp; FunctionGemma 270M Models</h2>
+      <div class="grid-3" id="modelsGrid" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="section card">
+      <p class="eyebrow">ALL 9 OPERATING ENTITIES</p>
+      <h2>Cross-Cylinder Edge AI Performance Matrix</h2>
+      <div style="overflow-x:auto;margin-top:10px;">
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Entity</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Cylinder</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Primary Edge Tools</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Operational Gain</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Privacy Guarantee</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="legal">WEIGHTS_NOT_BUNDLED — Official .litertlm / EmbeddingGemma 2 / Biomed 270M weights are side-loaded separately. NOT_FOR_CLINICAL_DIAGNOSIS — institutional clinic connectivity &amp; research RAG only. Live settled revenue: ACTUAL R0.00. Support: +27 73 377 7093 &bull; USSD: *120*789#.</p>
+    <p class="copyright">&copy; 2026 Switch Universal Connect Integrated (Pty) Ltd</p>
+  </footer>
+
+  <script>
+    (() => {
+      const el = (id) => document.getElementById(id);
+      const OPT_OUT = ["stop", "unsubscribe", "opt out", "opt-out", "pare", "arreter", "stopp"];
+
+      let activeVideoId = "switch_universal_showcase_film";
+
+      let moments = [
+        { id: "VM-S01", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 1 • Global Launch", headline: "One Group. One Connected World.", summary: "Switch Universal Group vivid rocket-globe launch opening.", entityTags: ["SHOWCASE", "LAUNCH", "GLOBE", "OPENING"], startSec: 0, endSec: 10 },
+        { id: "VM-S02", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 2 • Global Vision", headline: "A World Connected as One", summary: "From orbital horizons to smart cities everywhere.", entityTags: ["SHOWCASE", "GLOBAL", "VISION", "CITIES"], startSec: 10, endSec: 22 },
+        { id: "VM-S03", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 3 • Nine Divisions", headline: "One Seamless Architecture", summary: "Nine independent divisions in widescreen kinetic motion.", entityTags: ["SHOWCASE", "REEL", "ECOSYSTEM", "GROUP"], startSec: 22, endSec: 32 },
+        { id: "VM-S04", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 4 • Switch Core", headline: "Your Single Calm Gateway", summary: "Discover, compare, and connect digital services.", entityTags: ["SHOWCASE", "CORE", "GATEWAY"], startSec: 32, endSec: 43 },
+        { id: "VM-S05", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 5 • Smart Homes", headline: "Connected Living Around You", summary: "Harmonious intelligent home connectivity for families.", entityTags: ["SHOWCASE", "HOME", "SMART", "FAMILY"], startSec: 43, endSec: 54 },
+        { id: "VM-S06", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 6 • Household Life", headline: "Every Screen. Zero Friction.", summary: "Everyday home fibre for work, study, and streaming.", entityTags: ["SHOWCASE", "FAMILY", "FIBRE"], startSec: 54, endSec: 64 },
+        { id: "VM-S07", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 7 • Global Communities", headline: "People Connected Worldwide", summary: "Bridging urban hubs, rising townships, and rural homes.", entityTags: ["SHOWCASE", "COMMUNITIES", "GLOBAL"], startSec: 64, endSec: 74 },
+        { id: "VM-S08", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 8 • AETHER-NeT SUPER", headline: "Business-Grade Connectivity", summary: "Fibre, wireless, and enterprise corridors.", entityTags: ["SHOWCASE", "AETHER_NET", "VNO", "PARTNERS"], startSec: 74, endSec: 85 },
+        { id: "VM-S09", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 9 • Speed Concept", headline: "Designed for Bandwidth Clarity", summary: "Low-latency 4K HDR throughput concept dashboard.", entityTags: ["SHOWCASE", "SPEED", "BANDWIDTH"], startSec: 85, endSec: 95 },
+        { id: "VM-S10", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 10 • Telemetry UI", headline: "Transparent Node Visibility", summary: "Simulated monitoring separated from live feeds.", entityTags: ["SHOWCASE", "TELEMETRY", "NETWORK"], startSec: 95, endSec: 106 },
+        { id: "VM-S11", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 11 • Subsea & Orbit", headline: "Africa to the World", summary: "Subsea cable, terrestrial fibre, and orbital blueprint.", entityTags: ["SHOWCASE", "SUBSEA", "ORBIT", "GLOBAL"], startSec: 106, endSec: 117 },
+        { id: "VM-S12", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 12 • Fibre Corridors", headline: "195-Country Blueprint Grid", summary: "Regional exchange topology for resilient routing.", entityTags: ["SHOWCASE", "FIBRE", "GLOBAL", "MAP"], startSec: 117, endSec: 127 },
+        { id: "VM-S13", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 13 • Global eSIM", headline: "Borderless Digital Freedom", summary: "Digital eSIM activation hologram concept.", entityTags: ["SHOWCASE", "ESIM", "HOLOGRAM", "TRAVEL"], startSec: 127, endSec: 137 },
+        { id: "VM-S14", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 14 • Travel Connect", headline: "Connected On Arrival", summary: "QR-ready roaming concepts for global travellers.", entityTags: ["SHOWCASE", "TRAVEL", "ROAMING"], startSec: 137, endSec: 147 },
+        { id: "VM-S15", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 15 • Illuminated Connect", headline: "Light and Fibre Reimagined", summary: "LiFi optical wireless innovation for modern spaces.", entityTags: ["SHOWCASE", "ILLUMINATED_CONNECT", "LIFI"], startSec: 147, endSec: 157 },
+        { id: "VM-S16", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 16 • Optical Backbone", headline: "Engineered Photonics Vision", summary: "High-capacity optical pathways for future research.", entityTags: ["SHOWCASE", "OPTICAL", "BACKBONE"], startSec: 157, endSec: 167 },
+        { id: "VM-S17", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 17 • RF & Hardware Lab", headline: "Disciplined Type-Approval R&D", summary: "Independent ICASA, FCC, Ofcom, ETSI certification required.", entityTags: ["SHOWCASE", "RF", "HARDWARE", "LAB"], startSec: 167, endSec: 178 },
+        { id: "VM-S18", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 18 • Matrix GPT", headline: "Adaptive, Responsible AI", summary: "Thoughtful intelligence working beside humans.", entityTags: ["SHOWCASE", "AI", "MATRIX", "GPT"], startSec: 178, endSec: 190 },
+        { id: "VM-S19", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 19 • AI Ops Centre", headline: "Human Intuition Meets AI", summary: "Unified AI operations command centre concept.", entityTags: ["SHOWCASE", "AI", "OPERATIONS", "COMMAND"], startSec: 190, endSec: 200 },
+        { id: "VM-S20", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 20 • NOC Command", headline: "24/7 Operational Clarity", summary: "Unified network and platform oversight blueprint.", entityTags: ["SHOWCASE", "NOC", "OPERATIONS"], startSec: 200, endSec: 210 },
+        { id: "VM-S21", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 21 • AI Engineering", headline: "Built With Guardrails", summary: "Human approvals and dry-run defaults on sensitive ops.", entityTags: ["SHOWCASE", "GUARDRAILS", "AI"], startSec: 210, endSec: 220 },
+        { id: "VM-S22", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 22 • Edge AI Lab", headline: "Intelligence On Your Device", summary: "EmbeddingGemma 2, FunctionGemma & Decision Lab.", entityTags: ["SHOWCASE", "EDGE", "GEMMA", "DECISION_LAB"], startSec: 220, endSec: 231 },
+        { id: "VM-S23", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 23 • Switch Care BPO", headline: "Support That Truly Connects", summary: "Warm human expertise elevated by multilingual tools.", entityTags: ["SHOWCASE", "BPO", "SUPPORT", "CARE"], startSec: 231, endSec: 242 },
+        { id: "VM-S24", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 24 • Voice Concierge", headline: "Consent-First Voice AI", summary: "Seven instant opt-out stop words active offline.", entityTags: ["SHOWCASE", "VOICE", "AI", "POPIA"], startSec: 242, endSec: 252 },
+        { id: "VM-S25", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 25 • Specialist Desks", headline: "Warm Care, Day and Night", summary: "Dedicated agents at dual-monitor stations.", entityTags: ["SHOWCASE", "BPO", "HUMAN", "SUPPORT"], startSec: 252, endSec: 261 },
+        { id: "VM-S26", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 26 • Omnichannel Pods", headline: "Voice, Chat & History Unified", summary: "Seamless journeys across phone, chat, email, and video.", entityTags: ["SHOWCASE", "OMNICHANNEL", "HOLOGRAPHIC"], startSec: 261, endSec: 272 },
+        { id: "VM-S27", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 27 • SwitchList", headline: "Commerce Without Borders", summary: "Connected marketplace linking buyers, sellers, and routes.", entityTags: ["SHOWCASE", "SWITCHLIST", "MARKETPLACE", "TRADE"], startSec: 272, endSec: 283 },
+        { id: "VM-S28", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 28 • Merchant Console", headline: "Calm Inventory & Orders", summary: "Illustrative concept UI — not live sales data.", entityTags: ["SHOWCASE", "MERCHANT", "DASHBOARD"], startSec: 283, endSec: 292 },
+        { id: "VM-S29", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 29 • Logistics Map", headline: "Visible Dispatch to Door", summary: "Multi-modal corridor tracking concept.", entityTags: ["SHOWCASE", "LOGISTICS", "TRACKING"], startSec: 292, endSec: 301 },
+        { id: "VM-S30", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 30 • Small Business", headline: "Empowering Independent SMEs", summary: "Resilient connectivity and smart checkout for retailers.", entityTags: ["SHOWCASE", "SME", "RETAIL", "BUSINESS"], startSec: 301, endSec: 312 },
+        { id: "VM-S31", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 31 • Global Trade", headline: "Cross-Border Enterprise", summary: "Connecting trade partners and regional commerce hubs.", entityTags: ["SHOWCASE", "TRADE", "ENTERPRISE"], startSec: 312, endSec: 321 },
+        { id: "VM-S32", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 32 • SwitchStage & TV", headline: "A Stage for Creators", summary: "Original storytelling, culture, and independent voices.", entityTags: ["SHOWCASE", "CREATORS", "SWITCHSTAGE", "SWITCHTV"], startSec: 321, endSec: 332 },
+        { id: "VM-S33", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 33 • SwitchWealth", headline: "Non-Custodial Fintech Vision", summary: "Consent-led education and authorised FSP referrals.", entityTags: ["SHOWCASE", "SWITCHWEALTH", "FINTECH"], startSec: 332, endSec: 342 },
+        { id: "VM-S34", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 34 • Health & Education", headline: "Clinics & Classrooms Linked", summary: "Low-latency connectivity vision for telehealth and learning.", entityTags: ["SHOWCASE", "HEALTH", "EDUCATION"], startSec: 342, endSec: 352 },
+        { id: "VM-S35", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 35 • Smart Cities", headline: "Public & Civic Resilience", summary: "Governments, civic infrastructure, and digital services.", entityTags: ["SHOWCASE", "GOVERNMENT", "CITIES", "SMART"], startSec: 352, endSec: 362 },
+        { id: "VM-S36", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 36 • Switch Research", headline: "Innovating Tomorrow", summary: "Thoughtful R&D across software and photonics.", entityTags: ["SHOWCASE", "RESEARCH", "INNOVATION"], startSec: 362, endSec: 372 },
+        { id: "VM-S37", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 37 • HQ & Governance", headline: "Strictly Auditable Discipline", summary: "ACTUAL R0.00 settled revenue • DRY_RUN_ONLY.", entityTags: ["SHOWCASE", "GOVERNANCE", "ACTUAL", "DRYRUN"], startSec: 372, endSec: 385 },
+        { id: "VM-S38", videoId: "switch_universal_showcase_film", chapterLabel: "Ch 38 • 2026 Finale", headline: "Innovate. Connect. Empower.", summary: "© 2026 Switch Universal Connect Integrated (Pty) Ltd.", entityTags: ["SHOWCASE", "FINALE", "FIVE", "OS"], startSec: 385, endSec: 401 },
+        { id: "VM-01", videoId: "switch_universal_group_film", chapterLabel: "01 • Launch", headline: "One Group. One Connected World.", summary: "Vivid rocket-globe brand film opening.", entityTags: ["GLOBAL", "OPENING", "LAUNCH"], startSec: 0, endSec: 10 },
+        { id: "VM-02", videoId: "switch_universal_group_film", chapterLabel: "02 • Nine Divisions", headline: "One Seamless Architecture", summary: "Modular innovation built for global scale.", entityTags: ["REEL", "ECOSYSTEM", "GROUP"], startSec: 10, endSec: 18 },
+        { id: "VM-03", videoId: "switch_universal_group_film", chapterLabel: "03 • Switch Core", headline: "Discover. Compare. Switch.", summary: "Unified entry point into digital services.", entityTags: ["CORE", "GATEWAY"], startSec: 18, endSec: 26 },
+        { id: "VM-04", videoId: "switch_universal_group_film", chapterLabel: "04 • AETHER-NeT SUPER", headline: "Resilient Connectivity Vision", summary: "Homes, founders, and enterprise corridors.", entityTags: ["AETHER_NET", "CONNECTIVITY"], startSec: 26, endSec: 34 },
+        { id: "VM-05", videoId: "switch_universal_group_film", chapterLabel: "05 • Smart Living", headline: "Quiet Smart-Home Harmony", summary: "Keeping families effortlessly close.", entityTags: ["HOME", "FAMILY", "SMART"], startSec: 34, endSec: 41 },
+        { id: "VM-06", videoId: "switch_universal_group_film", chapterLabel: "06 • Global eSIM", headline: "Freedom Across Borders", summary: "Digital roaming concepts without friction.", entityTags: ["ESIM", "TRAVEL"], startSec: 41, endSec: 49 },
+        { id: "VM-07", videoId: "switch_universal_group_film", chapterLabel: "07 • Illuminated", headline: "Light and Fibre Reimagined", summary: "Smart ambient infrastructure for future spaces.", entityTags: ["LIFI", "OPTICAL", "ILLUMINATED_CONNECT"], startSec: 49, endSec: 56 },
+        { id: "VM-08", videoId: "switch_universal_group_film", chapterLabel: "08 • Matrix GPT", headline: "Serene, Responsible AI", summary: "Adaptive intelligence built beside humans.", entityTags: ["AI", "MATRIX", "GPT"], startSec: 56, endSec: 64 },
+        { id: "VM-09", videoId: "switch_universal_group_film", chapterLabel: "09 • Operations", headline: "People and AI in Rhythm", summary: "Clarity across every connected workflow.", entityTags: ["AI", "OPERATIONS", "COMMAND"], startSec: 64, endSec: 72 },
+        { id: "VM-10", videoId: "switch_universal_group_film", chapterLabel: "10 • Switch Care BPO", headline: "Support That Connects", summary: "Human empathy enhanced by voice intelligence.", entityTags: ["BPO", "VOICE", "SUPPORT"], startSec: 72, endSec: 80 },
+        { id: "VM-11", videoId: "switch_universal_group_film", chapterLabel: "11 • SwitchList", headline: "Commerce Without Borders", summary: "Marketplace concept uniting trade and routes.", entityTags: ["SWITCHLIST", "MARKETPLACE"], startSec: 80, endSec: 89 },
+        { id: "VM-12", videoId: "switch_universal_group_film", chapterLabel: "12 • SwitchWealth", headline: "Non-Custodial Fintech Vision", summary: "Transparent, consent-led referral pathways.", entityTags: ["SWITCHWEALTH", "FINTECH"], startSec: 89, endSec: 98 },
+        { id: "VM-13", videoId: "switch_universal_group_film", chapterLabel: "13 • Switch Research", headline: "Innovating Tomorrow", summary: "Thoughtful science and software R&D.", entityTags: ["RESEARCH", "INNOVATION"], startSec: 98, endSec: 106 },
+        { id: "VM-14", videoId: "switch_universal_group_film", chapterLabel: "14 • SwitchVoyage", headline: "Calm Connected Journeys", summary: "Travel and protection concepts worldwide.", entityTags: ["SWITCHVOYAGE", "TRAVEL"], startSec: 106, endSec: 113 },
+        { id: "VM-15", videoId: "switch_universal_group_film", chapterLabel: "15 • Governance", headline: "Strictly Auditable Architecture", summary: "ACTUAL R0.00 • DRY_RUN_ONLY • Non-custodial.", entityTags: ["GOVERNANCE", "ACTUAL", "BRAND"], startSec: 113, endSec: 122 },
+        { id: "VM-16", videoId: "switch_universal_group_film", chapterLabel: "16 • Five Official O's", headline: "Innovate. Connect. Empower. • Five Official O's", summary: "© 2026 Switch Universal Connect Integrated (Pty) Ltd.", entityTags: ["FINALE", "FIVE", "OFFICIAL", "OS"], startSec: 122, endSec: 134 }
+      ];
+
+      let tools = [
+        { id: "video_moment_finder", title: "Video Moment Finder", poweredBy: "EmbeddingGemma 2 (768→128 MRL)", runtimeState: "LOCAL_INDEX_ACTIVE_WEIGHTS_PENDING", groupImpact: "Instant scene jump across brand films, BPO recordings & creator libraries.", revenueLink: "STR-05 / STR-06 / STR-16" },
+        { id: "instant_media_search", title: "Instant Media Search", poweredBy: "EmbeddingGemma 2 Unified Vectors", runtimeState: "LOCAL_INDEX_ACTIVE_WEIGHTS_PENDING", groupImpact: "Search-as-you-type marketplace items & field install photos.", revenueLink: "STR-21 / STR-22 / STR-26" },
+        { id: "ai_chat_thinking_voice", title: "AI Chat (Thinking Mode + Voice)", poweredBy: "Gemma 4 E2B / E4B (LiteRT-LM)", runtimeState: "WEIGHTS_NOT_BUNDLED", groupImpact: "Offline reasoning + voice agent mode for low-data regions.", revenueLink: "STR-18 / STR-19 / STR-07" },
+        { id: "agent_skills", title: "Agent Skills (Modular Tools)", poweredBy: "LiteRT-LM + Safe Local Allowlist", runtimeState: "LOCAL_SKILL_ROUTER_ACTIVE", groupImpact: "Read-only revenue, CRM, opt-out & compliance skills locally.", revenueLink: "STR-01..STR-36" },
+        { id: "ask_image_vision", title: "Ask Image / Multimodal Vision", poweredBy: "Gemma 4 E2B / E4B Multimodal", runtimeState: "WEIGHTS_NOT_BUNDLED", groupImpact: "On-device fibre splice, CPE LED & solar inverter inspection.", revenueLink: "STR-09 / STR-11 / STR-32" },
+        { id: "decision_lab", title: "Decision Lab (Single-Pass Schema)", poweredBy: "EmbeddingGemma 2 / MediaPipe", runtimeState: "RULE_SCORED_BASELINE_ACTIVE", groupImpact: "Boolean / Choice / Score evaluation for consent & HTTP 402 gating.", revenueLink: "STR-03 / STR-14 / STR-21" },
+        { id: "audio_scribe", title: "Audio Scribe (Local ASR & Translate)", poweredBy: "On-Device ASR / LiteRT", runtimeState: "WEIGHTS_NOT_BUNDLED", groupImpact: "Local multilingual call transcription & translation.", revenueLink: "STR-15 / STR-16 / STR-24" },
+        { id: "xr_language_teacher", title: "XR Language Teacher", poweredBy: "Gemma 4 + Camera + Audio", runtimeState: "WEIGHTS_NOT_BUNDLED", groupImpact: "Interactive multilingual onboarding for BPO & travel eSIM users.", revenueLink: "STR-17 / STR-24" }
+      ];
+
+      const CLINICAL_TERMS = ["diagnos", "prescrib", "dosage", "symptom", "medication", "chest pain", "antibiotic", "treat my", "cancer stage", "blood test result"];
+
+      let models = [
+        { id: "embeddinggemma-2-740m", name: "EmbeddingGemma 2", runtime: "MediaPipe / LiteRT", approxParams: "~740M", approxFootprintMb: 567, modalities: ["text", "image", "video", "audio"], weightsStatus: "WEIGHTS_NOT_BUNDLED", downloadSource: "https://huggingface.co/collections/google/embeddinggemma" },
+        { id: "embeddinggemma-biomed-270m", name: "EmbeddingGemma for Biomedicine (270M / 440M)", runtime: "MediaPipe / LiteRT", approxParams: "270M text / 440M w/ vision", approxFootprintMb: 340, modalities: ["text", "image", "biomed-rag"], weightsStatus: "WEIGHTS_NOT_BUNDLED", downloadSource: "https://developers.google.com/health-ai-developer-foundations" },
+        { id: "gemma-3-270m-litertlm", name: "Gemma 3 270M (.litertlm)", runtime: "LiteRT-LM", approxParams: "270M", approxFootprintMb: 280, modalities: ["text"], weightsStatus: "WEIGHTS_NOT_BUNDLED", downloadSource: "https://huggingface.co/google/gemma-3-270m" },
+        { id: "functiongemma-270m-litertlm", name: "FunctionGemma 270M (.litertlm)", runtime: "LiteRT-LM", approxParams: "270M (tool-calling)", approxFootprintMb: 285, modalities: ["text", "tool-calling"], weightsStatus: "WEIGHTS_NOT_BUNDLED", downloadSource: "https://github.com/google-ai-edge/gallery" },
+        { id: "gemma-4-e2b-litertlm", name: "Gemma 4 E2B (.litertlm)", runtime: "LiteRT-LM", approxParams: "Effective 2B", approxFootprintMb: 1400, modalities: ["text", "image", "audio"], weightsStatus: "WEIGHTS_NOT_BUNDLED", downloadSource: "https://github.com/google-ai-edge/gallery" },
+        { id: "gemma-4-e4b-litertlm", name: "Gemma 4 E4B (.litertlm)", runtime: "LiteRT-LM", approxParams: "Effective 4B", approxFootprintMb: 2600, modalities: ["text", "image", "audio"], weightsStatus: "WEIGHTS_NOT_BUNDLED", downloadSource: "https://github.com/google-ai-edge/gallery" }
+      ];
+
+      let presets = [
+        { id: "CRM_LEAD_QUALIFY", title: "CRM Lead Gate", schemaType: "SCORE", targetModel: "embeddinggemma-2-740m", description: "Scores lead readiness using HTTPS portal, consent, velocity keywords & 7-word opt-out gate.", sampleContext: "Bulk MDU partner https://partner.example.org interested in eSIM and BPO starter pod" },
+        { id: "REVENUE_ESCROW_GATE", title: "Escrow 402 Gate", schemaType: "CHOICE", targetModel: "functiongemma-270m-litertlm", description: "Routes deals to Track A HTTP 402 escrow, recurring mandate, token-gated Net-30, or hold.", sampleContext: "5-seat BPO starter pod needing 7-day pilot deposit via HTTP 402 escrow", options: ["FAST_CASH_0_7D_HTTP402", "RECURRING_MANDATE_8_30D", "ENTERPRISE_NET30_TOKEN", "HOLD_COMPLIANCE"] },
+        { id: "PHOTO_CHECK_FIELD_QA", title: "Photo Check QA", schemaType: "BOOLEAN", targetModel: "gemma-3-270m-litertlm", description: "Structured install-check schema (baseline checklist; vision weights WEIGHTS_NOT_BUNDLED).", sampleContext: "ONT power LED green, optical LOS clear, HTTPS site report attached https://site.example.org" },
+        { id: "BIOMED_CLINIC_ROUTING", title: "Clinic RAG (Non-Clinical)", schemaType: "CHOICE", targetModel: "embeddinggemma-biomed-270m", description: "NOT_FOR_CLINICAL_DIAGNOSIS — indexes clinic connectivity (STR-35) & research metadata only.", sampleContext: "Provincial clinic connectivity rollout grant checklist and offline research library indexing", options: ["CLINIC_CONNECTIVITY_STR35", "BIOMED_RESEARCH_RAG_INDEX", "AUTHORISED_INSURER_REFERRAL", "BLOCK_CLINICAL_ADVICE"] }
+      ];
+
+      let activePresetOptions = undefined;
+      let matrix = [];
+
+      const fmtSec = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+      function makeKpi(label, val, color) {
+        const d = document.createElement("div");
+        d.style.cssText = "background:#050a18;border:1px solid #1c2c58;border-radius:10px;padding:10px;";
+        const l = document.createElement("div");
+        l.style.cssText = "font-size:10px;color:#94a3b8;";
+        l.textContent = label;
+        const v = document.createElement("div");
+        v.style.cssText = `font-size:15px;font-weight:800;font-family:monospace;color:${color};margin-top:2px;`;
+        v.textContent = val;
+        d.append(l, v);
+        return d;
+      }
+
+      function renderKpis() {
+        el("edgeKpis").replaceChildren(
+          makeKpi("EDGE TOOLS & MODELS", `${tools.length} Tools • ${models.length} Models`, "#22d3ee"),
+          makeKpi("DECISION LAB & FILM", `${presets.length} Presets • ${moments.length} Scenes`, "#34d399"),
+          makeKpi("SAFETY & WEIGHTS", "NOT_FOR_CLINICAL_DIAGNOSIS", "#f59e0b")
+        );
+      }
+
+      function renderPresets() {
+        el("dlPresetsBar").replaceChildren(...presets.map((p) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = p.id === "BIOMED_CLINIC_ROUTING" ? "btn btn-gold" : "btn btn-cyan";
+          b.style.cssText = "font-size:10px;padding:6px 10px;min-height:36px;";
+          b.textContent = p.title;
+          b.addEventListener("click", () => {
+            el("dlSchema").value = p.schemaType;
+            el("dlText").value = p.sampleContext;
+            activePresetOptions = p.options;
+            el("dlPresetNote").textContent = `${p.id} • Target: ${p.targetModel} — ${p.description}`;
+          });
+          return b;
+        }));
+      }
+
+      function renderTools() {
+        el("toolsGrid").replaceChildren(...tools.map((t) => {
+          const card = document.createElement("article");
+          card.className = "mini-card";
+          const top = document.createElement("div");
+          top.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;";
+          const h3 = document.createElement("h3");
+          h3.style.margin = "0";
+          h3.textContent = t.title;
+          const badge = document.createElement("span");
+          badge.className = "mono";
+          badge.style.cssText = `font-size:9px;padding:3px 6px;border-radius:6px;border:1px solid ${t.runtimeState === "WEIGHTS_NOT_BUNDLED" ? "#f59e0b" : "#34d399"};color:${t.runtimeState === "WEIGHTS_NOT_BUNDLED" ? "#fbbf24" : "#34d399"};`;
+          badge.textContent = t.runtimeState;
+          top.append(h3, badge);
+          const sub = document.createElement("div");
+          sub.style.cssText = "font-size:11px;color:#22d3ee;margin-top:4px;";
+          sub.textContent = t.poweredBy;
+          const body = document.createElement("p");
+          body.style.fontSize = "12px";
+          body.textContent = t.groupImpact;
+          const link = document.createElement("div");
+          link.className = "mono";
+          link.style.cssText = "font-size:10px;color:#94a3b8;";
+          link.textContent = `Revenue Links: ${t.revenueLink}`;
+          card.append(top, sub, body, link);
+          return card;
+        }));
+      }
+
+      function renderModels() {
+        el("modelsGrid").replaceChildren(...models.map((m) => {
+          const card = document.createElement("article");
+          card.className = "mini-card";
+          const h3 = document.createElement("h3");
+          h3.style.color = "#f59e0b";
+          h3.textContent = m.name;
+          const meta = document.createElement("p");
+          meta.style.fontSize = "11px";
+          meta.textContent = `${m.runtime} • ${m.approxParams} • ~${m.approxFootprintMb} MB • ${(m.modalities || []).join("/")}`;
+          const st = document.createElement("div");
+          st.className = "mono";
+          st.style.cssText = "font-size:10px;color:#fbbf24;margin-bottom:6px;";
+          st.textContent = m.weightsStatus;
+          const a = document.createElement("a");
+          a.href = m.downloadSource;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "btn btn-cyan";
+          a.style.cssText = "display:inline-block;text-decoration:none;font-size:10px;";
+          a.textContent = "Official Model Source";
+          card.append(h3, meta, st, a);
+          return card;
+        }));
+      }
+
+      function renderMatrix() {
+        const body = el("matrixBody");
+        body.replaceChildren();
+        matrix.forEach((row) => {
+          const tr = document.createElement("tr");
+          [row.entity, row.cylinder, (row.primaryTools || []).join(", "), row.operationalGain, row.privacyGuarantee].forEach((val, idx) => {
+            const td = document.createElement("td");
+            td.style.cssText = "padding:8px;border-bottom:1px solid #162244;";
+            if (idx === 0) td.style.color = "#f8fafc";
+            if (idx === 2) td.className = "mono";
+            td.textContent = String(val);
+            tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        });
+      }
+
+      function setActiveFilm(videoId) {
+        activeVideoId = videoId === "switch_universal_group_film" ? "switch_universal_group_film" : "switch_universal_showcase_film";
+        const v = el("filmVideo");
+        const targetSrc = `./${activeVideoId}.mp4`;
+        if (v && !v.getAttribute("src").includes(activeVideoId)) {
+          v.setAttribute("src", targetSrc);
+          v.setAttribute("poster", activeVideoId === "switch_universal_showcase_film" ? "./images/switch_showcase_poster.jpg" : "./images/switch_brand_poster.jpg");
+          v.load();
+        }
+        el("cutShowcaseBtn").className = activeVideoId === "switch_universal_showcase_film" ? "btn btn-gold" : "btn btn-cyan";
+        el("cutBrandBtn").className = activeVideoId === "switch_universal_group_film" ? "btn btn-gold" : "btn btn-cyan";
+        el("timelineEndLabel").textContent = activeVideoId === "switch_universal_showcase_film" ? "5:45 Finale" : "2:14 Finale";
+      }
+
+      function seekVideo(sec, targetVideoId) {
+        if (targetVideoId && targetVideoId !== activeVideoId) {
+          setActiveFilm(targetVideoId);
+        }
+        const v = el("filmVideo");
+        try {
+          const jump = () => {
+            v.currentTime = sec;
+            v.play().catch(() => {});
+          };
+          if (v.readyState >= 1) jump();
+          else v.addEventListener("loadedmetadata", jump, { once: true });
+        } catch {}
+      }
+
+      function renderMoments(list, dim) {
+        const savings = Math.round(((768 - dim) / 768) * 100);
+        el("momentModeBadge").textContent = `LEXICAL_FALLBACK_NO_WEIGHTS • MRL ${dim}d (${savings}% smaller)`;
+        const filmScoped = moments.filter((m) => (m.videoId || "switch_universal_group_film") === activeVideoId);
+        const bar = el("timelineBar");
+        bar.replaceChildren(...filmScoped.map((m) => {
+          const hit = list.find((x) => x.id === m.id);
+          const sim = hit ? (hit.similarity ?? 1) : 0;
+          const seg = document.createElement("button");
+          seg.type = "button";
+          seg.title = `${m.chapterLabel} (${fmtSec(m.startSec)})`;
+          seg.style.cssText = `flex:${Math.max(1, m.endSec - m.startSec)};border:none;cursor:pointer;background:${sim >= 0.4 ? "#34d399" : sim >= 0.2 ? "#22d3ee" : "#1e293b"};`;
+          seg.addEventListener("click", () => seekVideo(m.startSec, m.videoId));
+          return seg;
+        }));
+        el("momentResults").replaceChildren(...list.slice(0, 7).map((m) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.style.cssText = "text-align:left;padding:8px 10px;border-radius:8px;border:1px solid #1c2c58;background:#050a18;color:#f8fafc;cursor:pointer;";
+          const top = document.createElement("div");
+          top.style.cssText = "display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#22d3ee;";
+          const left = document.createElement("span");
+          left.textContent = `${m.chapterLabel} • ${fmtSec(m.startSec)}–${fmtSec(m.endSec)}`;
+          const right = document.createElement("span");
+          right.className = "mono";
+          right.style.color = "#34d399";
+          right.textContent = `sim ${Number(m.similarity ?? 1).toFixed(2)}`;
+          top.append(left, right);
+          const h = document.createElement("div");
+          h.style.cssText = "font-size:12px;font-weight:700;margin-top:2px;";
+          h.textContent = m.headline;
+          const s = document.createElement("div");
+          s.style.cssText = "font-size:10px;color:#94a3b8;";
+          s.textContent = m.summary;
+          btn.append(top, h, s);
+          btn.addEventListener("click", () => seekVideo(m.startSec, m.videoId));
+          return btn;
+        }));
+      }
+
+      async function findMoments() {
+        const q = (el("momentQuery").value || "").trim();
+        const dim = Number(el("mrlDimSelect").value) || 256;
+        try {
+          const r = await fetch(`/api/v1/edge-gallery/video-moments?q=${encodeURIComponent(q)}&dim=${dim}`);
+          if (!r.ok) throw new Error("fallback");
+          const data = await r.json();
+          if (Array.isArray(data.results)) {
+            renderMoments(data.results, data.mrlDimension || dim);
+            return;
+          }
+        } catch {}
+        const words = q.toLowerCase().split(/\s+/).filter((w) => w.length >= 2);
+        const scored = moments.map((m) => {
+          const hay = `${m.chapterLabel} ${m.headline} ${m.summary} ${(m.entityTags || []).join(" ")}`.toLowerCase();
+          if (!words.length) return { ...m, similarity: 1 };
+          let hits = 0;
+          words.forEach((w) => { if (hay.includes(w)) hits += 1; });
+          return { ...m, similarity: Math.min(1, Math.round((hits / words.length) * 100) / 100) };
+        }).sort((a, b) => b.similarity - a.similarity);
+        renderMoments(scored, dim);
+      }
+
+      async function runDecisionLab() {
+        const payload = {
+          schemaType: el("dlSchema").value,
+          contextText: el("dlText").value || "",
+          options: activePresetOptions,
+          hasHttpsPortal: el("dlHttps").checked,
+          consentGiven: el("dlConsent").checked,
+          escrowCleared: el("dlEscrow").checked
+        };
+        try {
+          const r = await fetch("/api/v1/edge-gallery/decision-lab/evaluate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await r.json();
+          el("dlOutput").textContent = JSON.stringify(data, null, 2);
+        } catch {
+          const lower = payload.contextText.toLowerCase();
+          const optOut = OPT_OUT.find((w) => lower.includes(w)) || null;
+          let score = optOut ? 0 : 45 + (payload.hasHttpsPortal ? 20 : 0) + (payload.consentGiven ? 20 : 0) + (payload.escrowCleared ? 15 : 0);
+          el("dlOutput").textContent = JSON.stringify({
+            runtimeMode: "PREVIEW_LOCAL_RULE_BASELINE",
+            schemaType: payload.schemaType,
+            score,
+            optOutTriggered: Boolean(optOut),
+            matchedOptOutWord: optOut
+          }, null, 2);
+        }
+      }
+
+      async function runBiomedSafetyCheck() {
+        const text = el("dlText").value || "";
+        try {
+          const r = await fetch("/api/v1/edge-gallery/biomed/triage-check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text })
+          });
+          const data = await r.json();
+          el("dlOutput").textContent = JSON.stringify(data, null, 2);
+        } catch {
+          const lower = text.toLowerCase();
+          const matched = CLINICAL_TERMS.find((w) => lower.includes(w)) || null;
+          el("dlOutput").textContent = JSON.stringify({
+            model: "embeddinggemma-biomed-270m",
+            weightsStatus: "WEIGHTS_NOT_BUNDLED",
+            policy: "NOT_FOR_CLINICAL_DIAGNOSIS",
+            clinicalAdviceBlocked: Boolean(matched),
+            matchedTerm: matched,
+            message: matched
+              ? `Blocked: Switch Universal does NOT provide medical diagnosis or clinical advice (matched "${matched}").`
+              : "Safe non-clinical metadata query — eligible for offline clinic connectivity / research RAG indexing."
+          }, null, 2);
+        }
+      }
+
+      async function runFunctionRouter() {
+        const prompt = (el("fnRouterPrompt").value || "").trim();
+        if (prompt.length < 2) {
+          el("fnRouterOutput").textContent = "Enter at least 2 characters to route.";
+          return;
+        }
+        try {
+          const r = await fetch("/api/v1/edge-gallery/function-router", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ prompt })
+          });
+          const data = await r.json();
+          el("fnRouterOutput").textContent = JSON.stringify(data, null, 2);
+        } catch {
+          const lower = prompt.toLowerCase();
+          const optOut = OPT_OUT.find((w) => lower.includes(w)) || null;
+          let selectedTool = "revenue_fast_cash_top5";
+          if (optOut) selectedTool = "opt_out_compliance_check";
+          else if (CLINICAL_TERMS.some((t) => lower.includes(t)) || lower.includes("clinic") || lower.includes("biomed")) selectedTool = "biomed_safety_check";
+          else if (lower.includes("crm") || lower.includes("lead") || lower.includes("3000") || lower.includes("6000")) selectedTool = "crm_blueprint_status";
+          else if (lower.includes("mrl") || lower.includes("vector") || lower.includes("dim")) selectedTool = "edge_mrl_dim_advisor";
+          else if (lower.includes("popia") || lower.includes("gdpr") || lower.includes("eu") || lower.includes("tcpa")) selectedTool = "jurisdiction_ai_disclosure";
+          el("fnRouterOutput").textContent = JSON.stringify({
+            routerModel: "functiongemma-270m-litertlm",
+            runtimeMode: "PREVIEW_LOCAL_RULE_ROUTER",
+            selectedTool,
+            optOutTriggered: Boolean(optOut)
+          }, null, 2);
+        }
+      }
+
+      async function runSkill() {
+        const skillId = el("skillSelect").value;
+        const param = (el("skillParam").value || "").trim();
+        const body = { skillId, query: param, jurisdiction: param || "ZA", itemCount: Number(param) || 10000 };
+        try {
+          const r = await fetch("/api/v1/edge-gallery/agent-skills/run", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+          });
+          const data = await r.json();
+          el("skillOutput").textContent = JSON.stringify(data, null, 2);
+        } catch {
+          el("skillOutput").textContent = JSON.stringify({
+            runtimeMode: "PREVIEW_LOCAL",
+            skillId,
+            note: "Start Fastify API server (AUTO_START=true node server/dist/server.js) for live skill execution."
+          }, null, 2);
+        }
+      }
+
+      async function hydrate() {
+        try {
+          const r = await fetch("/api/v1/edge-gallery/summary");
+          if (r.ok) {
+            const s = await r.json();
+            if (Array.isArray(s.tools) && s.tools.length) tools = s.tools;
+            if (Array.isArray(s.models) && s.models.length) models = s.models;
+            if (Array.isArray(s.decisionLabPresets) && s.decisionLabPresets.length) presets = s.decisionLabPresets;
+            if (Array.isArray(s.entityImpactMatrix)) matrix = s.entityImpactMatrix;
+          }
+          renderKpis();
+          renderPresets();
+          renderTools();
+          renderModels();
+          renderMatrix();
+        } catch {}
+        findMoments();
+      }
+
+      renderKpis();
+      renderPresets();
+      renderTools();
+      renderModels();
+      findMoments();
+      el("cutShowcaseBtn").addEventListener("click", () => { setActiveFilm("switch_universal_showcase_film"); findMoments(); });
+      el("cutBrandBtn").addEventListener("click", () => { setActiveFilm("switch_universal_group_film"); findMoments(); });
+      el("findMomentBtn").addEventListener("click", findMoments);
+      el("momentQuery").addEventListener("input", findMoments);
+      el("mrlDimSelect").addEventListener("change", findMoments);
+      el("dlRunBtn").addEventListener("click", runDecisionLab);
+      el("biomedCheckBtn").addEventListener("click", runBiomedSafetyCheck);
+      el("fnRouterBtn").addEventListener("click", runFunctionRouter);
+      el("skillRunBtn").addEventListener("click", runSkill);
+      hydrate();
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Illuminated-Connect (Sovereign Master OS v6.0) — Standalone B2B &amp; BPO</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .curr-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .curr-chip {
+      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.4); color: var(--cyan);
+    }
+  </style>
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring">
+        <img src="./logo.png" alt="Switch Universal Group Official Logo" />
+      </div>
+      <div>
+        <div class="brand-title">ILLUMINATED-CONNECT v6.0</div>
+        <div class="brand-sub">Standalone Sovereign Master OS &bull; Zero-R0 Paid AI-First BPO &amp; Omni-Medium Core</div>
+      </div>
+    </div>
+    <a class="badge-gold" href="./index.html" style="text-decoration:none;">&larr; CORE HUB</a>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">SEPARATE B2B / ENTERPRISE STOREFRONT &bull; ZERO R0 / FREE TIERS</p>
+      <h1>Sovereign Master OS v6.0 &amp; SIO-ENERGY-GRID</h1>
+      <p class="lead">
+        Standalone direct B2B/enterprise/BPO &amp; omni-medium connectivity provider (25&ndash;50 Mbps community mesh to
+        1&ndash;10 Gbps FSO / 60 GHz conceptual R&amp;D specs). Protected by HTTP 402 <strong>ESCROW_HOLD</strong>, mandatory
+        upfront hardware deposits, 7-day pilot deposit gate, 10-jurisdiction policy engine, SHA-256 contact hashing &amp;
+        7 multi-language opt-out keywords.
+      </p>
+      <div class="actions">
+        <a class="btn btn-gold" href="./videos.html#illuminated-skus">Watch 4:00 HD Film (Ch 08&ndash;13)</a>
+        <a class="btn btn-cyan" href="./illuminated_connect/IlluminatedConnect_60Bot_Orchestrator.json" download>Download 60-Bot Orchestrator JSON</a>
+        <a class="btn btn-gold" href="./illuminated_connect/KZN_Sales_Flyers_EN_zu.html" target="_blank" rel="noopener">Open KZN Print Flyers</a>
+        <a class="btn btn-cyan" href="./funding.html">15-View Command Centre</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>All 17 Paid SKUs &mdash; Zero R0 / Free Tiers (BLUEPRINT_PRICING_ESTIMATE)</h2>
+        <span class="tag-cyan">HTTP 402 ESCROW</span>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter Illuminated-Connect SKUs">
+        <button class="btn btn-gold" type="button" data-sku-filter="ALL">All 17 Paid SKUs</button>
+        <button class="btn btn-cyan" type="button" data-sku-filter="BPO">BPO Pods (4)</button>
+        <button class="btn btn-cyan" type="button" data-sku-filter="HOME_MESH">Home / Solar / Fleet (5)</button>
+        <button class="btn btn-cyan" type="button" data-sku-filter="WHOLESALE">Wholesale (3)</button>
+        <button class="btn btn-cyan" type="button" data-sku-filter="COMMERCIAL">Commercial / Venue (2)</button>
+        <button class="btn btn-cyan" type="button" data-sku-filter="PARTNER">Partner / Reseller (3)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU ID</th>
+              <th>Group</th>
+              <th>Monthly Target (ZAR)</th>
+              <th>Upfront Deposit (ZAR)</th>
+              <th>Sym. Speed</th>
+              <th>Voice Mins</th>
+              <th>AI Tokens</th>
+            </tr>
+          </thead>
+          <tbody id="icSkuBody"></tbody>
+        </table>
+      </div>
+      <div class="curr-row" aria-label="9 indicative currencies">
+        <span class="curr-chip">ZAR</span><span class="curr-chip">USD</span><span class="curr-chip">GBP</span>
+        <span class="curr-chip">EUR</span><span class="curr-chip">AED</span><span class="curr-chip">AUD</span>
+        <span class="curr-chip">NGN</span><span class="curr-chip">INR</span><span class="curr-chip">BRL</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Why Customers, Partners, Investors &amp; DFIs Buy In</h2>
+        <span class="tag-green">POPIA / GDPR SAFE</span>
+      </div>
+      <div class="grid-4">
+        <article class="mini-card gold">
+          <h3>Zero Free-Tier Burn</h3>
+          <p>Every SKU carries explicit recurring pricing (R299&ndash;R79,999/mo) plus upfront refundable deposits (R550&ndash;R9,500).</p>
+        </article>
+        <article class="mini-card">
+          <h3>60 AI Specialists / 6 Squads</h3>
+          <p>Sweeps 42 curated public <code>https://</code> corporate portals across 7 regions; zero scraped emails, every draft starts <code>PENDING_CONSENT</code>.</p>
+        </article>
+        <article class="mini-card">
+          <h3>Youth Jobs &amp; Solar KZN Pilot</h3>
+          <p>Mount Edgecombe, Blackburn &amp; uMhlanga pathways for AI-assisted BPO closers, supervisors &amp; certified installers.</p>
+        </article>
+        <article class="mini-card gold">
+          <h3>10-Jurisdiction Shield</h3>
+          <p>ZA (POPIA Sec 69), GB (PECR), EU (GDPR + AI Act Art. 50), US (TCPA/CCPA), AE, NG, IN, AU, BR &amp; GLOBAL + 7 opt-out words.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="legal">CONCEPTUAL R&amp;D / BLUEPRINT &mdash; Live settled revenue is ACTUAL R0.00 until cleared receipts post. Support: +27 73 377 7093 &bull; USSD: *120*789#.</p>
+    <p class="copyright">&copy; 2026 Switch Universal Connect Integrated (Pty) Ltd &mdash; CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const IC_SKUS = [
+        { sku: 'IC_GHOSTBRIDGE_OVERFLOW', group: 'BPO', monthly: 4499, upfront: 1499, mbps: 0, mins: 750, tokens: '500K' },
+        { sku: 'STARTUP_BPO_POD', group: 'BPO', monthly: 8499, upfront: 1499, mbps: 0, mins: 1500, tokens: '1M' },
+        { sku: 'GROWTH_BPO_ENGINE', group: 'BPO', monthly: 24999, upfront: 2499, mbps: 0, mins: 5000, tokens: '3M' },
+        { sku: 'ENTERPRISE_BPO_FLOOR', group: 'BPO', monthly: 79999, upfront: 4999, mbps: 1000, mins: 20000, tokens: '15M' },
+        { sku: 'IC_HOME_STARTER_250', group: 'HOME_MESH', monthly: 299, upfront: 890, mbps: 250, mins: 300, tokens: '150K' },
+        { sku: 'IC_HOME_SOLAR_LUMEN_500', group: 'HOME_MESH', monthly: 499, upfront: 1690, mbps: 500, mins: 600, tokens: '250K' },
+        { sku: 'IC_HOME_HOMESTEAD_20KM', group: 'HOME_MESH', monthly: 599, upfront: 2790, mbps: 250, mins: 1000, tokens: '250K' },
+        { sku: 'IC_HOME_AIRFIBER_2_5GIG', group: 'HOME_MESH', monthly: 799, upfront: 2490, mbps: 2500, mins: 1500, tokens: '500K' },
+        { sku: 'IC_TRANSIT_MESH_FLEET', group: 'HOME_MESH', monthly: 299, upfront: 1650, mbps: 100, mins: 200, tokens: '150K' },
+        { sku: 'IC_WHOLESALE_40_SEAT', group: 'WHOLESALE', monthly: 12999, upfront: 1499, mbps: 0, mins: 25000, tokens: '8M' },
+        { sku: 'IC_WHOLESALE_150_FLOOR', group: 'WHOLESALE', monthly: 34999, upfront: 2999, mbps: 0, mins: 85000, tokens: '20M' },
+        { sku: 'IC_WHOLESALE_CARRIER', group: 'WHOLESALE', monthly: 69999, upfront: 5999, mbps: 0, mins: 200000, tokens: '50M' },
+        { sku: 'IC_TESLA_DESK_VENUE', group: 'COMMERCIAL', monthly: 699, upfront: 550, mbps: 250, mins: 1000, tokens: '300K' },
+        { sku: 'IC_ZEROWIRE_RIS_OFFICE', group: 'COMMERCIAL', monthly: 2999, upfront: 1850, mbps: 1000, mins: 3000, tokens: '1M' },
+        { sku: 'IC_PARTNER_AGENCY_10', group: 'PARTNER', monthly: 4999, upfront: 1999, mbps: 0, mins: 3000, tokens: '2M' },
+        { sku: 'IC_PARTNER_RESELLER_50', group: 'PARTNER', monthly: 14999, upfront: 4500, mbps: 0, mins: 10000, tokens: '6M' },
+        { sku: 'IC_PARTNER_SOVEREIGN', group: 'PARTNER', monthly: 39999, upfront: 9500, mbps: 0, mins: 30000, tokens: '15M' }
+      ];
+      let filter = 'ALL';
+      function zar(n) { return 'R' + Number(n).toLocaleString('en-ZA'); }
+      function render() {
+        const tbody = document.getElementById('icSkuBody');
+        tbody.textContent = '';
+        const list = filter === 'ALL' ? IC_SKUS : IC_SKUS.filter((s) => s.group === filter);
+        list.forEach((s) => {
+          const tr = document.createElement('tr');
+          [s.sku, s.group, zar(s.monthly) + ' / mo', zar(s.upfront), s.mbps > 0 ? s.mbps + ' Mbps' : 'Voice / AI', s.mins.toLocaleString('en-ZA'), s.tokens].forEach((val, idx) => {
+            const td = document.createElement('td');
+            if (idx === 0) td.className = 'mono';
+            if (idx === 2) td.style.cssText = 'color:#ffb703;font-weight:800;';
+            td.textContent = val;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+      document.querySelectorAll('[data-sku-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filter = btn.getAttribute('data-sku-filter') || 'ALL';
+          document.querySelectorAll('[data-sku-filter]').forEach((b) => {
+            b.className = b === btn ? 'btn btn-gold' : 'btn btn-cyan';
+          });
+          render();
+        });
+      });
+      render();
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# Switch Universal Group — Native Desktop Installer Blueprint
+# Requires CI runners with platform EV code-signing certificates before public distribution.
+# © 2026 Switch Universal Connect Integrated (Pty) Ltd
+
+appId: com.switchuniversal.desktop
+productName: Switch Universal Group
+copyright: "© 2026 Switch Universal Connect Integrated (Pty) Ltd"
+
+directories:
+  output: dist-desktop
+
+files:
+  - main.js
+  - package.json
+  - ../public/offline.html
+  - ../public/logo.png
+
+win:
+  icon: ../public/logo.png
+  target:
+    - target: nsis
+      arch: [x64, ia32, arm64]
+    - target: portable
+      arch: [x64, ia32, arm64]
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+
+mac:
+  icon: ../public/logo.png
+  category: public.app-category.utilities
+  hardenedRuntime: true
+  target:
+    - target: dmg
+      arch: [universal]
+    - target: zip
+      arch: [universal]
+
+linux:
+  icon: ../public/logo.png
+  category: Network
+  target:
+    - target: AppImage
+      arch: [x64, arm64, armv7l]
+    - target: deb
+      arch: [x64, arm64]
+    - target: rpm
+      arch: [x64, arm64]

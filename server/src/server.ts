@@ -26,18 +26,58 @@ import { voyageRoutes } from './routes/voyage.js';
 import { groupRoutes } from './routes/group.js';
 import { aetherNetRoutes } from './routes/aetherNet.js';
 import { sovereignV6Routes } from './routes/sovereignV6.js';
+import { v46Routes } from './routes/v46.js';
+import { v47Routes } from './routes/v47.js';
+import { leadBotRoutes } from './routes/leadBots.js';
+import { v48Routes } from './routes/v48.js';
+import { fundingRoutes } from './routes/funding.js';
+import { pof1Routes } from './routes/pof1.js';
+import { globalCrm50Routes } from './routes/globalCrm50.js';
+import { v60MasterRoutes } from './routes/v60Master.js';
+import { revenueAcceleratorRoutes } from './routes/revenueAccelerator.js';
+import { edgeGalleryRoutes } from './routes/edgeGallery.js';
+import { actionRoutes } from './routes/actions.js';
+import { enterpriseRoutes } from './routes/enterprise.js';
+import { webAppRoutes } from './routes/webApp.js';
+import { v70ArchitectureRoutes } from './routes/v70Architecture.js';
+import { downloadsRoutes } from './routes/downloads.js';
+import { createRateLimiter } from './middleware/rateLimit.js';
 
 export async function buildServer(): Promise<FastifyInstance> {
   const server = Fastify({
     logger: process.env.NODE_ENV !== 'test',
   });
 
-  // Enable CORS for web clients & admin portals
+  // Enable CORS with strict allowlist in production
+  const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
   await server.register(cors, {
-    origin: true,
+    origin: (origin, cb) => {
+      if (!origin) return cb(null, true);
+      if (process.env.NODE_ENV !== 'production') return cb(null, true);
+      return cb(null, allowedOrigins.includes(origin));
+    },
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-API-KEY', 'X-Switch-Signature'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-API-KEY', 'X-Switch-Signature', 'Idempotency-Key'],
   });
+
+  // Global Zero-Trust HTTP Security Headers (V47 Hardening)
+  server.addHook('onSend', async (_req, reply, payload) => {
+    reply.header('X-Content-Type-Options', 'nosniff');
+    reply.header('X-Frame-Options', 'SAMEORIGIN');
+    reply.header('Referrer-Policy', 'strict-origin-when-cross-origin');
+    reply.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    reply.header('X-XSS-Protection', '0');
+    if (process.env.NODE_ENV === 'production') {
+      reply.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+    return payload;
+  });
+
+  // Global Zero-Dependency Sliding-Window Rate Limiter (V48 Hardening)
+  server.addHook('onRequest', createRateLimiter());
 
   // Register OpenAPI / Swagger Documentation
   await server.register(swagger, {
@@ -92,10 +132,15 @@ export async function buildServer(): Promise<FastifyInstance> {
   // Global Error Handler
   server.setErrorHandler((error: FastifyError, request, reply) => {
     request.log.error(error);
-    reply.status(error.statusCode || 500).send({
+    const statusCode = error.statusCode || 500;
+    const safeMessage =
+      statusCode >= 500 && process.env.NODE_ENV === 'production'
+        ? 'An internal server error occurred.'
+        : error.message;
+    reply.status(statusCode).send({
       error: error.name || 'Internal Server Error',
-      message: error.message,
-      statusCode: error.statusCode || 500,
+      message: safeMessage,
+      statusCode,
     });
   });
 
@@ -117,6 +162,21 @@ export async function buildServer(): Promise<FastifyInstance> {
   await server.register(groupRoutes);
   await server.register(aetherNetRoutes);
   await server.register(sovereignV6Routes);
+  await server.register(v46Routes);
+  await server.register(v47Routes);
+  await server.register(leadBotRoutes);
+  await server.register(v48Routes);
+  await server.register(fundingRoutes);
+  await server.register(pof1Routes);
+  await server.register(globalCrm50Routes);
+  await server.register(v60MasterRoutes);
+  await server.register(revenueAcceleratorRoutes);
+  await server.register(edgeGalleryRoutes);
+  await server.register(actionRoutes);
+  await server.register(enterpriseRoutes);
+  await server.register(webAppRoutes);
+  await server.register(v70ArchitectureRoutes);
+  await server.register(downloadsRoutes);
 
   return server;
 }

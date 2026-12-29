@@ -37,6 +37,8 @@ import com.example.switchuniversal.data.ai.GeminiAiService
 import com.example.switchuniversal.data.ai.GeminiStreamEvent
 import com.example.switchuniversal.data.repository.BotLeadBatchResult
 import com.example.switchuniversal.data.repository.GlobalLeadDraft
+import com.example.switchuniversal.data.repository.GroupSectorEntity
+import com.example.switchuniversal.data.repository.GroupSectorLeadBotEngine
 import com.example.switchuniversal.data.repository.IlluminatedConnectRepository
 import com.example.switchuniversal.data.repository.LeadBotEngine
 import com.example.ui.theme.*
@@ -66,7 +68,8 @@ fun LeadBotLauncherDialog(
 
     var selectedRegion by remember { mutableStateOf("All") }
     var selectedSquadNumber by remember { mutableIntStateOf(1) }
-    var batchSize by remember { mutableIntStateOf(8) }
+    var selectedSector by remember { mutableStateOf<GroupSectorEntity?>(GroupSectorEntity.ALL) }
+    var batchSize by remember { mutableIntStateOf(18) }
     var latestBatch by remember { mutableStateOf<BotLeadBatchResult?>(null) }
     var addedLeadIds by remember { mutableStateOf<Set<String>>(emptySet()) }
 
@@ -112,7 +115,7 @@ fun LeadBotLauncherDialog(
                                     fontSize = 16.sp
                                 )
                                 Text(
-                                    text = "60 AI Specialists • ${LeadBotEngine.totalCatalogSize} Official Global Portals",
+                                    text = "60 AI Specialists • ${GroupSectorLeadBotEngine.totalCombinedGroupPortals} Official Portals (All 9 Sectors)",
                                     color = ElectricCyan,
                                     fontSize = 10.sp
                                 )
@@ -152,6 +155,43 @@ fun LeadBotLauncherDialog(
                                     fontSize = 10.sp,
                                     lineHeight = 14.sp
                                 )
+                            }
+                        }
+                    }
+
+                    // Group Sector Swarm Selector (All 9 Entities + Telecom Core 42)
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text("0. GROUP SECTOR SWARM", color = QuantumGold, fontSize = 10.sp, fontWeight = FontWeight.Black, letterSpacing = 0.8.sp)
+                            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                item {
+                                    FilterChip(
+                                        selected = selectedSector == null,
+                                        onClick = { selectedSector = null },
+                                        label = { Text("Carrier 42", fontSize = 10.sp) },
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            selectedContainerColor = ElectricCyan,
+                                            selectedLabelColor = Color.Black,
+                                            containerColor = QuantumNavySurface,
+                                            labelColor = NeutralTextMuted
+                                        ),
+                                        modifier = Modifier.testTag("bot_sector_CARRIER_42")
+                                    )
+                                }
+                                items(GroupSectorEntity.entries, key = { it.code }) { sec ->
+                                    FilterChip(
+                                        selected = selectedSector == sec,
+                                        onClick = { selectedSector = sec },
+                                        label = { Text(sec.shortLabel, fontSize = 10.sp) },
+                                        colors = FilterChipDefaults.filterChipColors(
+                                            selectedContainerColor = QuantumGold,
+                                            selectedLabelColor = Color.Black,
+                                            containerColor = QuantumNavySurface,
+                                            labelColor = NeutralTextMuted
+                                        ),
+                                        modifier = Modifier.testTag("bot_sector_${sec.code}")
+                                    )
+                                }
                             }
                         }
                     }
@@ -204,7 +244,7 @@ fun LeadBotLauncherDialog(
 
                     // Batch Size + Action Buttons
                     item {
-                        val sizeOptions = listOf(5, 8, 15, 25)
+                        val sizeOptions = listOf(8, 18, 25, 36)
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -233,13 +273,33 @@ fun LeadBotLauncherDialog(
                             ) {
                                 Button(
                                     onClick = {
-                                        val res = LeadBotEngine.runLeadDiscoveryBot(
-                                            region = selectedRegion,
-                                            squadNumber = selectedSquadNumber,
-                                            maxLeads = batchSize,
-                                            existingOrganizationNames = existingOrganizationNames,
-                                            existingWebsites = existingWebsites
-                                        )
+                                        val activeSector = selectedSector
+                                        val res = if (activeSector == null) {
+                                            LeadBotEngine.runLeadDiscoveryBot(
+                                                region = selectedRegion,
+                                                squadNumber = selectedSquadNumber,
+                                                maxLeads = batchSize,
+                                                existingOrganizationNames = existingOrganizationNames,
+                                                existingWebsites = existingWebsites
+                                            )
+                                        } else {
+                                            val swarm = GroupSectorLeadBotEngine.runGroupSwarmBots(
+                                                sector = activeSector,
+                                                region = selectedRegion,
+                                                maxLeads = batchSize,
+                                                existingOrganizationNames = existingOrganizationNames,
+                                                existingWebsites = existingWebsites
+                                            )
+                                            BotLeadBatchResult(
+                                                batchId = swarm.batchId,
+                                                region = swarm.region,
+                                                squadNumber = activeSector.defaultSquadNumber,
+                                                squadTitle = activeSector.displayName,
+                                                generatedAtLabel = swarm.generatedAtLabel,
+                                                leads = swarm.leads.map { GroupSectorLeadBotEngine.toGlobalLeadDraft(it) },
+                                                skippedDuplicates = swarm.skippedDuplicates
+                                            )
+                                        }
                                         latestBatch = res
                                         addedLeadIds = emptySet()
                                         Toast.makeText(

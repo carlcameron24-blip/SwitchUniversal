@@ -161,9 +161,10 @@ class SwitchUniversalViewModel(application: Application) : AndroidViewModel(appl
         val currentUid = try { Firebase.auth.currentUser?.uid } catch (_: Exception) { null }
         startObservingLogs(currentUid)
 
-        // Seed and collect Phase 2 Room data
+        // Seed and collect Phase 2 Room data, then ensure all curated public-portal leads appear in CRM
         viewModelScope.launch {
             phase2Repository.seedBaselineDataIfEmpty()
+            phase2Repository.syncAllCuratedLeadsToCrm()
         }
         viewModelScope.launch {
             phase2Repository.providers.collect { list ->
@@ -366,6 +367,65 @@ class SwitchUniversalViewModel(application: Application) : AndroidViewModel(appl
 
     fun exportEnquiriesToCsv(enquiriesList: List<CustomerEnquiry>): String {
         return phase2Repository.exportEnquiriesToCsv(enquiriesList)
+    }
+
+    fun syncAllCuratedLeadsToCrm(onResult: (Int) -> Unit = {}) {
+        viewModelScope.launch {
+            val added = phase2Repository.syncAllCuratedLeadsToCrm()
+            if (added > 0) {
+                recordTelemetryEvent(
+                    eventType = "CRM_SYNC",
+                    title = "Synced $added Curated Portal Leads to CRM",
+                    details = "Merged Storefront 07 5-Sector, 9-Sector Group Swarm & Worldwide LeadBotEngine catalogs (PENDING_CONSENT, zero scraped PII).",
+                    location = "Switch CRM Gateway",
+                    severity = "SUCCESS",
+                    status = "Active"
+                )
+            }
+            onResult(added)
+        }
+    }
+
+    fun importBulkLeadsFromText(
+        rawText: String,
+        isJson: Boolean,
+        onResult: (Triple<Int, Int, Int>) -> Unit = {}
+    ) {
+        viewModelScope.launch {
+            val result = phase2Repository.importBulkLeadsFromText(rawText, isJson)
+            if (result.first > 0) {
+                recordTelemetryEvent(
+                    eventType = "CRM_BULK_IMPORT",
+                    title = "Imported ${result.first} Real Leads to CRM",
+                    details = "Dupes skipped: ${result.second} | Invalid non-HTTPS skipped: ${result.third} | All PENDING_CONSENT, zero scraped PII.",
+                    location = "Switch CRM Gateway",
+                    severity = "SUCCESS",
+                    status = "Active"
+                )
+            }
+            onResult(result)
+        }
+    }
+
+    fun updateEnquiryContact(
+        enquiry: CustomerEnquiry,
+        website: String,
+        publicEmail: String,
+        publicPhone: String,
+        onDone: (CustomerEnquiry) -> Unit = {}
+    ) {
+        viewModelScope.launch {
+            val updated = phase2Repository.updateEnquiryContact(enquiry, website, publicEmail, publicPhone)
+            recordTelemetryEvent(
+                eventType = "CRM_CONTACT_ENRICHED",
+                title = "Updated Verified Contact: ${updated.customerName}",
+                details = "Email supplied: ${updated.email.isNotEmpty()} | Phone supplied: ${updated.phone.isNotEmpty()} | Consent preserved: ${updated.consentTimestamp}",
+                location = "Switch CRM Gateway",
+                severity = "INFO",
+                status = "Active"
+            )
+            onDone(updated)
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -894,7 +954,7 @@ class SwitchUniversalViewModel(application: Application) : AndroidViewModel(appl
             delay(800)
             _uiState.update {
                 it.copy(
-                    creatorSubmittedMessage = "SUCCESS: Profile '${state.creatorStageName}' Registered! KYC & Distribution Rights queued for human review. Net revenue split: 80% Creator / 20% Platform locked."
+                    creatorSubmittedMessage = "SUCCESS: Profile '${state.creatorStageName}' Registered! KYC & Distribution Rights queued for human review. Billing model: SwitchStage™ 100% subscription plans (R0 / R299 / R799/mo — NO 80/20 revenue split)."
                 )
             }
         }

@@ -83,18 +83,17 @@ describe('Switch Universal Group — Version 1.1.0 Live Integration & Deployment
     assert.ok(body.mfaToken);
   });
 
-  test('POST /api/v1/auth/mfa/verify validates 6-digit TOTP code and grants session', async () => {
+  test('POST /api/v1/auth/mfa/verify rejects blind 6-digit attempts without mfaToken', async () => {
     const res = await app.inject({
       method: 'POST',
       url: '/api/v1/auth/mfa/verify',
       payload: {
-        userId: 'admin@switchuniversal.com', // or user ID
+        userId: 'admin@switchuniversal.com',
         code: '123456',
       },
     });
 
-    // Accept valid or test response
-    assert.ok(res.statusCode === 200 || res.statusCode === 404);
+    assert.equal(res.statusCode, 401);
   });
 
   test('POST /api/v1/auth/password-reset/request generates secure reset token', async () => {

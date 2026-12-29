@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Switch Signature Internet™ — Worldwide ISP Grid (195 Countries • 7 Continents)</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .atlas-shell {
+      border-radius: 20px;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: linear-gradient(155deg, rgba(8, 17, 40, 0.96), rgba(3, 8, 22, 0.98));
+      padding: 18px;
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.58), 0 0 32px rgba(0, 240, 255, 0.08);
+    }
+    .world-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: radial-gradient(circle at 50% 42%, rgba(0, 240, 255, 0.08), rgba(4, 9, 22, 0.98) 72%);
+    }
+    .continent-node { cursor: pointer; }
+    .continent-node circle.core { transition: r 0.2s ease, stroke-width 0.2s ease; }
+    .continent-node:hover circle.core { r: 22; stroke-width: 3; }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--cyan);
+      margin-top: 3px;
+    }
+    .kpi-val.gold { color: var(--gold); }
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    input, select {
+      min-height: 46px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(5, 10, 24, 0.95);
+      color: var(--text);
+      font-size: 13px;
+      width: 100%;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--cyan);
+    }
+    .pill-btn.gold.active {
+      border-color: var(--gold);
+      background: rgba(255, 183, 3, 0.16);
+      color: var(--gold);
+    }
+    .isp-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .country-card {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: rgba(8, 15, 34, 0.85);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 68px;
+    }
+    .country-card:hover { border-color: rgba(0, 240, 255, 0.5); }
+    .country-card.selected {
+      border-color: var(--gold);
+      background: rgba(255, 183, 3, 0.1);
+    }
+    .cc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .cc-iso {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--cyan);
+    }
+    .cc-wave {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .cc-name { font-size: 13px; font-weight: 800; }
+    .cc-meta { font-size: 11px; color: var(--muted); }
+    .inspector {
+      position: sticky;
+      top: 14px;
+      border: 1px solid rgba(255, 183, 3, 0.5);
+      background: linear-gradient(160deg, rgba(14, 24, 52, 0.96), rgba(6, 12, 28, 0.98));
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .bar-row { margin-top: 8px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .alert {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      margin-top: 10px;
+      border: 1px solid rgba(255, 183, 3, 0.5);
+      background: rgba(255, 183, 3, 0.09);
+      color: var(--gold);
+      line-height: 1.45;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .mini-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+    }
+    @media (max-width: 980px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .filter-bar { grid-template-columns: 1fr; }
+      .isp-layout { grid-template-columns: 1fr; }
+      .country-grid { grid-template-columns: 1fr; max-height: 420px; }
+      .inspector { position: static; }
+    }
+  </style>
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="./logo.png" alt="Switch Universal Connect Integrated" />
+        <div class="brand-title">
+          <div class="name">Switch Signature Internet&trade; &mdash; Worldwide ISP Grid</div>
+          <div class="tag">CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-gold" href="./pof1-fabric.html">Omni-Bond v3.0 Studio</a>
+        <a class="btn btn-cyan" href="./funding.html">Funding Centre</a>
+        <a class="btn btn-cyan" href="./index.html">Back to CORE</a>
+      </div>
+    </header>
+
+    <section class="hero card">
+      <div class="hero-copy">
+        <p class="eyebrow">POF-1 OMNI-BOND v3.0 &bull; AS329000 ROAMING BLUEPRINT &bull; 7 CONTINENTS</p>
+        <h1>Worldwide ISP Blueprint &mdash; Every Country &amp; Continent</h1>
+        <p class="lead">
+          Architected on our 7-bearer <strong>Switch Signature Internet&trade;</strong> multi-path stack across
+          all <strong>195 UN-recognized sovereign countries</strong> plus <strong>Antarctica (Treaty Research Zone)</strong>.
+          Every country node maps to a continental IXP peering hub, subsea/polar corridor, national telecom regulator,
+          regional currency, and tailored POF-1 Omni-Bond bearer profile.
+        </p>
+      </div>
+      <div class="mini-card gold">
+        <h3>Strict Honesty &amp; Licensing Guardrail</h3>
+        <p>Every country node is labeled <strong>BLUEPRINT_PENDING_LOCAL_APPROVAL</strong> (<code>typeApprovalRequired: true</code>, <code>preLicensedClaim: false</code>).</p>
+        <p>Live settled revenue baseline: <strong>ACTUAL R0.00</strong> &bull; Funding: <strong>R2,500,000 TARGET_NOT_SECURED</strong>.</p>
+        <p class="mono">Support: +27 73 377 7093 &bull; USSD: *120*789#</p>
+      </div>
+    </section>
+
+    <section class="kpi-strip">
+      <div class="kpi"><div class="kpi-label">Sovereign Countries</div><div class="kpi-val" id="kpiCountries">195</div></div>
+      <div class="kpi"><div class="kpi-label">Continents + Treaty</div><div class="kpi-val gold" id="kpiContinents">7 + AQ</div></div>
+      <div class="kpi"><div class="kpi-label">Bonded Bearers</div><div class="kpi-val">7 Layers</div></div>
+      <div class="kpi"><div class="kpi-label">Named Regulators</div><div class="kpi-val" id="kpiRegs">--</div></div>
+      <div class="kpi"><div class="kpi-label">Settled Revenue</div><div class="kpi-val gold">ACTUAL R0.00</div></div>
+    </section>
+
+    <section class="atlas-shell">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">INTERACTIVE CONTINENTAL PEERING TOPOLOGY</p>
+          <h2 style="font-size:20px;">Click Any Continent Hub to Filter Countries</h2>
+        </div>
+        <span class="badge-gold" id="apiStatusBadge">CONCEPTUAL R&amp;D &bull; BLUEPRINT</span>
+      </div>
+      <svg id="worldSvg" class="world-svg" viewBox="0 0 1000 490" role="img" aria-label="Interactive 7-continent Switch Signature Internet ISP hub topology"></svg>
+      <div class="pill-row" id="continentPills" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="section">
+      <div class="filter-bar">
+        <input id="searchInput" type="search" placeholder="Search 195 countries + Antarctica (e.g. South Africa, ZA, ICASA, Brazil, Japan, AQ)..." aria-label="Search countries" />
+        <select id="waveFilter" aria-label="Filter by launch wave">
+          <option value="ALL">All Launch Waves (196 Nodes)</option>
+          <option value="WAVE_1_PILOT">Wave 1: Pilot Priority (ZA, US, GB, AU, CA)</option>
+          <option value="WAVE_2_EXPANSION">Wave 2: Regional Hub Expansion</option>
+          <option value="WAVE_3_GLOBAL">Wave 3: Global Partner Rollout</option>
+          <option value="WAVE_4_TREATY_RESEARCH">Wave 4: Antarctic Treaty Research Zone</option>
+        </select>
+        <select id="scenarioOverride" aria-label="Simulate outage scenario">
+          <option value="">Default Regional Scenario</option>
+          <option value="CLEAR_SKY">Clear Sky (All Bearers Healthy)</option>
+          <option value="HEAVY_RAIN_60GHZ">Heavy Rainstorm (60 GHz Rain-Fade)</option>
+          <option value="FIBRE_CUT">Subsea / Metro Fibre Cut</option>
+          <option value="POWER_OUTAGE">Grid Power Outage (Solar + Sat)</option>
+          <option value="MOBILE_CONGESTION">Mobile Tower Congestion</option>
+        </select>
+      </div>
+
+      <div class="isp-layout">
+        <div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+            Showing <strong id="visibleCount">196</strong> regional ISP nodes &bull; Tap any card to inspect its live Omni-Bond v3.0 steering blueprint
+          </div>
+          <div class="country-grid" id="countryGrid"></div>
+        </div>
+
+        <aside class="inspector" id="inspectorPanel">
+          <p class="eyebrow" id="insEyebrow">COUNTRY ISP BLUEPRINT INSPECTOR</p>
+          <h2 id="insTitle" style="font-size:21px;margin:2px 0;">Select a Country</h2>
+          <div id="insSubtitle" style="font-size:12px;color:var(--muted);"></div>
+
+          <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr);margin:12px 0;">
+            <div class="kpi"><div class="kpi-label">Bonded EST</div><div class="kpi-val" id="insMbps">--</div></div>
+            <div class="kpi"><div class="kpi-label">Availability</div><div class="kpi-val gold" id="insAvail">--</div></div>
+            <div class="kpi"><div class="kpi-label">Fastest RTT</div><div class="kpi-val" id="insRtt">--</div></div>
+          </div>
+
+          <div id="insHubMeta" style="font-size:12px;line-height:1.5;color:var(--text);"></div>
+          <div id="insTags" class="tag-row"></div>
+          <div id="insBars" style="margin-top:12px;"></div>
+
+          <div class="actions" style="margin-top:14px;">
+            <button type="button" class="btn btn-gold" id="btnStageEscrow">Stage HTTP 402 Blueprint Ticket</button>
+            <button type="button" class="btn btn-cyan" id="btnDownloadJson">Download Country JSON</button>
+          </div>
+          <div id="insTicket" class="alert" style="display:none;"></div>
+          <div class="alert">
+            All figures are <strong>CONCEPTUAL R&amp;D ESTIMATES</strong>. Requires local regulator authorisation,
+            spectrum/equipment type approval, and wholesale interconnect agreements prior to live service.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>&copy; 2026 Switch Universal Connect Integrated (Pty) Ltd &bull; CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</div>
+      <div>Mount Edgecombe / uMhlanga, KwaZulu-Natal, South Africa (af-south-1) &bull; Support: +27 73 377 7093 &bull; USSD: *120*789#</div>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const BEARER_META = {
+      FIBRE: { name: 'Switch True Fibre™', mbps: 500, rtt: 4, avail: 0.995, solar: false, ctrl: false, color: '#00f0ff' },
+      MMWAVE_60GHZ: { name: '60 GHz mmWave / FSO', mbps: 1000, rtt: 2, avail: 0.985, solar: false, ctrl: false, color: '#ffb703' },
+      SOLAR_MESH_5_8: { name: '5.8 GHz Solar Mesh', mbps: 250, rtt: 8, avail: 0.992, solar: true, ctrl: false, color: '#00e676' },
+      SWITCHWAN_5G: { name: 'SwitchWAN™ LTE/5G', mbps: 300, rtt: 22, avail: 0.990, solar: false, ctrl: false, color: '#64b5f6' },
+      AETHER_SAT_ESIM: { name: 'AETHER-NeT LEO eSIM', mbps: 150, rtt: 38, avail: 0.993, solar: true, ctrl: false, color: '#ce93d8' },
+      SWITCH_LIFI: { name: 'SwitchLiFi™ Optical', mbps: 200, rtt: 3, avail: 0.988, solar: false, ctrl: false, color: '#ffd54f' },
+      USSD_CONTROL: { name: 'USSD (*120*789#)', mbps: 0, rtt: 1200, avail: 0.997, solar: true, ctrl: true, color: '#90a4ae' }
+    };
+
+    const GEO_BEARERS = {
+      URBAN_FIBRE: ['FIBRE','MMWAVE_60GHZ','SOLAR_MESH_5_8','SWITCHWAN_5G','AETHER_SAT_ESIM','SWITCH_LIFI','USSD_CONTROL'],
+      COASTAL_HUB: ['FIBRE','MMWAVE_60GHZ','SOLAR_MESH_5_8','SWITCHWAN_5G','AETHER_SAT_ESIM','SWITCH_LIFI','USSD_CONTROL'],
+      INLAND_MESH: ['SOLAR_MESH_5_8','MMWAVE_60GHZ','SWITCHWAN_5G','AETHER_SAT_ESIM','SWITCH_LIFI','USSD_CONTROL'],
+      ISLAND_ARCHIPELAGO: ['AETHER_SAT_ESIM','SOLAR_MESH_5_8','MMWAVE_60GHZ','SWITCHWAN_5G','SWITCH_LIFI','USSD_CONTROL'],
+      POLAR_RESEARCH: ['AETHER_SAT_ESIM','SOLAR_MESH_5_8','USSD_CONTROL']
+    };
+
+    const MODE_CFG = {
+      BALANCED: { fec: 0.08, eff: 0.86, bias: 1.0 },
+      LOW_LATENCY: { fec: 0.05, eff: 0.82, bias: 2.2 },
+      STORM_RESILIENCE: { fec: 0.16, eff: 0.80, bias: 0.7 },
+      ZERO_DOWNTIME_BPO: { fec: 0.14, eff: 0.84, bias: 1.3 },
+      OFF_GRID_SOLAR: { fec: 0.12, eff: 0.82, bias: 0.8 }
+    };
+
+    const HUBS = [
+      { code: 'AF', name: 'Africa', count: 54, x: 525, y: 270, ixp: 'NAPAfrica / JINX • KIXP • IXPN', subsea: '2Africa • Equiano • EASSy • SEACOM • WACS', mode: 'OFF_GRID_SOLAR', scen: 'POWER_OUTAGE', color: '#ffb703' },
+      { code: 'EU', name: 'Europe', count: 44, x: 515, y: 122, ixp: 'LINX • DE-CIX • AMS-IX', subsea: 'MAREA • Grace Hopper • Dunant', mode: 'LOW_LATENCY', scen: 'FIBRE_CUT', color: '#00f0ff' },
+      { code: 'NA', name: 'North America', count: 23, x: 205, y: 145, ixp: 'Equinix Ashburn • Miami NAP • TorIX', subsea: 'MAREA • Curie • AMX-1', mode: 'ZERO_DOWNTIME_BPO', scen: 'MOBILE_CONGESTION', color: '#64b5f6' },
+      { code: 'SA', name: 'South America', count: 12, x: 295, y: 315, ixp: 'IX.br São Paulo • PIT Chile • CABASE', subsea: 'SACS • Monet • Firmina • EllaLink', mode: 'STORM_RESILIENCE', scen: 'HEAVY_RAIN_60GHZ', color: '#00e676' },
+      { code: 'AS', name: 'Asia', count: 48, x: 725, y: 162, ixp: 'Equinix SG1 • UAE-IX • HKIX • JPIX', subsea: 'SEA-ME-WE 6 • 2Africa PEARLS • SJC2', mode: 'ZERO_DOWNTIME_BPO', scen: 'HEAVY_RAIN_60GHZ', color: '#ce93d8' },
+      { code: 'OC', name: 'Oceania', count: 14, x: 835, y: 332, ixp: 'Equinix SY3 Sydney • NZIX Auckland', subsea: 'Southern Cross NEXT • Hawaiki • INDIGO', mode: 'OFF_GRID_SOLAR', scen: 'HEAVY_RAIN_60GHZ', color: '#4dd0e1' },
+      { code: 'AQ', name: 'Antarctica', count: 1, x: 500, y: 442, ixp: 'Polar-Orbit LEO Gateways (Treaty Stations)', subsea: 'Inter-Sat Laser Mesh (No Fibre)', mode: 'OFF_GRID_SOLAR', scen: 'POWER_OUTAGE', color: '#e0f7fa' }
+    ];
+
+    const ARCS = [
+      ['NA','EU'], ['EU','AF'], ['AF','SA'], ['NA','SA'], ['EU','AS'], ['AF','AS'],
+      ['AS','OC'], ['NA','OC'], ['AF','AQ'], ['SA','AQ'], ['OC','AQ']
+    ];
+
+    // Complete 195 UN-recognized countries + Antarctica (AQ) = 196 nodes
+    // [iso2, name, cont, currency, regulator, geo, wave]
+    const RAW = [
+      ['DZ','Algeria','AF','DZD','ARPCE','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['AO','Angola','AF','AOA','INACOM','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['BJ','Benin','AF','XOF','ARCEP-BJ','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['BW','Botswana','AF','BWP','BOCRA','INLAND_MESH','WAVE_2_EXPANSION'],
+      ['BF','Burkina Faso','AF','XOF','ARCEP-BF','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['BI','Burundi','AF','BIF','ARCT','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['CV','Cabo Verde','AF','CVE','ARME','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['CM','Cameroon','AF','XAF','ART','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['CF','Central African Republic','AF','XAF','ARCEP-CF','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['TD','Chad','AF','XAF','ARCEP-TD','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['KM','Comoros','AF','KMF','ANRTIC','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['CG','Congo','AF','XAF','ARPCE-CG','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['CD','DR Congo','AF','CDF','ARPTC','INLAND_MESH','WAVE_2_EXPANSION'],
+      ['CI','Côte d’Ivoire','AF','XOF','ARTCI','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['DJ','Djibouti','AF','DJF','ARMD','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['EG','Egypt','AF','EGP','NTRA','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['GQ','Equatorial Guinea','AF','XAF','ORTEL','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['ER','Eritrea','AF','ERN','REQUIRES_LOCAL_TYPE_APPROVAL','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['SZ','Eswatini','AF','SZL','ESCCOM','INLAND_MESH','WAVE_2_EXPANSION'],
+      ['ET','Ethiopia','AF','ETB','ECA','INLAND_MESH','WAVE_2_EXPANSION'],
+      ['GA','Gabon','AF','XAF','ARCEP-GA','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['GM','Gambia','AF','GMD','PURA','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['GH','Ghana','AF','GHS','NCA-GH','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['GN','Guinea','AF','GNF','ARPT','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['GW','Guinea-Bissau','AF','XOF','ARN','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['KE','Kenya','AF','KES','CAK','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['LS','Lesotho','AF','LSL','LCA','INLAND_MESH','WAVE_2_EXPANSION'],
+      ['LR','Liberia','AF','LRD','LTA','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['LY','Libya','AF','LYD','CIM','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['MG','Madagascar','AF','MGA','ARTEC','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['MW','Malawi','AF','MWK','MACRA','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['ML','Mali','AF','XOF','AMRTP','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['MR','Mauritania','AF','MRU','ARE','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['MU','Mauritius','AF','MUR','ICTA','ISLAND_ARCHIPELAGO','WAVE_2_EXPANSION'],
+      ['MA','Morocco','AF','MAD','ANRT','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['MZ','Mozambique','AF','MZN','INCM','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['NA','Namibia','AF','NAD','CRAN','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['NE','Niger','AF','XOF','ARCEP-NE','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['NG','Nigeria','AF','NGN','NCC','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['RW','Rwanda','AF','RWF','RURA','INLAND_MESH','WAVE_2_EXPANSION'],
+      ['ST','São Tomé and Príncipe','AF','STN','AGER','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['SN','Senegal','AF','XOF','ARTP','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['SC','Seychelles','AF','SCR','REQUIRES_LOCAL_TYPE_APPROVAL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['SL','Sierra Leone','AF','SLE','NatCA','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['SO','Somalia','AF','SOS','NCA-SO','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['ZA','South Africa','AF','ZAR','ICASA','COASTAL_HUB','WAVE_1_PILOT'],
+      ['SS','South Sudan','AF','SSP','NCA-SS','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['SD','Sudan','AF','SDG','TPRA','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['TZ','Tanzania','AF','TZS','TCRA','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['TG','Togo','AF','XOF','ARCEP-TG','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['TN','Tunisia','AF','TND','INT','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['UG','Uganda','AF','UGX','UCC','INLAND_MESH','WAVE_2_EXPANSION'],
+      ['ZM','Zambia','AF','ZMW','ZICTA','INLAND_MESH','WAVE_2_EXPANSION'],
+      ['ZW','Zimbabwe','AF','ZWL','POTRAZ','INLAND_MESH','WAVE_2_EXPANSION'],
+      ['AF','Afghanistan','AS','AFN','ATRA','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['AM','Armenia','AS','AMD','PSRC','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['AZ','Azerbaijan','AS','AZN','REQUIRES_LOCAL_TYPE_APPROVAL','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['BH','Bahrain','AS','BHD','TRA-BH','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['BD','Bangladesh','AS','BDT','BTRC','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['BT','Bhutan','AS','BTN','BICMA','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['BN','Brunei','AS','BND','AITI','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['KH','Cambodia','AS','KHR','TRC-KH','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['CN','China','AS','CNY','MIIT','URBAN_FIBRE','WAVE_3_GLOBAL'],
+      ['CY','Cyprus','AS','EUR','OCECPR','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['GE','Georgia','AS','GEL','ComCom','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['IN','India','AS','INR','TRAI','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['ID','Indonesia','AS','IDR','KOMDIGI','ISLAND_ARCHIPELAGO','WAVE_2_EXPANSION'],
+      ['IR','Iran','AS','IRR','REQUIRES_LOCAL_TYPE_APPROVAL','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['IQ','Iraq','AS','IQD','CMC','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['IL','Israel','AS','ILS','REQUIRES_LOCAL_TYPE_APPROVAL','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['JP','Japan','AS','JPY','MIC','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['JO','Jordan','AS','JOD','TRC-JO','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['KZ','Kazakhstan','AS','KZT','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['KW','Kuwait','AS','KWD','CITRA','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['KG','Kyrgyzstan','AS','KGS','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['LA','Laos','AS','LAK','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['LB','Lebanon','AS','LBP','TRA-LB','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['MY','Malaysia','AS','MYR','MCMC','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['MV','Maldives','AS','MVR','CAM','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['MN','Mongolia','AS','MNT','CRC-MN','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['MM','Myanmar','AS','MMK','REQUIRES_LOCAL_TYPE_APPROVAL','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['NP','Nepal','AS','NPR','NTA','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['KP','North Korea','AS','KPW','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['OM','Oman','AS','OMR','TRA-OM','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['PK','Pakistan','AS','PKR','PTA','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['PS','Palestine','AS','ILS','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['PH','Philippines','AS','PHP','NTC-PH','ISLAND_ARCHIPELAGO','WAVE_2_EXPANSION'],
+      ['QA','Qatar','AS','QAR','CRA-QA','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['SA','Saudi Arabia','AS','SAR','CST','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['SG','Singapore','AS','SGD','IMDA','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['KR','South Korea','AS','KRW','MSIT','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['LK','Sri Lanka','AS','LKR','TRCSL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['SY','Syria','AS','SYP','REQUIRES_LOCAL_TYPE_APPROVAL','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['TJ','Tajikistan','AS','TJS','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['TH','Thailand','AS','THB','NBTC','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['TL','Timor-Leste','AS','USD','ANC','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['TR','Türkiye','AS','TRY','BTK','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['TM','Turkmenistan','AS','TMT','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['AE','United Arab Emirates','AS','AED','TDRA','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['UZ','Uzbekistan','AS','UZS','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['VN','Vietnam','AS','VND','MIC-VN','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['YE','Yemen','AS','YER','REQUIRES_LOCAL_TYPE_APPROVAL','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['AL','Albania','EU','ALL','AKEP','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['AD','Andorra','EU','EUR','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['AT','Austria','EU','EUR','RTR / ETSI','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['BY','Belarus','EU','BYN','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['BE','Belgium','EU','EUR','BIPT / ETSI','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['BA','Bosnia and Herzegovina','EU','BAM','RAK','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['BG','Bulgaria','EU','BGN','CRC-BG / ETSI','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['HR','Croatia','EU','EUR','HAKOM / ETSI','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['CZ','Czechia','EU','CZK','CTU / ETSI','URBAN_FIBRE','WAVE_3_GLOBAL'],
+      ['DK','Denmark','EU','DKK','ETSI','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['EE','Estonia','EU','EUR','TTJA / ETSI','URBAN_FIBRE','WAVE_3_GLOBAL'],
+      ['FI','Finland','EU','EUR','Traficom / ETSI','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['FR','France','EU','EUR','ARCEP / ETSI','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['DE','Germany','EU','EUR','BNetzA / ETSI','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['GR','Greece','EU','EUR','EETT / ETSI','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['VA','Holy See (Vatican City)','EU','EUR','REQUIRES_LOCAL_TYPE_APPROVAL','URBAN_FIBRE','WAVE_3_GLOBAL'],
+      ['HU','Hungary','EU','HUF','NMHH / ETSI','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['IS','Iceland','EU','ISK','ECOI','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['IE','Ireland','EU','EUR','ComReg / ETSI','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['IT','Italy','EU','EUR','AGCOM / ETSI','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['LV','Latvia','EU','EUR','SPRK / ETSI','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['LI','Liechtenstein','EU','CHF','AK','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['LT','Lithuania','EU','EUR','RRT / ETSI','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['LU','Luxembourg','EU','EUR','ILR / ETSI','URBAN_FIBRE','WAVE_3_GLOBAL'],
+      ['MT','Malta','EU','EUR','MCA / ETSI','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['MD','Moldova','EU','MDL','ANRCETI','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['MC','Monaco','EU','EUR','REQUIRES_LOCAL_TYPE_APPROVAL','URBAN_FIBRE','WAVE_3_GLOBAL'],
+      ['ME','Montenegro','EU','EUR','EKIP','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['NL','Netherlands','EU','EUR','ACM / ETSI','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['MK','North Macedonia','EU','MKD','AEK','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['NO','Norway','EU','NOK','Nkom','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['PL','Poland','EU','PLN','UKE / ETSI','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['PT','Portugal','EU','EUR','ANACOM / ETSI','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['RO','Romania','EU','RON','ANCOM / ETSI','URBAN_FIBRE','WAVE_3_GLOBAL'],
+      ['RU','Russia','EU','RUB','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['SM','San Marino','EU','EUR','REQUIRES_LOCAL_TYPE_APPROVAL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['RS','Serbia','EU','RSD','RATEL','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['SK','Slovakia','EU','EUR','RU / ETSI','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['SI','Slovenia','EU','EUR','AKOS / ETSI','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['ES','Spain','EU','EUR','CNMC / ETSI','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['SE','Sweden','EU','SEK','PTS / ETSI','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['CH','Switzerland','EU','CHF','OFCOM-CH','URBAN_FIBRE','WAVE_2_EXPANSION'],
+      ['UA','Ukraine','EU','UAH','NCEC','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['GB','United Kingdom','EU','GBP','Ofcom','URBAN_FIBRE','WAVE_1_PILOT'],
+      ['AG','Antigua and Barbuda','NA','XCD','REQUIRES_LOCAL_TYPE_APPROVAL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['BS','Bahamas','NA','BSD','URCA','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['BB','Barbados','NA','BBD','REQUIRES_LOCAL_TYPE_APPROVAL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['BZ','Belize','NA','BZD','PUC-BZ','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['CA','Canada','NA','CAD','ISED','URBAN_FIBRE','WAVE_1_PILOT'],
+      ['CR','Costa Rica','NA','CRC','SUTEL','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['CU','Cuba','NA','CUP','REQUIRES_LOCAL_TYPE_APPROVAL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['DM','Dominica','NA','XCD','ECTEL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['DO','Dominican Republic','NA','DOP','INDOTEL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['SV','El Salvador','NA','USD','SIGET','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['GD','Grenada','NA','XCD','ECTEL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['GT','Guatemala','NA','GTQ','SIT','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['HT','Haiti','NA','HTG','CONATEL-HT','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['HN','Honduras','NA','HNL','CONATEL-HN','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['JM','Jamaica','NA','JMD','OUR','ISLAND_ARCHIPELAGO','WAVE_2_EXPANSION'],
+      ['MX','Mexico','NA','MXN','IFT','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['NI','Nicaragua','NA','NIO','TELCOR','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['PA','Panama','NA','PAB','ASEP','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['KN','Saint Kitts and Nevis','NA','XCD','ECTEL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['LC','Saint Lucia','NA','XCD','ECTEL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['VC','Saint Vincent and the Grenadines','NA','XCD','ECTEL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['TT','Trinidad and Tobago','NA','TTD','TATT','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['US','United States','NA','USD','FCC','URBAN_FIBRE','WAVE_1_PILOT'],
+      ['AU','Australia','OC','AUD','ACMA','URBAN_FIBRE','WAVE_1_PILOT'],
+      ['FJ','Fiji','OC','FJD','TAF','ISLAND_ARCHIPELAGO','WAVE_2_EXPANSION'],
+      ['KI','Kiribati','OC','AUD','CCK','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['MH','Marshall Islands','OC','USD','REQUIRES_LOCAL_TYPE_APPROVAL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['FM','Micronesia','OC','USD','TRA-FM','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['NR','Nauru','OC','AUD','REQUIRES_LOCAL_TYPE_APPROVAL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['NZ','New Zealand','OC','NZD','RSM / MBIE','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['PW','Palau','OC','USD','REQUIRES_LOCAL_TYPE_APPROVAL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['PG','Papua New Guinea','OC','PGK','NICTA','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['WS','Samoa','OC','WST','OOTR','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['SB','Solomon Islands','OC','SBD','TCSI','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['TO','Tonga','OC','TOP','REQUIRES_LOCAL_TYPE_APPROVAL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['TV','Tuvalu','OC','AUD','REQUIRES_LOCAL_TYPE_APPROVAL','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['VU','Vanuatu','OC','VUV','TRBR','ISLAND_ARCHIPELAGO','WAVE_3_GLOBAL'],
+      ['AR','Argentina','SA','ARS','ENACOM','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['BO','Bolivia','SA','BOB','ATT','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['BR','Brazil','SA','BRL','ANATEL','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['CL','Chile','SA','CLP','SUBTEL','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['CO','Colombia','SA','COP','CRC-CO','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['EC','Ecuador','SA','USD','ARCOTEL','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['GY','Guyana','SA','GYD','PUC-GY','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['PY','Paraguay','SA','PYG','CONATEL-PY','INLAND_MESH','WAVE_3_GLOBAL'],
+      ['PE','Peru','SA','PEN','OSIPTEL','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['SR','Suriname','SA','SRD','TAS','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['UY','Uruguay','SA','UYU','URSEC','COASTAL_HUB','WAVE_2_EXPANSION'],
+      ['VE','Venezuela','SA','VES','CONATEL-VE','COASTAL_HUB','WAVE_3_GLOBAL'],
+      ['AQ','Antarctica (Treaty Research Zone)','AQ','USD','ANTARCTIC_TREATY_SYSTEM','POLAR_RESEARCH','WAVE_4_TREATY_RESEARCH']
+    ];
+
+    const NODES = RAW.map(function (r) {
+      return {
+        iso2: r[0], name: r[1], continentCode: r[2], currency: r[3],
+        regulator: r[4], geography: r[5], wave: r[6], sovereign: r[2] !== 'AQ',
+        recommendedBearers: GEO_BEARERS[r[5]].slice()
+      };
+    });
+
+    const HUB_BY_CODE = {};
+    HUBS.forEach(function (h) { HUB_BY_CODE[h.code] = h; });
+
+    let activeContinent = 'ALL';
+    let selectedIso = 'ZA';
+
+    function el(tag, attrs, text) {
+      const node = document.createElement(tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) {
+          if (k === 'className') node.className = attrs[k];
+          else node.setAttribute(k, attrs[k]);
+        });
+      }
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function svgEl(tag, attrs) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      if (attrs) {
+        Object.keys(attrs).forEach(function (k) { node.setAttribute(k, String(attrs[k])); });
+      }
+      return node;
+    }
+
+    function computeLocalBond(node, scenarioOverride) {
+      const hub = HUB_BY_CODE[node.continentCode];
+      const mode = hub.mode;
+      const cfg = MODE_CFG[mode] || MODE_CFG.BALANCED;
+      const scenario = scenarioOverride || hub.scen;
+      const states = node.recommendedBearers.map(function (id) {
+        const m = BEARER_META[id];
+        let status = m.ctrl ? 'CONTROL_PLANE' : 'ACTIVE';
+        let mbps = m.mbps, rtt = m.rtt, avail = m.avail;
+        if (!m.ctrl) {
+          if (scenario === 'HEAVY_RAIN_60GHZ' && id === 'MMWAVE_60GHZ') {
+            status = 'DEGRADED'; mbps = Math.round(m.mbps * 0.2); rtt = m.rtt + 9; avail = 0.90;
+          } else if (scenario === 'FIBRE_CUT' && id === 'FIBRE') {
+            status = 'OFFLINE'; mbps = 0; avail = 0;
+          } else if (scenario === 'POWER_OUTAGE' && !m.solar) {
+            if (id === 'FIBRE' || id === 'MMWAVE_60GHZ' || id === 'SWITCH_LIFI') {
+              status = 'OFFLINE'; mbps = 0; avail = 0;
+            } else {
+              status = 'DEGRADED'; mbps = Math.round(m.mbps * 0.65); rtt = Math.round(m.rtt * 1.35); avail = 0.95;
+            }
+          } else if (scenario === 'MOBILE_CONGESTION' && id === 'SWITCHWAN_5G') {
+            status = 'DEGRADED'; mbps = Math.round(m.mbps * 0.35); rtt = 68; avail = 0.94;
+          }
+        }
+        const score = (!m.ctrl && mbps > 0)
+          ? (mbps * (mode === 'OFF_GRID_SOLAR' && m.solar ? 1.8 : 1.0)) / Math.pow(Math.max(rtt, 1), cfg.bias * 0.35)
+          : 0;
+        return { id: id, name: m.name, color: m.color, status: status, mbps: mbps, rtt: rtt, avail: avail, score: score, pct: 0, ctrl: m.ctrl };
+      });
+      const healthy = states.filter(function (s) { return !s.ctrl && s.mbps > 0; });
+      const totalScore = healthy.reduce(function (a, s) { return a + s.score; }, 0);
+      let used = 0;
+      healthy.forEach(function (s, i) {
+        const p = i === healthy.length - 1 ? Math.max(0, 100 - used) : Math.round((s.score / Math.max(totalScore, 1)) * 100);
+        s.pct = p; used += p;
+      });
+      const rawSum = healthy.reduce(function (a, s) { return a + s.mbps; }, 0);
+      const bonded = Math.round(rawSum * (1 - cfg.fec) * cfg.eff * 10) / 10;
+      const failProb = healthy.reduce(function (a, s) { return a * (1 - s.avail); }, 1);
+      const availPct = healthy.length ? Math.min(99.999, Math.round((1 - failProb) * 100000) / 1000) : 0;
+      const minRtt = healthy.length ? Math.min.apply(null, healthy.map(function (s) { return s.rtt; })) : null;
+      return { mode: mode, scenario: scenario, bonded: bonded, rawSum: rawSum, availPct: availPct, minRtt: minRtt, states: states };
+    }
+
+    function renderWorldMap() {
+      const svg = document.getElementById('worldSvg');
+      svg.textContent = '';
+
+      // Subtle latitude / longitude graticule
+      for (let y = 80; y <= 410; y += 66) {
+        svg.appendChild(svgEl('line', { x1: 30, y1: y, x2: 970, y2: y, stroke: 'rgba(255,255,255,0.05)', 'stroke-width': 1 }));
+      }
+      for (let x = 100; x <= 900; x += 100) {
+        svg.appendChild(svgEl('line', { x1: x, y1: 30, x2: x, y2: 465, stroke: 'rgba(255,255,255,0.04)', 'stroke-width': 1 }));
+      }
+      // Polar-orbit LEO ring
+      svg.appendChild(svgEl('ellipse', {
+        cx: 500, cy: 245, rx: 435, ry: 210, fill: 'none',
+        stroke: 'rgba(206,147,216,0.22)', 'stroke-dasharray': '6 8', 'stroke-width': 1.4
+      }));
+
+      // Subsea & laser arcs
+      ARCS.forEach(function (pair) {
+        const a = HUB_BY_CODE[pair[0]], b = HUB_BY_CODE[pair[1]];
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2 - (pair[1] === 'AQ' ? -10 : 28);
+        const path = svgEl('path', {
+          d: 'M ' + a.x + ' ' + a.y + ' Q ' + mx + ' ' + my + ' ' + b.x + ' ' + b.y,
+          fill: 'none',
+          stroke: (activeContinent === a.code || activeContinent === b.code || activeContinent === 'ALL')
+            ? 'rgba(0,240,255,0.38)' : 'rgba(255,255,255,0.08)',
+          'stroke-width': (activeContinent === a.code || activeContinent === b.code) ? 2.4 : 1.3
+        });
+        svg.appendChild(path);
+      });
+
+      // Continent nodes
+      HUBS.forEach(function (h) {
+        const g = svgEl('g', { class: 'continent-node', role: 'button', tabindex: '0', 'aria-label': 'Filter ' + h.name });
+        const isActive = activeContinent === h.code;
+        g.appendChild(svgEl('circle', {
+          cx: h.x, cy: h.y, r: isActive ? 34 : 26,
+          fill: 'none', stroke: h.color, opacity: isActive ? 0.65 : 0.25, 'stroke-width': isActive ? 2 : 1
+        }));
+        g.appendChild(svgEl('circle', {
+          class: 'core', cx: h.x, cy: h.y, r: isActive ? 21 : 17,
+          fill: isActive ? h.color : '#0c1836',
+          stroke: h.color, 'stroke-width': isActive ? 3 : 2
+        }));
+        const codeText = svgEl('text', {
+          x: h.x, y: h.y + 4, 'text-anchor': 'middle',
+          fill: isActive ? '#050b18' : '#eaf6ff', 'font-size': 11, 'font-weight': 900
+        });
+        codeText.textContent = h.code;
+        g.appendChild(codeText);
+
+        const lbl = svgEl('text', {
+          x: h.x, y: h.y + 38, 'text-anchor': 'middle',
+          fill: isActive ? h.color : '#b8d0e8', 'font-size': 12, 'font-weight': 700
+        });
+        lbl.textContent = h.name + ' (' + h.count + ')';
+        g.appendChild(lbl);
+
+        g.addEventListener('click', function () {
+          activeContinent = activeContinent === h.code ? 'ALL' : h.code;
+          renderPills();
+          renderWorldMap();
+          renderCountries();
+        });
+        svg.appendChild(g);
+      });
+    }
+
+    function renderPills() {
+      const wrap = document.getElementById('continentPills');
+      wrap.textContent = '';
+      const allBtn = el('button', { type: 'button', className: 'pill-btn gold' + (activeContinent === 'ALL' ? ' active' : '') }, 'All 7 Continents (196)');
+      allBtn.addEventListener('click', function () { activeContinent = 'ALL'; renderPills(); renderWorldMap(); renderCountries(); });
+      wrap.appendChild(allBtn);
+
+      HUBS.forEach(function (h) {
+        const btn = el('button', { type: 'button', className: 'pill-btn' + (activeContinent === h.code ? ' active' : '') }, h.name + ' (' + h.count + ')');
+        btn.addEventListener('click', function () { activeContinent = h.code; renderPills(); renderWorldMap(); renderCountries(); });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderCountries() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const wave = document.getElementById('waveFilter').value;
+      const filtered = NODES.filter(function (n) {
+        if (activeContinent !== 'ALL' && n.continentCode !== activeContinent) return false;
+        if (wave !== 'ALL' && n.wave !== wave) return false;
+        if (q) {
+          const hay = (n.iso2 + ' ' + n.name + ' ' + n.regulator + ' ' + n.currency + ' ' + HUB_BY_CODE[n.continentCode].name).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      document.getElementById('visibleCount').textContent = String(filtered.length);
+      const grid = document.getElementById('countryGrid');
+      grid.textContent = '';
+      filtered.forEach(function (n) {
+        const card = el('button', { type: 'button', className: 'country-card' + (n.iso2 === selectedIso ? ' selected' : '') });
+        const top = el('div', { className: 'cc-top' });
+        top.appendChild(el('span', { className: 'cc-iso' }, n.iso2));
+        top.appendChild(el('span', { className: 'cc-wave' }, n.wave.replace('WAVE_', 'W').replace('_', ' ')));
+        card.appendChild(top);
+        card.appendChild(el('div', { className: 'cc-name' }, n.name));
+        card.appendChild(el('div', { className: 'cc-meta' }, n.regulator + ' • ' + n.currency + ' • ' + n.recommendedBearers.length + ' bearers'));
+        card.addEventListener('click', function () {
+          selectedIso = n.iso2;
+          renderCountries();
+          renderInspector();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderInspector() {
+      const node = NODES.find(function (n) { return n.iso2 === selectedIso; }) || NODES[0];
+      const hub = HUB_BY_CODE[node.continentCode];
+      const override = document.getElementById('scenarioOverride').value;
+      const bond = computeLocalBond(node, override || '');
+
+      document.getElementById('insEyebrow').textContent = hub.name.toUpperCase() + ' • ' + node.wave + ' • ' + (node.sovereign ? 'BLUEPRINT_PENDING_LOCAL_APPROVAL' : 'TREATY_RESEARCH_BLUEPRINT');
+      document.getElementById('insTitle').textContent = node.name + ' (' + node.iso2 + ')';
+      document.getElementById('insSubtitle').textContent = 'Regulator: ' + node.regulator + ' • Currency: ' + node.currency + ' • Mode: ' + bond.mode + ' • Scenario: ' + bond.scenario;
+
+      document.getElementById('insMbps').textContent = bond.bonded + ' Mbps';
+      document.getElementById('insAvail').textContent = bond.availPct + '%';
+      document.getElementById('insRtt').textContent = bond.minRtt !== null ? bond.minRtt + ' ms' : 'USSD';
+
+      const meta = document.getElementById('insHubMeta');
+      meta.textContent = '';
+      meta.appendChild(el('div', null, 'Anchor IXP: ' + hub.ixp));
+      meta.appendChild(el('div', null, 'Backbone / Subsea: ' + hub.subsea));
+      meta.appendChild(el('div', null, 'Offline Control: *120*789# • typeApprovalRequired: true • preLicensedClaim: false'));
+
+      const tags = document.getElementById('insTags');
+      tags.textContent = '';
+      tags.appendChild(el('span', { className: 'mini-tag' }, node.geography));
+      tags.appendChild(el('span', { className: 'mini-tag' }, node.recommendedBearers.length + ' Bearers'));
+      tags.appendChild(el('span', { className: 'mini-tag' }, 'ACTUAL R0.00'));
+
+      const bars = document.getElementById('insBars');
+      bars.textContent = '';
+      bond.states.forEach(function (s) {
+        const row = el('div', { className: 'bar-row' });
+        const head = el('div', { className: 'bar-head' });
+        head.appendChild(el('span', null, s.name + ' [' + s.status + ']'));
+        head.appendChild(el('span', null, s.ctrl ? 'SIGNAL' : (s.pct + '% • ' + s.mbps + ' Mbps')));
+        const track = el('div', { className: 'bar-track' });
+        const fill = el('div', { className: 'bar-fill' });
+        fill.style.width = (s.ctrl ? 100 : s.pct) + '%';
+        fill.style.background = s.status === 'OFFLINE' ? '#ff5252' : s.color;
+        track.appendChild(fill);
+        row.appendChild(head);
+        row.appendChild(track);
+        bars.appendChild(row);
+      });
+
+      document.getElementById('insTicket').style.display = 'none';
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderCountries);
+    document.getElementById('waveFilter').addEventListener('change', renderCountries);
+    document.getElementById('scenarioOverride').addEventListener('change', renderInspector);
+
+    document.getElementById('btnStageEscrow').addEventListener('click', function () {
+      const node = NODES.find(function (n) { return n.iso2 === selectedIso; }) || NODES[0];
+      const box = document.getElementById('insTicket');
+      box.style.display = 'block';
+      fetch('/api/v1/pof1/worldwide-isp/countries/' + encodeURIComponent(node.iso2) + '/provision-blueprint', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ targetSites: 1, partnerName: 'Web Atlas Prospective Partner' })
+      }).then(function (res) {
+        return res.json().then(function (body) { return { status: res.status, body: body }; });
+      }).then(function (resp) {
+        if (resp.status === 402 && resp.body.ticketId) {
+          box.textContent = 'HTTP 402 ESCROW_HOLD staged: ' + resp.body.ticketId + ' • SKU ' + resp.body.unitBlueprintSku + ' • R' + resp.body.estimatedEquipmentEscrowZar.toLocaleString() + ' ESTIMATE • Audit SHA-256: ' + resp.body.auditHashSha256;
+        } else {
+          box.textContent = 'Blueprint preview only: ' + (resp.body.message || resp.body.error || 'Confirm local ' + node.regulator + ' approval first.');
+        }
+      }).catch(function () {
+        const sku = node.sovereign ? 'POF1-OMNI-PRO (R6,499)' : 'POF1-CARRIER-10G (R14,999)';
+        box.textContent = 'OFFLINE BLUEPRINT PREVIEW — HTTP 402 ESCROW_HOLD required for ' + node.name + ' (' + node.iso2 + ') • ' + sku + ' • Regulator: ' + node.regulator + ' • ACTUAL R0.00 baseline.';
+      });
+    });
+
+    document.getElementById('btnDownloadJson').addEventListener('click', function () {
+      const node = NODES.find(function (n) { return n.iso2 === selectedIso; }) || NODES[0];
+      const hub = HUB_BY_CODE[node.continentCode];
+      const bond = computeLocalBond(node, document.getElementById('scenarioOverride').value || '');
+      const payload = {
+        copyright: '© 2026 Switch Universal Connect Integrated (Pty) Ltd',
+        tagline: 'CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.',
+        service: 'Switch Signature Internet™ — Worldwide ISP Blueprint',
+        status: node.sovereign ? 'BLUEPRINT_PENDING_LOCAL_APPROVAL' : 'TREATY_RESEARCH_BLUEPRINT',
+        typeApprovalRequired: true,
+        preLicensedClaim: false,
+        settledRevenueBaseline: 'ACTUAL R0.00',
+        country: node,
+        continentHub: hub,
+        omniBondEstimate: bond
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'switch-worldwide-isp-' + node.iso2.toLowerCase() + '.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+
+    const namedRegs = NODES.filter(function (n) { return n.regulator !== 'REQUIRES_LOCAL_TYPE_APPROVAL'; }).length;
+    document.getElementById('kpiRegs').textContent = namedRegs + ' / ' + NODES.length;
+
+    // Optional live backend health badge check
+    fetch('/api/v1/pof1/worldwide-isp/summary')
+      .then(function (r) { if (r.ok) return r.json(); throw new Error('offline'); })
+      .then(function (data) {
+        if (data && data.totalRegionalNodes === 196) {
+          document.getElementById('apiStatusBadge').textContent = 'LIVE API CONNECTED • 195 + AQ BLUEPRINT';
+        }
+      })
+      .catch(function () {});
+
+    renderPills();
+    renderWorldMap();
+    renderCountries();
+    renderInspector();
+  })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

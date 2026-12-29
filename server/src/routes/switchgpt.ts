@@ -39,6 +39,26 @@ export const switchGptRoutes: FastifyPluginAsync = async (fastify) => {
       attribution: '© 2026 Switch Universal Connect Integrated (Pty) Ltd',
       data: [
         {
+          id: 'gemini-4-hydrogen',
+          name: 'Google Gemini 4 Hydrogen',
+          provider: 'Google Gemini',
+          category: 'PROPRIETARY_LEADER',
+          contextWindow: 2000000,
+          costPerMillionTokensUsd: 0.60,
+          description: 'Flagship live efficiency model powering SwitchGPT, Worldwide Lead Bots, and Illuminated-Connect Sovereign Master OS v6.0.',
+          tier: 'COMMUNITY_FREE',
+        },
+        {
+          id: 'gemini-3.5-flash-lite',
+          name: 'Google Gemini 3.5 Flash-Lite',
+          provider: 'Google Gemini',
+          category: 'PROPRIETARY_LEADER',
+          contextWindow: 1000000,
+          costPerMillionTokensUsd: 0.25,
+          description: 'Ultra-fast automatic failover model for interactive BPO squads and 10-jurisdiction policy checks.',
+          tier: 'COMMUNITY_FREE',
+        },
+        {
           id: 'gemini-2.5-flash',
           name: 'Google Gemini 2.5 Flash',
           provider: 'Google Gemini',
@@ -205,7 +225,7 @@ export const switchGptRoutes: FastifyPluginAsync = async (fastify) => {
 
     const customerId = body.customerId || 'public_anonymous';
     const tenantId = body.tenantId || 'default';
-    const model = body.model || 'gemini-2.5-flash';
+    const model = body.model || 'gemini-4-hydrogen';
     const estimatedTokens = Math.max(100, Math.ceil(body.prompt.length / 3));
 
     // 1. Quota Enforcement Gate (Tenant and Customer limits checked BEFORE provider request)
@@ -259,6 +279,9 @@ Analyzed request under verified corporate parameters:
 "${body.prompt.slice(0, 120)}..."
 
 Telemetry summary:
+• Architecture: V45 Separate Storefronts (CORE, Illuminated-Connect v6.0, AETHER-NeT SUPER v8, The Matrix GPT™ Div 08)
+• Group scope: 9 core operating entities + V45 Wave (SwitchID PQC-1024, Safe-Escrow 2.0, SIO-TREASURY-V45, Matrix Digital-Twin V45, AETHER-ORBIT-SDN, SIO-ENERGY-GRID)
+• Governance: Zero-R0 17 SKUs, 60 bots / 6 squads, 42 public portals, 10-region policy, HTTP 402 ESCROW_HOLD & SwitchStage™ R0/R299/R799 (NO 80/20 split)
 • Multi-carrier failover: OK (AS329000 BGP routing verified)
 • Tenant isolation: Validated (${tenantId}:${customerId})
 • Model engine: ${model} via ${activeProvider.providerName} (${isOpenWeightModel ? 'Open-Weight Inference' : 'Premier Cloud Multi-Modal'})

@@ -363,6 +363,32 @@ object LeadBotEngine {
             suggestedOffer = "Global Roaming & GhostCall Voice Alliance",
             estimatedBudgetZar = 70000.0,
             preferredSquads = setOf(1, 4, 6)
+        ),
+        SeedCorporatePortal(
+            key = "seed-teraco-za",
+            organization = "Teraco Data Environments (Digital Realty)",
+            country = "South Africa",
+            region = "Africa",
+            category = "EDGE_DATACENTRE",
+            officialWebsite = "https://www.teraco.co.za/",
+            portalNote = "Vendor-neutral colocation, NAPAfrica IX peering & enterprise cloud interconnect",
+            revenueStreamFit = "EDGE_CDN_COMPUTE, ANYCAST_IP_DDOS",
+            suggestedOffer = "af-south-1 Sovereign Edge & NAPAfrica Peering",
+            estimatedBudgetZar = 85000.0,
+            preferredSquads = setOf(1, 3, 6)
+        ),
+        SeedCorporatePortal(
+            key = "seed-decix-de",
+            organization = "DE-CIX Internet Exchange",
+            country = "Germany / Global",
+            region = "Europe",
+            category = "EDGE_DATACENTRE",
+            officialWebsite = "https://www.de-cix.net/",
+            portalNote = "Carrier-neutral IXP interconnection & DirectCLOUD partner ecosystem",
+            revenueStreamFit = "ANYCAST_IP_DDOS, MESH_BANDWIDTH_ARB",
+            suggestedOffer = "AETHER-NeT European IXP & Low-Latency Transit",
+            estimatedBudgetZar = 75000.0,
+            preferredSquads = setOf(1, 3, 6)
         )
     )
 
@@ -448,7 +474,7 @@ object LeadBotEngine {
             }
         }
 
-        val chosen = freshSeeds.take(maxLeads.coerceIn(1, 40))
+        val chosen = freshSeeds.take(maxLeads.coerceIn(1, 50))
         val specialists = squad.specialists
         val leads = chosen.mapIndexed { idx, seed ->
             val botName = specialists[idx % specialists.size]

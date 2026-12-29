@@ -1,0 +1,19 @@
+{
+  "name": "switch-universal-desktop",
+  "version": "7.0.0",
+  "description": "Switch Universal Group — Cross-Platform Desktop Program Blueprint (Windows, macOS, Linux)",
+  "author": "Switch Universal Connect Integrated (Pty) Ltd",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable --x64 --ia32 --arm64",
+    "dist:mac": "electron-builder --mac dmg zip --universal",
+    "dist:linux": "electron-builder --linux AppImage deb rpm --x64 --arm64 --armv7l",
+    "dist:all": "electron-builder -mwl"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}

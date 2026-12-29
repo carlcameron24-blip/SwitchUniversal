@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Switch Universal Group — 9-Sector AI Lead Bot Swarm Console</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .bot-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+    .bot-input, .bot-select {
+      width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(10, 18, 36, 0.92);
+      color: #f8fafc; font-family: inherit; margin-top: 6px;
+    }
+    .bot-label { display: block; font-size: 12px; color: #94a3b8; }
+    .bot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .pill-cyan { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+    .pill-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .pill-gold { background: rgba(251,191,36,0.2); color: #fcd34d; }
+    .bot-summary { margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(2,6,23,0.75); border: 1px solid rgba(56,189,248,0.3); font-size: 13px; }
+  </style>
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring">
+        <img src="./logo.png" alt="Switch Universal Group Official Logo" />
+      </div>
+      <div>
+        <div class="brand-title">9-SECTOR LEAD BOT SWARM</div>
+        <div class="brand-sub">All 9 Operating Entities • 36 Curated Public HTTPS Portals • POPIA/GDPR</div>
+      </div>
+    </div>
+    <span class="badge-gold">PENDING_CONSENT ONLY</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">ZERO SCRAPED PERSONAL DATA • HUMAN APPROVAL REQUIRED</p>
+      <h1>Deploy Lead Discovery Bots Across Every Group Sector</h1>
+      <p class="lead">
+        Generate deduplicated, structured B2B partner leads for all 9 Switch Universal Group entities from official
+        public corporate HTTPS partner portals. Every lead enters strictly as <strong>PENDING_CONSENT</strong> with
+        empty personal email/phone fields and <strong>ESTIMATE</strong> budgets.
+      </p>
+      <div class="actions">
+        <a class="btn btn-cyan" href="./index.html">Switch Universal CORE</a>
+        <a class="btn btn-gold" href="./worldwide-isp.html">Worldwide ISP Grid (195 + AQ)</a>
+        <a class="btn btn-gold" href="./pof1-fabric.html">POF-1 Omni-Bond v3.0</a>
+        <a class="btn btn-gold" href="./v47-sovereign.html">V47 Sovereign Shield</a>
+        <a class="btn btn-cyan" href="./cinema-v46.html">V46 Cinema &amp; Escrow</a>
+      </div>
+
+      <div class="bot-controls">
+        <label class="bot-label">Group Sector
+          <select id="sectorSelect" class="bot-select">
+            <option value="ALL">All 9 Group Sectors (Round-Robin Swarm)</option>
+            <option value="SWITCH_CORE">1. Switch Universal CORE</option>
+            <option value="SWITCH_CARE_BPO">2. SwitchCare Universal BPO</option>
+            <option value="SWITCH_GPT_MATRIX">3. SwitchGPT &amp; Matrix GPT™</option>
+            <option value="SWITCH_LIST">4. SwitchList Universal</option>
+            <option value="SWITCH_WEALTH">5. SwitchWealth Universal</option>
+            <option value="SWITCH_VOYAGE_INSURE">6. SwitchVoyage &amp; Insure</option>
+            <option value="SWITCH_RESEARCH">7. Switch Research</option>
+            <option value="AETHER_NET">8. AETHER-NeT SUPER v8</option>
+            <option value="ILLUMINATED_CONNECT">9. Illuminated-Connect OS v6.0</option>
+          </select>
+        </label>
+        <label class="bot-label">Target Region
+          <select id="regionSelect" class="bot-select">
+            <option value="All">Worldwide (All Regions)</option>
+            <option value="Africa">Africa</option>
+            <option value="Europe">Europe</option>
+            <option value="North America">North America</option>
+            <option value="Middle East">Middle East</option>
+            <option value="Asia-Pacific">Asia-Pacific</option>
+            <option value="Global">Global</option>
+          </select>
+        </label>
+        <label class="bot-label">Batch Size (1–36)
+          <input id="maxLeadsInput" class="bot-input" type="number" min="1" max="36" value="18" />
+        </label>
+      </div>
+
+      <div class="actions" style="margin-top:14px;">
+        <button id="deployBtn" class="btn btn-gold" type="button">Deploy All-Group Lead Bots</button>
+        <button id="copyJsonBtn" class="btn btn-cyan" type="button">Copy n8n JSON Batch</button>
+        <button id="downloadJsonBtn" class="btn btn-cyan" type="button">Download JSON</button>
+        <button id="resetDupBtn" class="btn btn-cyan" type="button">Reset Seen List</button>
+      </div>
+      <div id="batchSummary" class="bot-summary">Ready — click <strong>Deploy All-Group Lead Bots</strong> to dispatch specialist bots across all 9 entities.</div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Generated Corporate Portal Leads</h2>
+        <span class="tag-cyan" id="leadCountBadge">0 LEADS</span>
+      </div>
+      <div class="bot-grid" id="leadsGrid"></div>
+    </section>
+
+    <section class="card" id="globalBotEngine" style="margin-top:20px;border:1px solid rgba(251,191,36,0.55);">
+      <p class="eyebrow">GLOBAL OMNI-INDUSTRY REVENUE BOT ENGINE v4.0 &bull; 42 BOT ROLES &bull; 18 INDUSTRIES &bull; 7 CONTINENTS</p>
+      <h2>Precision Multi-Continent Industry Penetration Planner</h2>
+      <p class="lead">
+        Orchestrates <strong>30 squad specialists + 12 cross-industry agents (42 roles)</strong> across all
+        <strong>195 UN countries + Antarctica (196 nodes)</strong> and <strong>18 lawful global industries</strong>.
+        Uses official partner portals, public RFPs/tenders, and reseller programs ONLY &mdash; zero scraping, zero spam,
+        <strong>AUTONOMOUS_FINANCIAL_ACTIONS = BLOCKED</strong>, and every revenue figure strictly labeled <strong>ESTIMATE</strong>.
+      </p>
+
+      <div class="bot-controls">
+        <label class="bot-label">Funnel Realization Mode (ESTIMATE)
+          <select id="geMode" class="bot-select">
+            <option value="CONSERVATIVE">Conservative (5% funnel ESTIMATE)</option>
+            <option value="BALANCED" selected>Balanced (12% funnel ESTIMATE)</option>
+            <option value="GROWTH">Growth Target (25% funnel ESTIMATE)</option>
+          </select>
+        </label>
+        <label class="bot-label">Continent Filter
+          <select id="geContinent" class="bot-select">
+            <option value="ALL">All 7 Continents (196 Nodes)</option>
+            <option value="AF">Africa (54)</option>
+            <option value="AS">Asia (48)</option>
+            <option value="EU">Europe (44)</option>
+            <option value="NA">North America (23)</option>
+            <option value="OC">Oceania (14)</option>
+            <option value="SA">South America (12)</option>
+            <option value="AQ">Antarctica Treaty Zone (1)</option>
+          </select>
+        </label>
+        <label class="bot-label">Industry Vertical (18 Industries)
+          <select id="geIndustry" class="bot-select">
+            <option value="ALL">All 18 Global Industries</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions" style="margin-top:12px;">
+        <button id="geDeployBtn" class="btn btn-gold" type="button">Run Precision Campaign Plan</button>
+        <button id="geExportBtn" class="btn btn-cyan" type="button">Download v4.0 Campaign JSON</button>
+      </div>
+
+      <div id="geKpiRow" class="bot-controls" style="margin-top:12px;"></div>
+      <div id="geMatrixBars" style="margin-top:14px;"></div>
+      <div id="geSummary" class="bot-summary">Loading Global Omni-Industry Matrix...</div>
+      <div class="bot-grid" id="geMissionsGrid" style="margin-top:12px;"></div>
+    </section>
+
+    <footer class="card" style="text-align:center;margin-top:20px;">
+      <p style="margin:0;font-size:12px;color:#94a3b8;">
+        © 2026 Switch Universal Connect Integrated (Pty) Ltd • Mount Edgecombe / uMhlanga, KwaZulu-Natal (af-south-1) • Support: +27 73 377 7093 • USSD: *120*789#<br/>
+        Public corporate portals only • Zero scraped emails or phone numbers • Live settled baseline revenue: <strong>ACTUAL R0.00</strong>.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const SECTOR_NAMES = {
+      SWITCH_CORE: "Switch Universal CORE",
+      SWITCH_CARE_BPO: "SwitchCare Universal BPO",
+      SWITCH_GPT_MATRIX: "SwitchGPT & Matrix GPT™",
+      SWITCH_LIST: "SwitchList Universal",
+      SWITCH_WEALTH: "SwitchWealth Universal",
+      SWITCH_VOYAGE_INSURE: "SwitchVoyage & Insure",
+      SWITCH_RESEARCH: "Switch Research",
+      AETHER_NET: "AETHER-NeT SUPER v8",
+      ILLUMINATED_CONNECT: "Illuminated-Connect OS v6.0"
+    };
+
+    const SQUAD_MAP = {
+      SWITCH_CORE: 1, SWITCH_CARE_BPO: 5, SWITCH_GPT_MATRIX: 3,
+      SWITCH_LIST: 2, SWITCH_WEALTH: 2, SWITCH_VOYAGE_INSURE: 4,
+      SWITCH_RESEARCH: 6, AETHER_NET: 4, ILLUMINATED_CONNECT: 6
+    };
+
+    const BOTS = {
+      1: ["Apex-Carrier", "Relay-Prime", "Trunk-Core", "Orbit-Link"],
+      2: ["Escrow-Scout", "Merchant-Pulse", "Rail-Sync", "Trade-Guard"],
+      3: ["Matrix-Node", "Model-Router", "Edge-Synth", "Cloud-Bridge"],
+      4: ["Voyage-Sync", "ESIM-Pilot", "Orbit-Scout", "Aero-Link"],
+      5: ["Care-Sentinel", "SLA-Pilot", "CX-Vector", "QA-Beacon"],
+      6: ["Shield-Grid", "Mesh-Architect", "LiFi-Lab", "Microgrid-Ops"]
+    };
+
+    const PORTALS = [
+      ["sc-vumatel","SWITCH_CORE","Vumatel","South Africa","Africa","https://www.vumatel.co.za/","Switch True Fibre 100M Promo Wholesale",45000],
+      ["sc-openserve","SWITCH_CORE","Openserve","South Africa","Africa","https://openserve.co.za/","Dual-Bonded SwitchWAN & MDU Backhaul",55000],
+      ["sc-frogfoot","SWITCH_CORE","Frogfoot Networks","South Africa","Africa","https://www.frogfoot.com/","Regional FTTH & SME Fibre Reseller",38000],
+      ["sc-ubiquiti","SWITCH_CORE","Ubiquiti Distributors","Global","Global","https://www.ui.com/distributors/","SwitchOS CPE & Bulk MDU Hardware Supply",28000],
+      ["bpo-zendesk","SWITCH_CARE_BPO","Zendesk Partner Program","Global","Global","https://www.zendesk.com/partners/","24/7 AI + Human Support Pod Integration",34999],
+      ["bpo-freshworks","SWITCH_CARE_BPO","Freshworks Partners","Global","Global","https://www.freshworks.com/company/partners/","SwitchCare SLA Escalation Pod",24999],
+      ["bpo-intercom","SWITCH_CARE_BPO","Intercom Partner Network","United States / Global","North America","https://www.intercom.com/partners","Hybrid AI Triage + Live QA Desk",29999],
+      ["bpo-bpesa","SWITCH_CARE_BPO","BPESA","South Africa","Africa","https://www.bpesa.org.za/","KZN Sovereign AI-BPO Export Desk",79999],
+      ["ai-googlecloud","SWITCH_GPT_MATRIX","Google Cloud Partner Network","Global","Global","https://cloud.google.com/partners","Matrix GPT Enterprise AI Gateway Integration",49999],
+      ["ai-nvidia","SWITCH_GPT_MATRIX","NVIDIA Partner Network","United States / Global","North America","https://www.nvidia.com/en-us/about-nvidia/partners/","Accelerated Multi-Model Studio Blueprint",65000],
+      ["ai-huggingface","SWITCH_GPT_MATRIX","Hugging Face Enterprise","France / Global","Europe","https://huggingface.co/enterprise","Domain-Fine-Tuned Model Catalog Alliance",35000],
+      ["ai-cloudflare-ai","SWITCH_GPT_MATRIX","Cloudflare AI & Developers","Global","Global","https://developers.cloudflare.com/","Low-Latency Edge AI Routing Blueprint",29999],
+      ["sl-shopify","SWITCH_LIST","Shopify Partner Program","Canada / Global","North America","https://www.shopify.com/partners","Safe-Escrow 2.0 Merchant Protection Plugin",19999],
+      ["sl-bobgroup","SWITCH_LIST","Bob Group (South Africa)","South Africa","Africa","https://www.bobgroup.co.za/","Local Delivery & Escrow Verification Pilot",24999],
+      ["sl-dhl","SWITCH_LIST","DHL Partner & API Portal","Germany / Global","Europe","https://developer.dhl.com/","Proof-of-Delivery Escrow Release Hook",32000],
+      ["sl-livekit","SWITCH_LIST","LiveKit Cloud","United States / Global","North America","https://livekit.io/","Live WebRTC Buyer Inspection Rooms",18000],
+      ["sw-paystack","SWITCH_WEALTH","Paystack Partner Directory","Nigeria / South Africa / Pan-Africa","Africa","https://paystack.com/","ZAR/NGN Instant Settlement Referral Rail",29999],
+      ["sw-payfast","SWITCH_WEALTH","Payfast by Network","South Africa","Africa","https://payfast.io/","HTTP 402 Escrow Settlement Adapter",24999],
+      ["sw-ozow","SWITCH_WEALTH","Ozow Instant EFT","South Africa","Africa","https://ozow.com/","Zero-Chargeback EFT Checkout Rail",24999],
+      ["sw-stripe","SWITCH_WEALTH","Stripe Partner Ecosystem","United States / Global","Global","https://stripe.com/partners","45-Currency Checkout & Reconciliation API",45000],
+      ["sv-amadeus","SWITCH_VOYAGE_INSURE","Amadeus for Developers","Spain / Global","Europe","https://developers.amadeus.com/","SwitchVoyage Travel Discovery & eSIM Bundle",39999],
+      ["sv-booking","SWITCH_VOYAGE_INSURE","Booking.com Affiliate Partner","Netherlands / Global","Europe","https://www.booking.com/affiliate-program/v2/index.html","Traveller Connectivity + Stay Referral",29999],
+      ["sv-covergenius","SWITCH_VOYAGE_INSURE","Cover Genius","Australia / Global","Asia-Pacific","https://covergenius.com/","Authorised Embedded Travel Insurance Referral",45000],
+      ["sv-kiwi","SWITCH_VOYAGE_INSURE","Kiwi.com Tequila Partners","Czech Republic / Global","Europe","https://tequila.kiwi.com/","Cross-Border Flight + eSIM Pack Referral",28000],
+      ["sr-ieee","SWITCH_RESEARCH","IEEE Standards Association","United States / Global","Global","https://standards.ieee.org/","LiFi 802.11bb Interoperability Tracking",15000],
+      ["sr-gsma","SWITCH_RESEARCH","GSMA Industry Services","United Kingdom / Global","Europe","https://www.gsma.com/","GSMA SGP.22 LPA Compliance Alignment",25000],
+      ["sr-csir","SWITCH_RESEARCH","CSIR","South Africa","Africa","https://www.csir.co.za/","Photonics, Optical Wireless & Mesh R&D Brief",35000],
+      ["sr-sanren","SWITCH_RESEARCH","SANReN","South Africa","Africa","https://www.sanren.ac.za/","Academic Peering & Quantum Comms Blueprint",40000],
+      ["ae-starlink","AETHER_NET","Starlink Authorized Resellers","United States / Global","North America","https://www.starlink.com/business","Multi-Orbit Enterprise Failover Integration",79999],
+      ["ae-oneweb","AETHER_NET","Eutelsat OneWeb Partners","United Kingdom / Global","Europe","https://oneweb.net/partners","Expedition & Maritime LEO Backhaul Blueprint",85000],
+      ["ae-ses","AETHER_NET","SES Networks","Luxembourg / Global","Europe","https://www.ses.com/","African/Global Multi-Orbit Trunking Alliance",90000],
+      ["ae-viasat","AETHER_NET","Viasat Maritime & Aviation","United States / Global","North America","https://www.viasat.com/","AETHER-NeT Aero/Maritime Roaming Pack",75000],
+      ["ic-ceragon","ILLUMINATED_CONNECT","Ceragon / Siklu mmWave","Global","Middle East","https://www.ceragon.com/","60 GHz Rooftop & Smart Estate Relay Pilot",45000],
+      ["ic-schneider","ILLUMINATED_CONNECT","Schneider Electric EcoXpert","France / Global","Europe","https://www.se.com/ww/en/work/support/ecoxpert/","SIO-ENERGY-GRID Building Automation Pilot",55000],
+      ["ic-victron","ILLUMINATED_CONNECT","Victron Energy Distributors","Netherlands / Global","Europe","https://www.victronenergy.com/","Solar-Backed Community Mesh & BPO Power",34999],
+      ["ic-cambium","ILLUMINATED_CONNECT","Cambium Networks Partners","United States / Global","North America","https://www.cambiumnetworks.com/partners/","Township Mesh & Industrial 10G Relay Pilot",39999]
+    ];
+
+    let seenUrls = new Set();
+    let latestBatch = null;
+
+    function deployBots() {
+      const sector = document.getElementById("sectorSelect").value;
+      const region = document.getElementById("regionSelect").value;
+      const maxLeads = Math.min(36, Math.max(1, Math.floor(Number(document.getElementById("maxLeadsInput").value) || 18)));
+
+      const filtered = PORTALS.filter(p =>
+        (sector === "ALL" || p[1] === sector) &&
+        (region === "All" || p[4] === region)
+      );
+
+      let ordered = filtered;
+      if (sector === "ALL") {
+        const map = {};
+        filtered.forEach(p => { (map[p[1]] = map[p[1]] || []).push(p); });
+        const buckets = Object.values(map);
+        const maxLen = Math.max(0, ...buckets.map(b => b.length));
+        ordered = [];
+        for (let i = 0; i < maxLen; i++) {
+          buckets.forEach(b => { if (i < b.length) ordered.push(b[i]); });
+        }
+      }
+
+      let skipped = 0;
+      const fresh = [];
+      ordered.forEach(p => {
+        if (seenUrls.has(p[5])) skipped++;
+        else fresh.push(p);
+      });
+
+      const chosen = fresh.slice(0, maxLeads);
+      const leads = chosen.map((p, idx) => {
+        seenUrls.add(p[5]);
+        const sq = SQUAD_MAP[p[1]] || 1;
+        const bot = BOTS[sq][idx % BOTS[sq].length];
+        return {
+          id: `swarm-${p[0]}`,
+          sectorCode: p[1],
+          sectorName: SECTOR_NAMES[p[1]],
+          organization: p[2],
+          country: p[3],
+          region: p[4],
+          officialWebsite: p[5],
+          suggestedOffer: p[6],
+          estimatedBudgetZar: p[7],
+          assignedBot: bot,
+          assignedSquad: sq,
+          email: "",
+          phone: "",
+          consentGiven: false,
+          consentStatus: "PENDING_CONSENT",
+          metricType: "ESTIMATE"
+        };
+      });
+
+      const breakdown = {};
+      leads.forEach(l => { breakdown[l.sectorCode] = (breakdown[l.sectorCode] || 0) + 1; });
+
+      latestBatch = {
+        schema: "switch-universal-group-swarm/v1",
+        attribution: "© 2026 Switch Universal Connect Integrated (Pty) Ltd",
+        selectedSector: sector,
+        region,
+        generatedAt: new Date().toISOString(),
+        compliance: "POPIA_GDPR_PUBLIC_PORTALS_ONLY_PENDING_CONSENT",
+        leadCount: leads.length,
+        skippedDuplicates: skipped,
+        sectorBreakdown: breakdown,
+        leads
+      };
+
+      document.getElementById("leadCountBadge").textContent = `${leads.length} LEADS`;
+      document.getElementById("batchSummary").textContent =
+        `Generated ${leads.length} fresh leads across ${Object.keys(breakdown).length} sector(s) (${skipped} duplicate(s) skipped). All marked PENDING_CONSENT with empty personal contact fields.`;
+
+      const grid = document.getElementById("leadsGrid");
+      grid.textContent = "";
+      leads.forEach(l => {
+        const art = document.createElement("article");
+        art.className = "mini-card";
+        const top = document.createElement("div");
+        top.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;";
+        const p1 = document.createElement("span"); p1.className = "pill pill-cyan"; p1.textContent = l.sectorName;
+        const p2 = document.createElement("span"); p2.className = "pill pill-gold"; p2.textContent = "BOT: " + l.assignedBot;
+        top.appendChild(p1); top.appendChild(p2);
+        const h3 = document.createElement("h3"); h3.style.margin = "8px 0 4px"; h3.textContent = l.organization;
+        const loc = document.createElement("p"); loc.style.cssText = "margin:0;font-size:12px;color:#94a3b8;"; loc.textContent = l.country + " • " + l.region;
+        const info = document.createElement("p"); info.style.cssText = "margin:8px 0;font-size:12px;"; info.textContent = "Offer: " + l.suggestedOffer + " | Est. Budget: R" + l.estimatedBudgetZar.toLocaleString() + " (ESTIMATE)";
+        const acts = document.createElement("div"); acts.className = "actions"; acts.style.marginTop = "8px";
+        const link = document.createElement("a"); link.className = "btn btn-cyan"; link.href = l.officialWebsite; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Open Official Portal";
+        const p3 = document.createElement("span"); p3.className = "pill pill-green"; p3.textContent = "PENDING_CONSENT";
+        acts.appendChild(link); acts.appendChild(p3);
+        art.appendChild(top); art.appendChild(h3); art.appendChild(loc); art.appendChild(info); art.appendChild(acts);
+        grid.appendChild(art);
+      });
+    }
+
+    document.getElementById("deployBtn").addEventListener("click", deployBots);
+    document.getElementById("resetDupBtn").addEventListener("click", () => {
+      seenUrls = new Set();
+      document.getElementById("batchSummary").textContent = "Seen list reset — ready for a fresh swarm sweep across all 9 sectors.";
+    });
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      if (!latestBatch) { deployBots(); }
+      await navigator.clipboard.writeText(JSON.stringify(latestBatch, null, 2));
+      document.getElementById("batchSummary").textContent = `Copied ${latestBatch.leadCount} lead(s) as n8n JSON to clipboard.`;
+    });
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      if (!latestBatch) { deployBots(); }
+      const blob = new Blob([JSON.stringify(latestBatch, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "switch-universal-9-sector-leads.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // --- Global Omni-Industry Revenue Bot Engine v4.0 ---
+    const GE_INDUSTRIES = [
+      ["TELECOM_ISP", "Telecoms, Wholesale ISPs & MVNOs", "Apex-Carrier", 55000, 68],
+      ["SMART_ESTATES_MDU", "Enterprise Fibre, 60 GHz & MDUs", "MDU-Bridge", 42000, 62],
+      ["GLOBAL_BPO_CX", "Global BPO, Call Centres & CX", "SLA-Pilot", 79999, 58],
+      ["CLOUD_AI_DEV", "Cloud, Hyperscalers & AI Studios", "Cloud-Bridge", 65000, 78],
+      ["FINTECH_PAYMENTS", "Banking, FinTech & Payment Rails", "Rail-Sync", 48000, 74],
+      ["ECOMMERCE_LOGISTICS", "E-Commerce, Marketplaces & Couriers", "Merchant-Pulse", 32000, 72],
+      ["TRAVEL_AVIATION_MARITIME", "Travel, Aviation & Maritime", "Voyage-Sync", 75000, 66],
+      ["INSURANCE_REFERRAL", "Insurance (Authorised Brokers Only)", "Insure-Broker-Gate", 45000, 80],
+      ["ENERGY_SOLAR_MICROGRID", "Energy, Solar Microgrids & Inverters", "Microgrid-Ops", 55000, 54],
+      ["SMART_BUILDINGS_IOT", "Smart Buildings, PropTech & IoT", "Mesh-Architect", 49000, 60],
+      ["HEALTHCARE_TELEMED", "Healthcare, Clinics & Telemedicine", "Health-Link-Lead", 38000, 64],
+      ["EDUCATION_RESEARCH", "Education, Universities & NRENs", "Edu-Campus-Bridge", 40000, 61],
+      ["GOVERNMENT_MUNICIPAL", "Government & Municipal Inclusion", "Gov-Tender-Scanner", 90000, 52],
+      ["MINING_MANUFACTURING", "Mining, Manufacturing & Industry 4.0", "Mining-IoT-Ranger", 85000, 59],
+      ["MEDIA_CREATORS_EVENTS", "Media, Streaming & Live Events", "Media-Stage-Scout", 28000, 76],
+      ["AGRITECH_WATER_RURAL", "AgriTech, Water & Off-Grid Farms", "Agri-Solar-Mesh", 26000, 57],
+      ["RETAIL_HOSPITALITY_SME", "Retail, Franchises & Hospitality", "Retail-Branch-Sync", 24000, 69],
+      ["AEROSPACE_POLAR_SAT", "Satellite, Aerospace & Polar Treaty", "Treaty-Polar-Ops", 95000, 63]
+    ];
+
+    const geIndSel = document.getElementById("geIndustry");
+    GE_INDUSTRIES.forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item[0];
+      opt.textContent = item[1] + " (" + item[2] + ")";
+      geIndSel.appendChild(opt);
+    });
+
+    let latestGeCampaign = null;
+
+    function geEl(tag, cls, text) {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text !== undefined) el.textContent = String(text);
+      return el;
+    }
+
+    function renderGeKpis(items) {
+      const row = document.getElementById("geKpiRow");
+      row.textContent = "";
+      items.forEach(pair => {
+        const box = geEl("div", "mini-card");
+        const l = geEl("div", null, pair[0]);
+        l.style.cssText = "font-size:10px;color:#94a3b8;text-transform:uppercase;font-weight:700;";
+        const v = geEl("div", null, pair[1]);
+        v.style.cssText = "font-size:18px;font-weight:900;color:" + (pair[2] || "#7dd3fc") + ";margin-top:4px;";
+        box.appendChild(l); box.appendChild(v); row.appendChild(box);
+      });
+    }
+
+    function renderGeMatrix(continents) {
+      const wrap = document.getElementById("geMatrixBars");
+      wrap.textContent = "";
+      const maxVal = Math.max(1, ...continents.map(c => c.demandAdjustedMonthlyEstZar));
+      continents.forEach(c => {
+        const row = geEl("div", null);
+        row.style.marginBottom = "7px";
+        const head = geEl("div", null);
+        head.style.cssText = "display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px;";
+        head.appendChild(geEl("span", null, c.continentName + " (" + c.regionalNodes + " nodes)"));
+        head.appendChild(geEl("span", null, "Est. R" + c.demandAdjustedMonthlyEstZar.toLocaleString() + "/mo • Net R" + c.netContributionEstZar.toLocaleString()));
+        const track = geEl("div", null);
+        track.style.cssText = "height:8px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;";
+        const fill = geEl("div", null);
+        fill.style.cssText = "height:100%;border-radius:999px;background:linear-gradient(90deg,#00f0ff,#ffb703);width:" + Math.max(3, Math.round((c.demandAdjustedMonthlyEstZar / maxVal) * 100)) + "%;";
+        track.appendChild(fill);
+        row.appendChild(head); row.appendChild(track); wrap.appendChild(row);
+      });
+    }
+
+    function renderGeMissions(missions) {
+      const grid = document.getElementById("geMissionsGrid");
+      grid.textContent = "";
+      missions.forEach(m => {
+        const card = geEl("article", "mini-card");
+        const top = geEl("div", null);
+        top.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;";
+        top.appendChild(geEl("span", "pill pill-cyan", m.country.iso2 + " • " + m.country.continentCode + " • Score " + m.precisionScore + "/100"));
+        top.appendChild(geEl("span", "pill pill-gold", m.assignedBot.name));
+        const h3 = geEl("h3", null, m.country.name + " — " + m.industry.name);
+        h3.style.cssText = "margin:8px 0 4px;font-size:14px;";
+        const ch = geEl("p", null, "Channel: " + m.industry.lawfulChannelMethod + " • Regulator: " + m.country.regulator);
+        ch.style.cssText = "margin:0;font-size:11px;color:#94a3b8;";
+        const econ = geEl("p", null, "Pipeline EST: R" + m.economicsEstimate.grossPipelineEstZar.toLocaleString() + " | Funnel EST: R" + m.economicsEstimate.demandAdjustedMonthlyEstZar.toLocaleString() + " | Margin: " + m.economicsEstimate.grossMarginEstPct + "% | Net EST: R" + m.economicsEstimate.netContributionEstZar.toLocaleString());
+        econ.style.cssText = "margin:6px 0;font-size:11px;color:#e2e8f0;";
+        const foot = geEl("div", "actions");
+        foot.appendChild(geEl("span", "pill pill-green", "PENDING_CONSENT"));
+        foot.appendChild(geEl("span", "pill pill-gold", "HTTP 402 ESCROW"));
+        card.appendChild(top); card.appendChild(h3); card.appendChild(ch); card.appendChild(econ); card.appendChild(foot);
+        grid.appendChild(card);
+      });
+    }
+
+    function runGlobalEngine() {
+      const mode = document.getElementById("geMode").value;
+      const continent = document.getElementById("geContinent").value;
+      const industry = document.getElementById("geIndustry").value;
+      const summary = document.getElementById("geSummary");
+
+      fetch("/api/v1/bots/global-engine/continent-matrix?mode=" + encodeURIComponent(mode))
+        .then(r => { if (!r.ok) throw new Error("matrix"); return r.json(); })
+        .then(mat => {
+          renderGeMatrix(mat.continents);
+          renderGeKpis([
+            ["Bot Roles", "42 Orchestrated", "#7dd3fc"],
+            ["Industries", "18 Verticals", "#fcd34d"],
+            ["Continents / Nodes", "7 / " + mat.totals.regionalNodes, "#7dd3fc"],
+            ["Demand-Adj EST", "R" + mat.totals.demandAdjustedMonthlyEstZar.toLocaleString(), "#6ee7b7"],
+            ["Settled Baseline", "ACTUAL R0.00", "#fcd34d"]
+          ]);
+        })
+        .catch(() => {
+          renderGeKpis([
+            ["Bot Roles", "42 Orchestrated", "#7dd3fc"],
+            ["Industries", "18 Verticals", "#fcd34d"],
+            ["Continents / Nodes", "7 / 196", "#7dd3fc"],
+            ["Mode", mode + " EST", "#6ee7b7"],
+            ["Settled Baseline", "ACTUAL R0.00", "#fcd34d"]
+          ]);
+        });
+
+      fetch("/api/v1/bots/global-engine/deploy", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ continent, industry, mode, maxMissions: 18 })
+      })
+        .then(r => { if (!r.ok) throw new Error("deploy"); return r.json(); })
+        .then(data => {
+          latestGeCampaign = data;
+          summary.textContent = "Planned " + data.missionCount + " lawful human-gated missions across " + data.continentsCovered.length + " continent(s) (" + data.mode + " ESTIMATE). Demand-Adj EST: R" + data.totalDemandAdjustedMonthlyEstZar.toLocaleString() + " | Net EST: R" + data.totalNetContributionEstZar.toLocaleString() + " | Settled: ACTUAL R0.00.";
+          renderGeMissions(data.missions);
+        })
+        .catch(() => {
+          const fallbackInd = industry === "ALL" ? GE_INDUSTRIES[0] : GE_INDUSTRIES.find(x => x[0] === industry) || GE_INDUSTRIES[0];
+          const conv = mode === "CONSERVATIVE" ? 0.05 : mode === "GROWTH" ? 0.25 : 0.12;
+          const gross = fallbackInd[3];
+          const dAdj = Math.round(gross * conv);
+          const net = Math.round(dAdj * (fallbackInd[4] / 100) * 0.78);
+          latestGeCampaign = {
+            schema: "switch-global-revenue-bots/v4-offline-preview",
+            mode, continent, industry, settledRevenueBaseline: "ACTUAL R0.00",
+            guardrails: { consentDefault: "PENDING_CONSENT", autonomousFinancialActions: "BLOCKED" }
+          };
+          summary.textContent = "OFFLINE PREVIEW — Start backend API for full 196-node scoring. Sample " + fallbackInd[1] + " (" + fallbackInd[2] + "): Pipeline EST R" + gross.toLocaleString() + " | Funnel EST R" + dAdj.toLocaleString() + " | Net EST R" + net.toLocaleString() + " | ACTUAL R0.00.";
+        });
+    }
+
+    document.getElementById("geDeployBtn").addEventListener("click", runGlobalEngine);
+    document.getElementById("geMode").addEventListener("change", runGlobalEngine);
+    document.getElementById("geContinent").addEventListener("change", runGlobalEngine);
+    document.getElementById("geIndustry").addEventListener("change", runGlobalEngine);
+    document.getElementById("geExportBtn").addEventListener("click", () => {
+      if (!latestGeCampaign) { runGlobalEngine(); return; }
+      const blob = new Blob([JSON.stringify(latestGeCampaign, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "switch-global-revenue-bots-v4.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    deployBots();
+    runGlobalEngine();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

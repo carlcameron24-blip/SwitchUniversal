@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Switch Universal Group — V48 Sovereign Platform OS</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .v48-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .p-live { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .p-mig { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+    .p-bp { background: rgba(251,191,36,0.2); color: #fcd34d; }
+    .p-nc { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 14px; }
+    .kpi { padding: 14px; border-radius: 12px; background: rgba(10,18,36,0.9); border: 1px solid rgba(56,189,248,0.25); }
+    .kpi strong { display: block; font-size: 20px; margin-top: 4px; color: #f8fafc; }
+  </style>
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring"><img src="./logo.png" alt="Switch Universal Group Logo" /></div>
+      <div>
+        <div class="brand-title">V48 SOVEREIGN PLATFORM OS</div>
+        <div class="brand-sub">18 Shared Systems • 11 Demand-Gated Products • 12 Controlled AI Teams</div>
+      </div>
+    </div>
+    <span class="badge-gold">ACTUAL R0.00</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">THE FIVE OFFICIAL O'S • TENANT &amp; ENTITY ISOLATED</p>
+      <h1>V48 Billion-Scale Sovereign Architecture Cockpit</h1>
+      <p class="lead">
+        Unified operational layer across all 9 operating entities, 4 separate storefronts, strict double-entry
+        ledger verification, zero-trust auth/rate-limiting, live CycloneDX 1.5 SBOM generation, and human-locked AI governance.
+      </p>
+      <div class="actions">
+        <a class="btn btn-cyan" href="./index.html">Switch Universal CORE</a>
+        <a class="btn btn-gold" href="./v47-sovereign.html">V47 Sovereign Shield</a>
+        <a class="btn btn-cyan" href="./lead-bots.html">9-Sector Lead Bots</a>
+        <a class="btn btn-cyan" href="./cinema-v46.html">V46 Cinema &amp; Escrow</a>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><span class="pill p-live">ACTUAL</span><strong>R0.00</strong><small>Settled Revenue</small></div>
+        <div class="kpi"><span class="pill p-mig">SHARED OS</span><strong>18</strong><small>Sovereign Systems</small></div>
+        <div class="kpi"><span class="pill p-bp">GATED</span><strong>11</strong><small>New Product Foundations</small></div>
+        <div class="kpi"><span class="pill p-live">LOCKED</span><strong>12</strong><small>Controlled AI Teams</small></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>18 Shared Sovereign Platform Systems</h2>
+        <span class="tag-cyan">MIGRATION 008 READY</span>
+      </div>
+      <div class="v48-grid" id="systemsGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>11 Demand-Gated Revenue Product Foundations</h2>
+        <span class="badge-gold">NOT PURCHASABLE UNTIL VALIDATED</span>
+      </div>
+      <div class="v48-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>12 Controlled AI Workforce Teams</h2>
+        <span class="pill p-nc">HUMAN APPROVAL LOCKED</span>
+      </div>
+      <div class="v48-grid" id="teamsGrid"></div>
+    </section>
+
+    <footer class="card" style="text-align:center;margin-top:20px;">
+      <p style="margin:0;font-size:12px;color:#94a3b8;">
+        © 2026 Switch Universal Connect Integrated (Pty) Ltd • Mount Edgecombe / uMhlanga, KwaZulu-Natal (af-south-1) • Support: +27 73 377 7093 • USSD: *120*789#<br/>
+        No autonomous financial transfers, payment releases, refunds, or privileged account changes. Live GitLab CI and live DB remain <strong>NOT_CONFIGURED</strong> in container.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const SYSTEMS = [
+      ["Universal Identity & Access OS", "Security", "LIVE_IN_REPO"],
+      ["Universal Commerce Engine", "Commercial", "LIVE_IN_REPO"],
+      ["Product & Entitlement Engine", "Commercial", "MIGRATION_READY"],
+      ["Global Partner Exchange", "Partners", "LIVE_IN_REPO"],
+      ["AI Model & Agent Orchestration OS", "AI", "LIVE_IN_REPO"],
+      ["Revenue Intelligence Engine", "Finance", "LIVE_IN_REPO"],
+      ["Double-entry Financial Ledger", "Finance", "LIVE_IN_REPO"],
+      ["Consent & Privacy Engine", "Compliance", "LIVE_IN_REPO"],
+      ["Trust & Fraud Intelligence", "Security", "BLUEPRINT"],
+      ["Customer Experience Engine", "CX", "LIVE_IN_REPO"],
+      ["Global Provisioning Orchestrator", "Telecom", "BLUEPRINT"],
+      ["Developer & API Marketplace", "Platform", "LIVE_IN_REPO"],
+      ["Enterprise Automation OS", "Automation", "LIVE_IN_REPO"],
+      ["Network Intelligence OS", "Telecom", "BLUEPRINT"],
+      ["Device & Firmware Management OS", "Security", "LIVE_IN_REPO"],
+      ["BI & Forecasting OS", "Analytics", "LIVE_IN_REPO"],
+      ["SecOps & Resilience OS", "Security", "LIVE_IN_REPO"],
+      ["Multi-country Compliance OS", "Compliance", "LIVE_IN_REPO"]
+    ];
+    const PRODUCTS = [
+      "SwitchConnect Intelligence","SwitchGPT Enterprise","SwitchMarket","SwitchCare Cloud",
+      "SwitchDeveloper","SwitchShield","Switch Universal Partner Exchange","Switch Universal Business OS",
+      "Network Intelligence as a Service","AI Automation as a Service","Enterprise CX as a Service"
+    ];
+    const TEAMS = [
+      ["Architecture","$50/mo"],["Development","$100/mo"],["Quality Assurance","$40/mo"],
+      ["Security","$60/mo"],["Infrastructure","$60/mo"],["Product Innovation","$40/mo"],
+      ["Sales","$40/mo"],["Customer Experience","$50/mo"],["Partner Operations","$35/mo"],
+      ["Finance","$25/mo"],["Compliance","$35/mo"],["Market Intelligence","$35/mo"]
+    ];
+
+    const makeCard = (title, body, pillText, pillClass) => {
+      const art = document.createElement("article");
+      art.className = "mini-card";
+      const h3 = document.createElement("h3");
+      h3.textContent = title;
+      const p = document.createElement("p");
+      p.textContent = body;
+      const pill = document.createElement("span");
+      pill.className = `pill ${pillClass}`;
+      pill.textContent = pillText;
+      art.append(h3, p, pill);
+      return art;
+    };
+
+    document.getElementById("systemsGrid").replaceChildren(...SYSTEMS.map(([n, d, s]) => {
+      const cls = s === "LIVE_IN_REPO" ? "p-live" : s === "MIGRATION_READY" ? "p-mig" : "p-bp";
+      return makeCard(n, d, s, cls);
+    }));
+    document.getElementById("productsGrid").replaceChildren(...PRODUCTS.map((n) =>
+      makeCard(n, "Foundation ready • Demand validation required", "NOT_CONFIGURED", "p-nc")
+    ));
+    document.getElementById("teamsGrid").replaceChildren(...TEAMS.map(([n, b]) =>
+      makeCard(n, `Budget cap: ${b} • Tool allowlist enforced`, "HUMAN APPROVAL REQUIRED", "p-live")
+    ));
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

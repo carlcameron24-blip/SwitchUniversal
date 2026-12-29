@@ -65,111 +65,111 @@ fun GroupAdminControlScreen(
                 name = "Switch Universal Core",
                 division = "Connectivity & Infrastructure",
                 icon = Icons.Default.Dns,
-                status = "OPERATIONAL",
+                status = "TESTED_INTERNAL",
                 metricType = "ACTUAL",
-                grossRevenueZar = 845000.0,
-                operatingProfitZar = 330000.0,
-                primaryOffering = "Autonomous AS329000 BGP Interconnect, 10G Symmetrical Fibre, LiFi & eSIM Roaming",
-                activeEntityMetric = "Verified Providers & Carriers",
-                activeEntityCount = 14,
-                governanceCompliance = "ICASA ECNS/ECS Licenced Wholesale Interconnects"
+                grossRevenueZar = 0.0,
+                operatingProfitZar = 0.0,
+                primaryOffering = "Autonomous AS329000 BGP Blueprint, Fibre, LiFi & eSIM Comparison (Pre-Launch)",
+                activeEntityMetric = "Live Verified Providers & Carriers",
+                activeEntityCount = 0,
+                governanceCompliance = "ACTUAL R0.00 Until Verified Settlement • Provider Contracts Pending"
             ),
             SubsidiaryItem(
                 code = "SWITCH_CARE_BPO",
                 name = "Switch Care Universal",
                 division = "Business Process Outsourcing (BPO)",
                 icon = Icons.Default.HeadsetMic,
-                status = "OPERATIONAL",
+                status = "TESTED_INTERNAL",
                 metricType = "ACTUAL",
-                grossRevenueZar = 356400.0,
-                operatingProfitZar = 146400.0,
-                primaryOffering = "Enterprise Client Care, 24/7 Dedicated Support Agents, SLA Breaches Protection & QA",
-                activeEntityMetric = "Active Enterprise Client Contracts",
-                activeEntityCount = 8,
-                governanceCompliance = "Human Approval Gate for MSA Contracts & POPIA Consent"
+                grossRevenueZar = 0.0,
+                operatingProfitZar = 0.0,
+                primaryOffering = "Enterprise Client Care, Ticketing & Omnichannel BPO Workflows (SIP Pending)",
+                activeEntityMetric = "Live Enterprise Client Contracts",
+                activeEntityCount = 0,
+                governanceCompliance = "Human Approval Gate for MSA Contracts & POPIA Consent • ACTUAL R0.00"
             ),
             SubsidiaryItem(
                 code = "SWITCH_GPT",
                 name = "SwitchGPT Enterprise",
                 division = "AI Gateway & Solutions",
                 icon = Icons.Default.Psychology,
-                status = "OPERATIONAL",
-                metricType = "ESTIMATE",
-                grossRevenueZar = 112500.0,
-                operatingProfitZar = 56500.0,
-                primaryOffering = "Tenant-Isolated AI Gateway, Atomic Quota Reservation & Multi-Model Inference",
-                activeEntityMetric = "Enterprise Customer AI Plans",
-                activeEntityCount = 42,
-                governanceCompliance = "Secrets Encrypted Server-Side, Zero Client Credential Exposure"
+                status = "TESTED_INTERNAL",
+                metricType = "PROJECTION",
+                grossRevenueZar = 0.0,
+                operatingProfitZar = 0.0,
+                primaryOffering = "Tenant-Isolated AI Gateway & Multi-Model Routing (GEMINI_API_KEY Unconfigured)",
+                activeEntityMetric = "Active Paid Enterprise AI Plans",
+                activeEntityCount = 0,
+                governanceCompliance = "Secrets Server-Side Only • Local Weights WEIGHTS_NOT_BUNDLED"
             ),
             SubsidiaryItem(
                 code = "SWITCH_LIST",
                 name = "SwitchList Universal",
                 division = "Marketplace & Logistics",
                 icon = Icons.Default.Storefront,
-                status = "OPERATIONAL",
-                metricType = "ESTIMATE",
-                grossRevenueZar = 68900.0,
-                operatingProfitZar = 38400.0,
-                primaryOffering = "Hardware, SFP+ Optics & Micro-Solar Order-Intents with Direct Seller Settlement",
-                activeEntityMetric = "KYB-Verified Merchants",
-                activeEntityCount = 19,
-                governanceCompliance = "Strictly Non-Custodial (No Unlicensed Escrow or Funds Custody)"
+                status = "TESTED_INTERNAL",
+                metricType = "PROJECTION",
+                grossRevenueZar = 0.0,
+                operatingProfitZar = 0.0,
+                primaryOffering = "Hardware, SFP+ Optics & Micro-Solar Order-Intents (Payment Rail Pending)",
+                activeEntityMetric = "KYB-Verified Live Merchants",
+                activeEntityCount = 0,
+                governanceCompliance = "Strictly Non-Custodial • DRY_RUN_ONLY Default • ACTUAL R0.00"
             ),
             SubsidiaryItem(
                 code = "SWITCH_WEALTH",
                 name = "SwitchWealth Universal",
                 division = "Authorized Financial Discovery",
                 icon = Icons.Default.AccountBalance,
-                status = "OPERATIONAL",
-                metricType = "ESTIMATE",
-                grossRevenueZar = 45000.0,
-                operatingProfitZar = 28000.0,
-                primaryOffering = "Financial Product Discovery & Consent-Based Qualified Customer Referrals",
-                activeEntityMetric = "Authorized Financial Partner Firms",
-                activeEntityCount = 6,
-                governanceCompliance = "Non-Custodial Referrals Only (No Deposit Taking or Unlicensed Advice)"
+                status = "DEVELOPMENT",
+                metricType = "PROJECTION",
+                grossRevenueZar = 0.0,
+                operatingProfitZar = 0.0,
+                primaryOffering = "Financial Education & Consent-Based Referral Directory (No Advice)",
+                activeEntityMetric = "Signed Authorized FSP Partners",
+                activeEntityCount = 0,
+                governanceCompliance = "Non-Custodial Referrals Only • Legal Review & FSP Agreements Pending"
             ),
             SubsidiaryItem(
                 code = "SWITCH_VOYAGE_INSURE",
                 name = "SwitchVoyage & Insure",
                 division = "Travel & Insurance Referrals",
                 icon = Icons.Default.FlightTakeoff,
-                status = "OPERATIONAL",
-                metricType = "ESTIMATE",
-                grossRevenueZar = 38200.0,
-                operatingProfitZar = 24500.0,
-                primaryOffering = "Worldwide 195-Country Roaming Passports & Authorized Insurance Capability Checks",
-                activeEntityMetric = "Travel & Insurance Partners",
-                activeEntityCount = 11,
-                governanceCompliance = "Affirmative Consent Tracking & Verified Broker Referrals"
+                status = "DEVELOPMENT",
+                metricType = "PROJECTION",
+                grossRevenueZar = 0.0,
+                operatingProfitZar = 0.0,
+                primaryOffering = "195-Country Roadmap Roaming & Authorised Broker Enquiry Directory",
+                activeEntityMetric = "Signed Travel & Insurance Partners",
+                activeEntityCount = 0,
+                governanceCompliance = "Affirmative Consent Tracking • GDS & Broker APIs Pending"
             ),
             SubsidiaryItem(
                 code = "SWITCH_RESEARCH",
                 name = "Switch Research Universal",
                 division = "R&D Lab & Prototypes",
                 icon = Icons.Default.Science,
-                status = "OPERATIONAL",
+                status = "TESTED_INTERNAL",
                 metricType = "PROJECTION",
-                grossRevenueZar = 180000.0,
-                operatingProfitZar = 60000.0,
-                primaryOffering = "Free-Space Optical LiFi Mesh Protocols, Quantum Networking & Prototype Specs",
-                activeEntityMetric = "R&D Project Workspaces",
-                activeEntityCount = 4,
-                governanceCompliance = "Confidential Proprietary IP Register & Lab Bench Testbeds"
+                grossRevenueZar = 0.0,
+                operatingProfitZar = 0.0,
+                primaryOffering = "Optical LiFi Concepts, Edge AI Benchmarks & Internal Prototype Specs",
+                activeEntityMetric = "R&D Concept Tracks",
+                activeEntityCount = 0,
+                governanceCompliance = "IP Classification Enforced • Not Certified Commercial Hardware"
             ),
             SubsidiaryItem(
                 code = "AETHER_NET_SUPER",
                 name = "AETHER-NeT SUPER (v8)",
                 division = "Global VNO & Autopilot Net P&L Engine",
                 icon = Icons.Default.Public,
-                status = "ADAPTER_READY",
+                status = "TESTED_INTERNAL",
                 metricType = "PROJECTION",
                 grossRevenueZar = 0.0,
                 operatingProfitZar = 0.0,
-                primaryOffering = "18 Autopilot Streams, 9 Playbooks, Demand/CAC/LTV & Regulatory P&L, 12m Forecasts & 15 AI Specialists",
-                activeEntityMetric = "Streams, Playbooks & AI Team",
-                activeEntityCount = 42,
+                primaryOffering = "18 Planned Streams, 9 Playbooks & P&L Modelling (Live Telemetry Pending)",
+                activeEntityMetric = "Live Carrier Interconnects",
+                activeEntityCount = 0,
                 governanceCompliance = "Non-Custodial Utility Routing • ACTUAL R0.00 Until Live Webhooks Clear"
             ),
             SubsidiaryItem(
@@ -177,14 +177,14 @@ fun GroupAdminControlScreen(
                 name = "Illuminated-Connect (v6.0)",
                 division = "Core Sovereign AI-BPO, Wholesale & Omni-Medium Connectivity",
                 icon = Icons.Default.LightMode,
-                status = "OPERATIONAL",
+                status = "CONCEPTUAL",
                 metricType = "PROJECTION",
                 grossRevenueZar = 0.0,
                 operatingProfitZar = 0.0,
-                primaryOffering = "Zero-R0 Paid Model • 17 SKUs • 60 AI Specialists • 12 OS Engines • 10-Jurisdiction Compliance & HTTP 402 Escrow",
-                activeEntityMetric = "SKUs, Bots & Policy Zones",
-                activeEntityCount = 87,
-                governanceCompliance = "POPIA Sec 69 / GDPR / EU AI Act Targets • ACTUAL R0.00 Until Deposits Clear"
+                primaryOffering = "Separate Storefront Blueprint • ODM & Type-Approval Certification Pending",
+                activeEntityMetric = "Certified Live Deployments",
+                activeEntityCount = 0,
+                governanceCompliance = "Separate Phase 1 Storefront • ACTUAL R0.00 Until Deposits Clear"
             )
         )
     }
@@ -193,6 +193,9 @@ fun GroupAdminControlScreen(
     var actionBannerMessage by remember { mutableStateOf<String?>(null) }
     var showBrandFilm by remember { mutableStateOf(false) }
     var showIlluminatedConnect by remember { mutableStateOf(false) }
+    var showV47Shield by remember { mutableStateOf(false) }
+    var showPof1Funding by remember { mutableStateOf(false) }
+    var showV70SuperMax by remember { mutableStateOf(false) }
 
     if (showBrandFilm) {
         BrandFilmScreen(
@@ -205,6 +208,30 @@ fun GroupAdminControlScreen(
     if (showIlluminatedConnect) {
         IlluminatedConnectScreen(
             onBack = { showIlluminatedConnect = false },
+            modifier = modifier
+        )
+        return
+    }
+
+    if (showV47Shield) {
+        V47SovereignShieldScreen(
+            onBack = { showV47Shield = false },
+            modifier = modifier
+        )
+        return
+    }
+
+    if (showPof1Funding) {
+        Pof1AndFundingScreen(
+            onBack = { showPof1Funding = false },
+            modifier = modifier
+        )
+        return
+    }
+
+    if (showV70SuperMax) {
+        V70SuperMaximumScreen(
+            onBack = { showV70SuperMax = false },
             modifier = modifier
         )
         return
@@ -352,8 +379,50 @@ fun GroupAdminControlScreen(
                         Icon(Icons.Default.PlayCircle, contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Watch Whole-Group Brand Film (1:45 • HD MP4)",
+                            text = "Watch Whole-Group Brand Film (2:14 • Vivid HD)",
                             fontWeight = FontWeight.Black,
+                            fontSize = 12.sp
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    OutlinedButton(
+                        onClick = { showV47Shield = true },
+                        border = BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.75f)),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = ElectricCyan),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("launch_v47_shield_btn")
+                    ) {
+                        Icon(Icons.Default.Shield, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "V47 Sovereign Shield, Firmware & Savings Console",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    OutlinedButton(
+                        onClick = { showPof1Funding = true },
+                        border = BorderStroke(1.dp, QuantumGold.copy(alpha = 0.85f)),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = QuantumGold),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("launch_pof1_funding_btn")
+                    ) {
+                        Icon(Icons.Default.Router, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "POF-1 Omni-Fabric v2.0 & R2.5M Funding Centre",
+                            fontWeight = FontWeight.Bold,
                             fontSize = 12.sp
                         )
                     }
@@ -376,6 +445,27 @@ fun GroupAdminControlScreen(
                             text = "Illuminated-Connect Blueprint (60 Bots • 12 Engines)",
                             fontWeight = FontWeight.Bold,
                             fontSize = 11.sp
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    OutlinedButton(
+                        onClick = { showV70SuperMax = true },
+                        border = BorderStroke(1.dp, QuantumGold.copy(alpha = 0.85f)),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = QuantumGold),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("launch_v70_super_max_btn")
+                    ) {
+                        Icon(Icons.Default.Memory, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "V70 Super-Maximum (FW • SW • 1G–400G HW)",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp
                         )
                     }
 

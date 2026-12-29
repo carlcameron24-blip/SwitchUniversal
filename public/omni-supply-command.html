@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Switch Universal V60 — Omni-Supply, 115-Bot Swarm &amp; 1G–100G Command</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring"><img src="./logo.png" alt="Switch Universal Group Official Logo" /></div>
+      <div>
+        <div class="brand-title">OMNI-SUPPLY &amp; 115-BOT COMMAND (V60 MASTER)</div>
+        <div class="brand-sub">CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES. &bull; Dual-Track Governance &amp; 1G–100G Blueprints</div>
+      </div>
+    </div>
+    <a class="badge-gold" href="./index.html" style="text-decoration:none;">&larr; CORE HUB</a>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">V60 MASTER &bull; ACTUAL R0.00 BASELINE &bull; R2,500,000 TARGET_NOT_SECURED</p>
+      <h1>6 V55 Capability Programs, 115-Bot Swarm &amp; Dual-Track Settlement</h1>
+      <p class="lead">
+        Independent V60 operations console unifying <strong>6 V55 capability programs</strong>, <strong>115 autonomous super-bots</strong>
+        (<code>SBOT-01..50</code>, <code>FBOT-51..75</code>, <code>RBOT-76..100</code>, <code>CBOT-101..115</code>),
+        <strong>POF-1 v3.0 1G–100G optical blueprints</strong>, and the <strong>Dual-Track Settlement Gate</strong>
+        (Founder out-of-pocket Capex = <strong>R0.00</strong>).
+      </p>
+      <div class="actions">
+        <a class="btn btn-gold" href="./revenue-streams-36.html">36 Revenue Streams (STR-01..36)</a>
+        <a class="btn btn-cyan" href="./pof1-fabric.html">POF-1 Omni-Fabric</a>
+        <a class="btn btn-cyan" href="./bots-command.html">50-Bot CRM Command</a>
+        <a class="btn btn-cyan" href="./videos.html">Cinema Studio</a>
+      </div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>Dual-Track Settlement Evaluator (V59 / V60)</h2>
+        <span class="tag-green">FOUNDER CAPEX R0.00</span>
+      </div>
+      <div class="grid-4" style="margin-bottom:12px;">
+        <label class="mini-card"><h3>Track</h3>
+          <select id="dtTrack" style="min-height:42px;background:#050a18;color:#f8fafc;border:1px solid #1c2c58;border-radius:8px;padding:0 8px;">
+            <option value="PRE_CLEARED_HTTP_402_ESCROW">Track A — PRE_CLEARED_HTTP_402_ESCROW</option>
+            <option value="PROMO_DEFERRED_6M_FREE_SUBSCRIPTION">Track B — 6M Free Fibre Promo (R499 M7+)</option>
+            <option value="RECURRING_MONTHLY_EMANDATE_OR_CARD">Track B — Recurring e-Mandate / Card / USSD</option>
+            <option value="APPROVED_ENTERPRISE_NET30_INVOICE">Track B — Approved Enterprise Net-30</option>
+          </select>
+        </label>
+        <label class="mini-card"><h3>Amount (ZAR)</h3><input id="dtAmount" type="number" min="0" value="14999" style="min-height:42px;background:#050a18;color:#f8fafc;border:1px solid #1c2c58;border-radius:8px;padding:0 10px;" /></label>
+        <label class="mini-card"><h3>Cleared Deposit / Mandate</h3>
+          <select id="dtCleared" style="min-height:42px;background:#050a18;color:#f8fafc;border:1px solid #1c2c58;border-radius:8px;padding:0 8px;">
+            <option value="0">Not cleared / No mandate</option>
+            <option value="1">Cleared deposit / Verified mandate</option>
+          </select>
+        </label>
+        <label class="mini-card"><h3>Net-30 Approval Token</h3><input id="dtToken" placeholder="min 8 chars" style="min-height:42px;background:#050a18;color:#f8fafc;border:1px solid #1c2c58;border-radius:8px;padding:0 10px;" /></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-gold" id="evalTrackBtn">Evaluate Settlement Gate</button>
+      </div>
+      <pre id="dtOutput" class="mono" style="margin-top:12px;background:#050a18;border:1px solid #1c2c58;border-radius:10px;padding:12px;overflow:auto;font-size:12px;">Select a track and click Evaluate Settlement Gate.</pre>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Six V55 Capability Programs</h2>
+        <span class="badge-gold">BLUEPRINT / CONCEPTUAL R&amp;D</span>
+      </div>
+      <div class="grid-3" id="programGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>POF-1 v3.0 Optical Speed Blueprints (1 Gbps – 100 Gbps)</h2>
+        <span class="tag-cyan">typeApprovalRequired = true</span>
+      </div>
+      <div class="grid-2" id="opticalGrid"></div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>115 Autonomous Super-Bot Swarm Directory</h2>
+        <span class="tag-green">PENDING_CONSENT ONLY</span>
+      </div>
+      <div class="actions" style="margin-bottom:12px;">
+        <button type="button" class="btn btn-gold" data-swarm="ALL">All 115 Bots</button>
+        <button type="button" class="btn btn-cyan" data-swarm="SBOT">SBOT (50)</button>
+        <button type="button" class="btn btn-cyan" data-swarm="FBOT">FBOT (25)</button>
+        <button type="button" class="btn btn-cyan" data-swarm="RBOT">RBOT (25)</button>
+        <button type="button" class="btn btn-cyan" data-swarm="CBOT">CBOT (15)</button>
+      </div>
+      <p class="lead" style="font-size:12px;margin-bottom:10px;" id="swarmSummary">FBOT target capacity: 7,500 blueprint slots (NOT live scraped leads). Zero personal PII scraped.</p>
+      <div class="grid-4" id="swarmGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="legal">BLUEPRINT / CONCEPTUAL R&amp;D — Live settled baseline revenue is ACTUAL R0.00; Funding is R2,500,000 TARGET_NOT_SECURED. HQ: Mount Edgecombe / uMhlanga, KZN, South Africa (af-south-1) &bull; Support: +27 73 377 7093 &bull; USSD: *120*789#.</p>
+    <p class="copyright">&copy; 2026 Switch Universal Connect Integrated (Pty) Ltd</p>
+  </footer>
+
+  <script>
+    (() => {
+      const PROGRAMS = [
+        { id: 'PROG-ACADEMY-CERT', title: 'Switch Academy & Field Certification', entity: 'SwitchCare BPO', status: 'BLUEPRINT', desc: 'Solar-installer, fibre-splicing & AI-BPO certification pathways.' },
+        { id: 'PROG-DEV-API-EXCHANGE', title: 'Developer API & Open Telecom Exchange', entity: 'SwitchGPT & Matrix GPT™', status: 'BLUEPRINT', desc: 'Metered OpenAPI/Fastify gateway for coverage & LPA hooks.' },
+        { id: 'PROG-ENERGY-SOLAR-GRID', title: 'Micro-Solar & Resilience Node Grid', entity: 'Illuminated-Connect v6.0', status: 'CONCEPTUAL_RD', desc: 'Client-funded solar + LiFePO4 backup edge blueprints.' },
+        { id: 'PROG-PUBLIC-CLINIC-SCHOOL', title: 'Public Clinics & Schools Connectivity', entity: 'Switch Universal CORE', status: 'BLUEPRINT', desc: 'Grant/DFI-aligned institutional connectivity blueprints.' },
+        { id: 'PROG-GLOBAL-FRANCHISE-7030', title: 'Global 70/30 Reseller & Franchise', entity: 'AETHER-NeT SUPER v8', status: 'ESTIMATE', desc: 'Partner distribution framework (contract sign-off gated).' },
+        { id: 'PROG-PQC-COMPLIANCE-SHIELD', title: 'Post-Quantum & 10-Jurisdiction Shield', entity: 'Switch Research', status: 'CONCEPTUAL_RD', desc: 'SHA3-512/ML-KEM readiness & POPIA/GDPR/EU AI Act gating.' }
+      ];
+      const OPTICAL = [
+        { sku: 'POF1-1G-HOME-MDU', speed: '1 Gbps', dep: 'R2,999', mo: 'R499/mo', stack: 'OpenWrt MPTCP + CAKE QoS + 250ms RF daemon + 0ms XOR FEC', maturity: 'BLUEPRINT' },
+        { sku: 'POF1-10G-XGSPON-E-BAND', speed: '10 Gbps', dep: 'R14,999', mo: 'R4,999/mo', stack: 'XGS-PON + 60/80 GHz E-Band + C/eBPF packet steerer', maturity: 'CONCEPTUAL_RD' },
+        { sku: 'POF1-25G-METRO-AGGREGATOR', speed: '25 Gbps', dep: 'R34,999', mo: 'R14,999/mo', stack: 'SFP28 dual-ring + Linux XDP zero-copy steerer + MPTCP', maturity: 'CONCEPTUAL_RD' },
+        { sku: 'POF1-100G-QSFP28-DWDM-CORE', speed: '100 Gbps', dep: 'R125,000', mo: 'R69,999/mo', stack: 'QSFP28 DWDM + Linux XDP zero-copy + C/eBPF + 0ms XOR FEC', maturity: 'CONCEPTUAL_RD' }
+      ];
+      const BOTS = [];
+      for (let i = 1; i <= 50; i++) BOTS.push({ id: 'SBOT-' + String(i).padStart(2, '0'), swarm: 'SBOT', role: '5-Sector Commercial/Gov/Industrial/Enterprise/Residential' });
+      for (let i = 51; i <= 75; i++) BOTS.push({ id: 'FBOT-' + i, swarm: 'FBOT', role: 'Funders/Grants/DFI Research (300 target slots)' });
+      for (let i = 76; i <= 100; i++) BOTS.push({ id: 'RBOT-' + i, swarm: 'RBOT', role: '36 Automated Revenue Streams (STR-01..36)' });
+      for (let i = 101; i <= 115; i++) BOTS.push({ id: 'CBOT-' + i, swarm: 'CBOT', role: '1G–100G Connectivity Discovery' });
+
+      const progGrid = document.getElementById('programGrid');
+      PROGRAMS.forEach((p) => {
+        const card = document.createElement('article'); card.className = 'mini-card';
+        const h3 = document.createElement('h3'); h3.textContent = p.title;
+        const meta = document.createElement('p'); meta.className = 'mono'; meta.textContent = p.id + ' • ' + p.status;
+        const desc = document.createElement('p'); desc.textContent = p.entity + ' — ' + p.desc;
+        card.append(h3, meta, desc);
+        progGrid.appendChild(card);
+      });
+
+      const optGrid = document.getElementById('opticalGrid');
+      OPTICAL.forEach((t) => {
+        const card = document.createElement('article'); card.className = 'mini-card gold';
+        const h3 = document.createElement('h3'); h3.textContent = t.sku + ' (' + t.speed + ')';
+        const meta = document.createElement('p'); meta.className = 'mono'; meta.textContent = t.maturity + ' • Target ' + t.mo + ' • ODM dep ' + t.dep + ' (Track A 402)';
+        const desc = document.createElement('p'); desc.textContent = t.stack + ' • preLicensedClaim=false';
+        card.append(h3, meta, desc);
+        optGrid.appendChild(card);
+      });
+
+      let activeSwarm = 'ALL';
+      const swarmGrid = document.getElementById('swarmGrid');
+      const swarmSummary = document.getElementById('swarmSummary');
+      function renderBots() {
+        swarmGrid.textContent = '';
+        const list = activeSwarm === 'ALL' ? BOTS : BOTS.filter((b) => b.swarm === activeSwarm);
+        swarmSummary.textContent = 'Showing ' + list.length + ' of 115 bots • All PENDING_CONSENT • FBOT target capacity: 7,500 blueprint slots (NOT live scraped leads).';
+        list.slice(0, 24).forEach((b) => {
+          const card = document.createElement('article'); card.className = 'mini-card';
+          const h3 = document.createElement('h3'); h3.textContent = b.id + ' (' + b.swarm + ')';
+          const p = document.createElement('p'); p.textContent = b.role + ' • PENDING_CONSENT';
+          card.append(h3, p);
+          swarmGrid.appendChild(card);
+        });
+      }
+      document.querySelectorAll('[data-swarm]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSwarm = btn.getAttribute('data-swarm') || 'ALL';
+          document.querySelectorAll('[data-swarm]').forEach((b) => { b.className = b === btn ? 'btn btn-gold' : 'btn btn-cyan'; });
+          renderBots();
+        });
+      });
+      renderBots();
+
+      document.getElementById('evalTrackBtn').addEventListener('click', () => {
+        const track = document.getElementById('dtTrack').value;
+        const amount = Math.max(0, Number(document.getElementById('dtAmount').value || 0));
+        const okFlag = document.getElementById('dtCleared').value === '1';
+        const token = (document.getElementById('dtToken').value || '').trim();
+        let res;
+        if (track === 'PRE_CLEARED_HTTP_402_ESCROW') {
+          res = { trackGroup: 'TRACK_A', httpStatus: okFlag && amount > 0 ? 200 : 402, gateState: okFlag && amount > 0 ? 'CLEARED_FOR_DISPATCH' : 'ESCROW_HOLD', founderOutOfPocketCapexZar: 0 };
+        } else if (track === 'PROMO_DEFERRED_6M_FREE_SUBSCRIPTION') {
+          res = { trackGroup: 'TRACK_B', httpStatus: okFlag ? 200 : 402, gateState: okFlag ? 'PROMO_MANDATE_ACTIVE' : 'MANDATE_REQUIRED', promoMonthsFree: 6, postPromoMonthlyZar: 499 };
+        } else if (track === 'RECURRING_MONTHLY_EMANDATE_OR_CARD') {
+          res = { trackGroup: 'TRACK_B', httpStatus: okFlag ? 200 : 402, gateState: okFlag ? 'RECURRING_ACTIVE' : 'PAYMENT_METHOD_REQUIRED', monthlyZar: amount };
+        } else {
+          const ok = token.length >= 8;
+          res = { trackGroup: 'TRACK_B', httpStatus: ok ? 200 : 403, gateState: ok ? 'NET30_APPROVED' : 'HOLD_APPROVAL_REQUIRED', invoiceAmountZar: amount };
+        }
+        document.getElementById('dtOutput').textContent = JSON.stringify({ copyright: '© 2026 Switch Universal Connect Integrated (Pty) Ltd', track, settledRevenueBaseline: 'ACTUAL R0.00', ...res }, null, 2);
+      });
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

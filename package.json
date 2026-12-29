@@ -3,10 +3,24 @@
     "@fastify/cors": "^11.4.3",
     "@fastify/sensible": "^6.0.8",
     "dotenv": "^18.0.10",
-    "fastify": "^5.12.8"
+    "fastify": "^5.12.8",
+    "msedge-tts": "^2.1.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
-  }
+  },
+  "name": "applet",
+  "version": "1.0.0",
+  "description": "**Version 1.1.0 — Live Integration & Multi-Company Commercial Deployment**   **Company:** Switch Universal Connect Integrated (Pty) Ltd   **Public Brand:** Switch Universal Group   **Copyright:** © 2026 Switch Universal Connect Integrated (Pty) Ltd   **Headquarters:** Mount Edgecombe / uMhlanga, KwaZulu-Natal, South Africa (`af-south-1`)   **Deployment Region:** AWS Africa (Cape Town) `af-south-1`",
+  "main": "firestore.test.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

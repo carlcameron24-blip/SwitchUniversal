@@ -1,21 +1,59 @@
+# Android & Gradle build outputs
 *.iml
-.gradle
-.kotlin
+.gradle/
+.kotlin/
 /local.properties
+local.properties
+.idea/
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
-.DS_Store
 /build
+**/build/
+.build-outputs/
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+*.apk
+*.aab
+*.ap_
+
+# Node.js / TypeScript backend build & dependencies
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+coverage/
+.wrangler/
+.dev.vars
+
+# AI Studio internal metadata & artifacts
+.aistudio/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Environment & signing secrets (keep templates committed)
 .env
+.env.*
+!.env.example
+!server/.env.example
 debug.keystore
+*.jks
+*.p12
+*.pfx
+
+# Logs
+*.log
 *-debug.log
 firestore-debug.log
 firebase-debug.log
+

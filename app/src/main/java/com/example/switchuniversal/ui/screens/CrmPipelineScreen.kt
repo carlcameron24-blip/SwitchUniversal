@@ -1,13 +1,20 @@
 package com.example.switchuniversal.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -28,6 +35,7 @@ import androidx.compose.ui.window.Dialog
 import com.example.switchuniversal.data.model.CrmPipelineStage
 import com.example.switchuniversal.data.model.CustomerEnquiry
 import com.example.switchuniversal.data.repository.LeadBotEngine
+import com.example.switchuniversal.data.repository.Phase2Repository
 import com.example.switchuniversal.ui.components.GovernanceFooterNotice
 import com.example.ui.theme.*
 
@@ -39,6 +47,9 @@ fun CrmPipelineScreen(
     onUpdateStage: (String, CrmPipelineStage) -> Unit,
     onDeleteEnquiry: (String) -> Unit,
     onExportCsv: (List<CustomerEnquiry>) -> String,
+    onSyncAllLeads: ((Int) -> Unit) -> Unit = {},
+    onImportBulkText: (String, Boolean, (Triple<Int, Int, Int>) -> Unit) -> Unit = { _, _, cb -> cb(Triple(0, 0, 0)) },
+    onUpdateEnquiryContact: (CustomerEnquiry, String, String, String, (CustomerEnquiry) -> Unit) -> Unit = { e, _, _, _, cb -> cb(e) },
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -47,6 +58,30 @@ fun CrmPipelineScreen(
     var isAddEnquiryOpen by remember { mutableStateOf(false) }
     var isLeadBotsOpen by remember { mutableStateOf(false) }
     var selectedEnquiryDetail by remember { mutableStateOf<CustomerEnquiry?>(null) }
+
+    val bulkFilePicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        runCatching {
+            val mime = context.contentResolver.getType(uri).orEmpty().lowercase()
+            val isJson = mime.contains("json") || uri.toString().lowercase().endsWith(".json")
+            val text = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }.orEmpty()
+            if (text.isBlank()) {
+                Toast.makeText(context, "Selected file is empty.", Toast.LENGTH_SHORT).show()
+            } else {
+                onImportBulkText(text, isJson) { (imported, dupes, invalid) ->
+                    Toast.makeText(
+                        context,
+                        "Imported $imported • Dupes: $dupes • Non-HTTPS skipped: $invalid",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }.onFailure { err ->
+            Toast.makeText(context, "Import failed: ${err.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
 
     val filteredEnquiries = remember(enquiries, searchQuery, selectedStageFilter) {
         enquiries.filter { e ->
@@ -83,56 +118,96 @@ fun CrmPipelineScreen(
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        Box(
+                            modifier = Modifier
+                                .size(10.dp)
+                                .clip(CircleShape)
+                                .background(ElectricCyan)
+                        )
+                        Text(
+                            text = "Customer CRM & Lead Pipeline",
+                            color = NeutralTextWhite,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        // Sync All Curated Leads Button
+                        Button(
+                            onClick = {
+                                onSyncAllLeads { added ->
+                                    val msg = if (added > 0) {
+                                        "Synced $added new curated leads to CRM (PENDING_CONSENT)"
+                                    } else {
+                                        "All ${enquiries.size} curated & customer leads are already in CRM"
+                                    }
+                                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                }
+                            },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = QuantumGold, contentColor = Color.Black),
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("crm_sync_all_leads_button")
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(10.dp)
-                                    .clip(CircleShape)
-                                    .background(ElectricCyan)
-                            )
-                            Text(
-                                text = "Customer CRM & Lead Pipeline",
-                                color = NeutralTextWhite,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 16.sp
-                            )
+                            Icon(Icons.Default.Sync, contentDescription = "Sync all curated leads to CRM", tint = Color.Black, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("Sync All", fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
 
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            // Worldwide Lead Bots Button
-                            Button(
-                                onClick = { isLeadBotsOpen = true },
-                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = Color.Black),
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("crm_lead_bots_button")
-                            ) {
-                                Icon(Icons.Default.SmartToy, contentDescription = "Launch Worldwide Lead Bots", tint = Color.Black, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(4.dp))
-                                Text("Lead Bots", fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                            }
+                        // Import CSV / JSON (up to 10,000 real leads)
+                        Button(
+                            onClick = {
+                                bulkFilePicker.launch(arrayOf("text/csv", "text/comma-separated-values", "application/json", "text/plain"))
+                            },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = PhotonicsGreen, contentColor = Color.Black),
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("crm_import_bulk_button")
+                        ) {
+                            Icon(Icons.Default.UploadFile, contentDescription = "Import CSV or JSON leads", tint = Color.Black, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("Import CSV", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
 
-                            // Export CSV Button
-                            OutlinedButton(
-                                onClick = {
-                                    onExportCsv(filteredEnquiries)
-                                    Toast.makeText(context, "Exported ${filteredEnquiries.size} leads to CSV (Ready for download)", Toast.LENGTH_SHORT).show()
-                                },
-                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("crm_export_csv_button")
-                            ) {
-                                Icon(Icons.Default.FileDownload, contentDescription = "Export CSV", tint = ElectricCyan, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(4.dp))
-                                Text("CSV", fontSize = 10.sp, color = ElectricCyan)
-                            }
+                        // Worldwide Lead Bots Button
+                        Button(
+                            onClick = { isLeadBotsOpen = true },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = ElectricCyan, contentColor = Color.Black),
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("crm_lead_bots_button")
+                        ) {
+                            Icon(Icons.Default.SmartToy, contentDescription = "Launch Worldwide Lead Bots", tint = Color.Black, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("Lead Bots", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+
+                        // Export CSV Button
+                        OutlinedButton(
+                            onClick = {
+                                onExportCsv(filteredEnquiries)
+                                Toast.makeText(context, "Exported ${filteredEnquiries.size} leads to CSV (Ready for download)", Toast.LENGTH_SHORT).show()
+                            },
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("crm_export_csv_button")
+                        ) {
+                            Icon(Icons.Default.FileDownload, contentDescription = "Export CSV", tint = ElectricCyan, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("CSV", fontSize = 10.sp, color = ElectricCyan)
                         }
                     }
 
@@ -214,6 +289,35 @@ fun CrmPipelineScreen(
                 .padding(innerPadding),
             contentPadding = PaddingValues(bottom = 90.dp)
         ) {
+            item {
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .testTag("crm_capacity_notice_banner"),
+                    color = QuantumNavySurface,
+                    shape = RoundedCornerShape(10.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, QuantumGold.copy(alpha = 0.45f))
+                ) {
+                    Column(
+                        modifier = Modifier.padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        Text(
+                            text = "Live CRM: ${enquiries.size} • Blueprint target capacity: 3,000 Commercial + 6,000 Funder/Partner = 9,000 slots (NOT live scraped leads).",
+                            color = QuantumGold,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = "All curated websites are shown below. Tap any card to add verified public email/phone or import CSV/JSON.",
+                            color = NeutralTextMuted,
+                            fontSize = 10.sp
+                        )
+                    }
+                }
+            }
+
             if (filteredEnquiries.isEmpty()) {
                 item {
                     Box(
@@ -252,6 +356,12 @@ fun CrmPipelineScreen(
             onUpdateStage = { st ->
                 onUpdateStage(enquiry.id, st)
                 selectedEnquiryDetail = null
+            },
+            onSaveContact = { website, email, phone, onResult ->
+                onUpdateEnquiryContact(enquiry, website, email, phone) { updated ->
+                    selectedEnquiryDetail = updated
+                    onResult(updated)
+                }
             }
         )
     }
@@ -334,9 +444,24 @@ private fun CustomerEnquiryCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    val portalUrl = remember(enquiry.notes) { Phase2Repository.extractPortalUrl(enquiry.notes) }
                     Text(enquiry.customerName, color = NeutralTextWhite, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                    Text("${enquiry.phone} • ${enquiry.email}", color = NeutralTextMuted, fontSize = 11.sp)
+                    if (!portalUrl.isNullOrBlank()) {
+                        Text("Website: $portalUrl", color = ElectricCyan, fontSize = 10.sp, maxLines = 1)
+                    }
+                    Text(
+                        text = "Email: ${enquiry.email.ifBlank { "Not yet verified — tap to enrich" }}",
+                        color = if (enquiry.email.isNotBlank()) PhotonicsGreen else NeutralTextMuted,
+                        fontSize = 10.sp,
+                        maxLines = 1
+                    )
+                    Text(
+                        text = "Phone: ${enquiry.phone.ifBlank { "Not yet verified — tap to enrich" }}",
+                        color = if (enquiry.phone.isNotBlank()) PhotonicsGreen else NeutralTextMuted,
+                        fontSize = 10.sp,
+                        maxLines = 1
+                    )
                 }
 
                 // Pipeline Stage Badge
@@ -414,8 +539,16 @@ private fun CustomerEnquiryCard(
 private fun EnquiryDetailDialog(
     enquiry: CustomerEnquiry,
     onDismiss: () -> Unit,
-    onUpdateStage: (CrmPipelineStage) -> Unit
+    onUpdateStage: (CrmPipelineStage) -> Unit,
+    onSaveContact: (String, String, String, (CustomerEnquiry) -> Unit) -> Unit
 ) {
+    val context = LocalContext.current
+    val initialPortal = remember(enquiry.id, enquiry.notes) { Phase2Repository.extractPortalUrl(enquiry.notes).orEmpty() }
+    var websiteInput by remember(enquiry.id, enquiry.notes) { mutableStateOf(initialPortal) }
+    var emailInput by remember(enquiry.id, enquiry.email) { mutableStateOf(enquiry.email) }
+    var phoneInput by remember(enquiry.id, enquiry.phone) { mutableStateOf(enquiry.phone) }
+    var validationError by remember(enquiry.id) { mutableStateOf<String?>(null) }
+
     Dialog(onDismissRequest = onDismiss) {
         Card(
             modifier = Modifier.fillMaxWidth().padding(8.dp).testTag("enquiry_detail_dialog"),
@@ -423,32 +556,111 @@ private fun EnquiryDetailDialog(
             colors = CardDefaults.cardColors(containerColor = QuantumNavySurface),
             border = androidx.compose.foundation.BorderStroke(1.dp, ElectricCyan)
         ) {
-            Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier
+                    .padding(18.dp)
+                    .heightIn(max = 620.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(enquiry.customerName, color = NeutralTextWhite, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    Text(enquiry.customerName, color = NeutralTextWhite, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.weight(1f))
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Default.Close, contentDescription = "Close", tint = NeutralTextMuted)
                     }
                 }
 
-                Text("Email: ${enquiry.email}", color = NeutralTextWhite, fontSize = 12.sp)
-                Text("Phone: ${enquiry.phone}", color = NeutralTextWhite, fontSize = 12.sp)
                 Text("Location: Postcode ${enquiry.postcode}, ${enquiry.country}", color = NeutralTextSubtle, fontSize = 11.sp)
                 Text("Current Provider: ${enquiry.currentProvider}", color = NeutralTextSubtle, fontSize = 11.sp)
-                Text("Notes: ${enquiry.notes}", color = QuantumGold, fontSize = 11.sp)
-                Text("Follow-up: ${enquiry.followUpDate}", color = ElectricCyan, fontSize = 11.sp)
-                Text("Consent Timestamp: ${enquiry.consentTimestamp}", color = PhotonicsGreen, fontSize = 10.sp)
+                Text("Follow-up: ${enquiry.followUpDate} • Consent: ${enquiry.consentTimestamp}", color = PhotonicsGreen, fontSize = 10.sp)
 
+                if (initialPortal.isNotBlank()) {
+                    OutlinedButton(
+                        onClick = {
+                            runCatching {
+                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(initialPortal)))
+                            }.onFailure {
+                                Toast.makeText(context, "Unable to open portal URL.", Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag("crm_open_portal_button")
+                    ) {
+                        Icon(Icons.Default.OpenInNew, contentDescription = "Open official portal", tint = ElectricCyan, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Open Official Portal", color = ElectricCyan, fontSize = 12.sp)
+                    }
+                }
+
+                HorizontalDivider(color = QuantumNavyBorder, thickness = 0.5.dp)
+                Text("Verified Public Contact Enrichment", color = QuantumGold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+
+                OutlinedTextField(
+                    value = websiteInput,
+                    onValueChange = { websiteInput = it; validationError = null },
+                    label = { Text("Website (https://)", fontSize = 11.sp) },
+                    modifier = Modifier.fillMaxWidth().testTag("crm_enrich_website_input"),
+                    singleLine = true
+                )
+                OutlinedTextField(
+                    value = emailInput,
+                    onValueChange = { emailInput = it; validationError = null },
+                    label = { Text("Public Corporate Email", fontSize = 11.sp) },
+                    placeholder = { Text("info@company.example", fontSize = 11.sp) },
+                    modifier = Modifier.fillMaxWidth().testTag("crm_enrich_email_input"),
+                    singleLine = true
+                )
+                OutlinedTextField(
+                    value = phoneInput,
+                    onValueChange = { phoneInput = it; validationError = null },
+                    label = { Text("Public Business Phone", fontSize = 11.sp) },
+                    placeholder = { Text("+27 31 000 0000", fontSize = 11.sp) },
+                    modifier = Modifier.fillMaxWidth().testTag("crm_enrich_phone_input"),
+                    singleLine = true
+                )
+
+                if (!validationError.isNullOrBlank()) {
+                    Text(validationError.orEmpty(), color = MaterialTheme.colorScheme.error, fontSize = 10.sp)
+                }
+
+                Button(
+                    onClick = {
+                        runCatching {
+                            Phase2Repository.applyContactEnrichment(enquiry, websiteInput, emailInput, phoneInput)
+                        }.onSuccess {
+                            validationError = null
+                            onSaveContact(websiteInput, emailInput, phoneInput) {
+                                Toast.makeText(context, "Verified contact saved (PENDING_CONSENT preserved).", Toast.LENGTH_SHORT).show()
+                            }
+                        }.onFailure { err ->
+                            validationError = err.message ?: "Invalid contact details."
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = PhotonicsGreen, contentColor = Color.Black),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("crm_save_contact_button")
+                ) {
+                    Icon(Icons.Default.Save, contentDescription = "Save verified contact", tint = Color.Black, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Save Verified Contact", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
+
+                Text("Notes: ${enquiry.notes}", color = QuantumGold, fontSize = 10.sp, maxLines = 2)
                 Text("Update Pipeline Stage:", color = NeutralTextMuted, fontSize = 11.sp)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(CrmPipelineStage.values()) { st ->
                         val isCurrent = enquiry.pipelineStage == st
                         Box(
                             modifier = Modifier
+                                .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(if (isCurrent) Color(st.colorCode) else QuantumNavyDark)
                                 .clickable { onUpdateStage(st) }
-                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(st.label, color = if (isCurrent) Color.Black else NeutralTextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)

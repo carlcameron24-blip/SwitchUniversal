@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Switch Universal Cinema — 24-Chapter Global Film &amp; Full Group Commercial Studio (Storefront 06)</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .cinema-stage {
+      border-radius: 20px;
+      border: 1px solid rgba(255, 183, 3, 0.48);
+      background: linear-gradient(160deg, rgba(10, 19, 44, 0.94), rgba(3, 8, 22, 0.98));
+      padding: 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 36px rgba(0, 240, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cinema-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .cinema-player-shell {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: #02060f;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+    .cinema-player-shell video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000;
+    }
+    .cinema-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(5, 10, 24, 0.96);
+      border-top: 1px solid var(--border);
+    }
+    .cinema-ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .ctrl-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(12, 22, 48, 0.92);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .ctrl-btn.active { border-color: var(--gold); background: rgba(255, 183, 3, 0.18); color: var(--gold); }
+    .mode-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(0, 240, 255, 0.12); border: 1px solid rgba(0, 240, 255, 0.45); color: var(--cyan);
+    }
+    .status-pill.warn { background: rgba(255, 183, 3, 0.14); border-color: rgba(255, 183, 3, 0.6); color: var(--gold); }
+    .status-pill.live { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.6); color: #34d399; }
+    .vol-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .vol-wrap input[type="range"] { width: 88px; accent-color: #00f0ff; cursor: pointer; }
+    .interactive-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #02060f; overflow: hidden; display: none;
+    }
+    .interactive-stage.visible { display: block; }
+    .interactive-stage img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transform: scale(1.03); transition: transform 10s linear, opacity 0.4s ease;
+    }
+    .interactive-stage.playing img { transform: scale(1.14); }
+    .interactive-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(2,6,15,0.72) 0%, rgba(4,12,30,0.38) 45%, rgba(2,6,15,0.92) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 24px;
+    }
+    .interactive-kicker { font-size: 11px; font-weight: 900; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; }
+    .interactive-title { margin: 0; font-size: clamp(18px, 2.8vw, 30px); font-weight: 900; color: #f8fafc; line-height: 1.15; }
+    .interactive-summary { margin: 0; font-size: clamp(12px, 1.4vw, 15px); color: #e2e8f0; max-width: 780px; line-height: 1.45; }
+    .interactive-progress { height: 5px; width: 100%; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .interactive-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #00f0ff, #ffb703); transition: width 0.25s linear; }
+    .hidden { display: none !important; }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .stat-box {
+      background: rgba(5, 10, 24, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 18px; color: var(--gold); font-weight: 900; }
+    .stat-box span { font-size: 10px; color: var(--muted); letter-spacing: 0.4px; text-transform: uppercase; font-weight: 700; }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .science-grid, .audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .science-card, .profit-card, .audience-card {
+      background: rgba(5, 10, 24, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .science-card { border-top: 3px solid var(--cyan); border-color: rgba(0, 240, 255, 0.35); }
+    .science-card.gold, .profit-card.gold { border-top: 3px solid var(--gold); border-color: rgba(255, 183, 3, 0.4); }
+    .profit-card { border-top: 3px solid var(--green); }
+    .profit-card h3, .audience-card h3 { margin: 0; font-size: 14px; color: var(--gold); }
+    .profit-card p, .audience-card p, .status-note { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .formula-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(255, 183, 3, 0.1);
+      border: 1px solid rgba(255, 183, 3, 0.35);
+      border-radius: 8px;
+      padding: 7px 9px;
+      word-break: break-word;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Chapters */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .chapter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .chapter-card:hover { transform: translateY(-2px); border-color: rgba(0, 240, 255, 0.55); }
+    .chapter-card.active { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(255, 183, 3, 0.45), 0 12px 30px rgba(255, 183, 3, 0.14); }
+    .chapter-card.ic-highlight { border-color: rgba(255, 183, 3, 0.4); }
+    .chapter-thumb { position: relative; aspect-ratio: 16 / 9; background: #02060f; overflow: hidden; }
+    .chapter-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .chapter-thumb-tag {
+      position: absolute; top: 8px; left: 8px; padding: 4px 8px; border-radius: 999px;
+      background: rgba(3, 8, 22, 0.88); border: 1px solid rgba(255, 183, 3, 0.72);
+      color: var(--gold); font-size: 9px; font-weight: 900; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .chapter-thumb-time {
+      position: absolute; bottom: 8px; right: 8px; padding: 3px 8px; border-radius: 6px;
+      background: rgba(3, 8, 22, 0.88); border: 1px solid rgba(0, 240, 255, 0.5);
+      color: var(--cyan); font-size: 10px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .chapter-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .chapter-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10px; }
+    .rebuttal-box {
+      background: rgba(5, 10, 24, 0.88); border-left: 3px solid var(--cyan);
+      padding: 8px 10px; border-radius: 8px; font-size: 11.5px; color: #cbd5e1; line-height: 1.45; margin-top: auto;
+    }
+    .pill-mini {
+      display: inline-block; font-size: 10px; font-weight: 800; padding: 3px 8px;
+      border-radius: 999px; background: rgba(0, 240, 255, 0.12); border: 1px solid rgba(0, 240, 255, 0.4); color: var(--cyan);
+    }
+    .pill-mini.gold { background: rgba(255, 183, 3, 0.12); border-color: rgba(255, 183, 3, 0.5); color: var(--gold); }
+
+    @media (max-width: 1080px) {
+      .stats-strip { grid-template-columns: repeat(3, 1fr); }
+      .science-grid, .audience-grid { grid-template-columns: repeat(2, 1fr); }
+      .chapter-grid, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .stats-strip, .science-grid, .audience-grid, .chapter-grid, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .media-gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+    .media-tile {
+      background: rgba(5, 10, 24, 0.92); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.16s ease;
+    }
+    .media-tile:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .media-tile img, .media-tile video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #02060f; }
+    .media-tile-body { padding: 11px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .media-tile-title { font-size: 13px; font-weight: 800; color: #f8fafc; margin: 0; }
+    .media-tile-sub { font-size: 11.5px; color: var(--muted); margin: 0; line-height: 1.4; }
+    .su-lightbox {
+      position: fixed; inset: 0; z-index: 9999; background: rgba(2, 6, 15, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .su-lightbox.open { display: flex; }
+    .su-lightbox-inner {
+      max-width: 1080px; width: 100%; background: #071026; border: 1px solid rgba(0, 240, 255, 0.55);
+      border-radius: 16px; overflow: hidden; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+    }
+    .su-lightbox-inner img { width: 100%; max-height: 72vh; object-fit: contain; display: block; background: #000; }
+    .su-lightbox-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; flex-wrap: wrap; }
+    @media (max-width: 1080px) { .media-gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .media-gallery-grid { grid-template-columns: 1fr; } }
+  </style>
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring">
+        <img src="./logo.png" alt="Switch Universal Group Official Logo" />
+      </div>
+      <div>
+        <div class="brand-title">SWITCH UNIVERSAL CINEMA &amp; GROUP COMMERCIAL STUDIO</div>
+        <div class="brand-sub">CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES. &bull; Storefront 06 &bull; 4:00 HD Film + Illuminated-Connect v6.0</div>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="badge-gold">24 CHAPTERS &bull; 4:00 HD</span>
+      <span class="tag-green">ACTUAL R0.00 BASELINE</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Official 29-Chapter Maximum Edition v7 Global Showcase Master Cut (5:45 HD • 3 Acts) -->
+    <section class="cinema-stage" id="showcase-film" aria-label="Official 29-Chapter Maximum Edition v7 Global Showcase Master Cut">
+      <div class="cinema-header-meta">
+        <div>
+          <p class="eyebrow">MAXIMUM EDITION v7 &bull; 3 ACTS &bull; 29 CHAPTERS &bull; 5:45 (345.2S) 1280&times;720 HD &bull; EBU R128 (-16 LUFS)</p>
+          <h1 style="margin:0 0 8px;">Official Switch Universal Group Global Showcase Film (5:45 HD &bull; Maximum v7)</h1>
+          <p class="lead" style="max-width:860px;margin:0;">
+            Unifies all three waves of studio media in one seamless film:
+            <strong>Act I — 10-Chapter Executive Studio Reel (00:00–00:57)</strong>,
+            <strong>Act II — 11-Chapter Live-Action South African &amp; Global Documentary (00:57–03:53, sourced from 1080p Full HD master)</strong>, and
+            <strong>Act III — 8-Chapter Technical Blueprint &amp; Official Crest Finale (03:53–05:45)</strong> &mdash;
+            all colour-graded, loudness-matched &amp; aligned to <code>ACTUAL R0.00</code> / <code>TARGET_NOT_SECURED</code> / <code>DRY_RUN_ONLY</code>.
+          </p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="./switch_universal_showcase_film.mp4" download="switch_universal_showcase_film.mp4">Download 5:45 Master (9 MB)</a>
+          <a class="btn btn-cyan" href="./assets/switch_universal_documentary_1080p_v7.mp4" download="switch_universal_documentary_1080p_v7.mp4">Download 1080p Doc (14 MB)</a>
+          <a class="btn btn-cyan" href="./assets/switch_universal_executive_reel_v6.mp4" download="switch_universal_executive_reel_v6.mp4">Download 0:57 Exec Reel (8 MB)</a>
+          <a class="btn btn-cyan" href="#media-gallery">Open 71-Asset Visual Gallery</a>
+        </div>
+      </div>
+      <div class="cinema-player-shell">
+        <video id="showcasePlayer" controls preload="metadata" poster="./images/switch_showcase_poster.jpg" playsinline style="width:100%;aspect-ratio:16/9;display:block;background:#000;">
+          <source src="./switch_universal_showcase_film.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+        <div class="cinema-bar">
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--gold);" id="showcaseActiveLabel">Ch 1 / 29 &mdash; Act I: Launch — One Connected World (00:00)</div>
+            <div style="font-size:11px;color:var(--muted);">1280&times;720 HD &bull; 24 fps &bull; Maximum Edition v7 &bull; EBU R128 (-16 LUFS) &bull; 345.2s &bull; ACTUAL R0.00</div>
+          </div>
+          <div class="cinema-ctrl-row" id="showcaseJumpRow" style="flex-wrap:wrap;gap:6px;">
+            <button class="ctrl-btn active" type="button" data-sc-sec="0" data-sc-lbl="Ch 1 / 29 — Act I: Launch — One Connected World (00:00)">00:00 EX Launch</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="5.65" data-sc-lbl="Ch 2 / 29 — Act I: The Challenge — Fragmented Services (00:06)">00:06 Challenge</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="11.30" data-sc-lbl="Ch 3 / 29 — Act I: The Solution — 9 Focused Divisions (00:11)">00:11 Solution</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="16.95" data-sc-lbl="Ch 4 / 29 — Act I: The Opportunity — Africa Ecosystem (00:17)">00:17 Opportunity</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="22.60" data-sc-lbl="Ch 5 / 29 — Act I: SwitchWealth — Non-Custodial Fintech (00:23)">00:23 Wealth Reel</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="28.25" data-sc-lbl="Ch 6 / 29 — Act I: Market — 195+ Countries &amp; 45 Currencies (00:28)">00:28 Market</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="33.90" data-sc-lbl="Ch 7 / 29 — Act I: International Vision — Global Gateway (00:34)">00:34 Global</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="39.55" data-sc-lbl="Ch 8 / 29 — Act I: Partnerships — Together We Go Further (00:40)">00:40 Partners</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="45.20" data-sc-lbl="Ch 9 / 29 — Act I: Funding Proposal — R2.5M TARGET_NOT_SECURED (00:45)">00:45 R2.5M</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="50.85" data-sc-lbl="Ch 10 / 29 — Act I: Our Mission — Innovate. Connect. Empower. (00:51)">00:51 Mission</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="57" data-sc-lbl="Ch 11 / 29 — Act II Doc: A World of Possibilities (00:57)">00:57 Doc Start</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="67.5" data-sc-lbl="Ch 12 / 29 — Act II Doc: South Africa to the World (01:08)">01:08 SA Skyline</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="92.5" data-sc-lbl="Ch 13 / 29 — Act II Doc: Switch Universal CORE (01:33)">01:33 CORE Racks</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="111.5" data-sc-lbl="Ch 14 / 29 — Act II Doc: SwitchCare Universal BPO (01:52)">01:52 Care BPO</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="126.5" data-sc-lbl="Ch 15 / 29 — Act II Doc: SwitchGPT &amp; Matrix GPT (02:07)">02:07 SwitchGPT</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="144.5" data-sc-lbl="Ch 16 / 29 — Act II Doc: SwitchList Universal (02:25)">02:25 SwitchList</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="155.5" data-sc-lbl="Ch 17 / 29 — Act II Doc: SwitchVoyage &amp; Insure (02:36)">02:36 Voyage</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="164.5" data-sc-lbl="Ch 18 / 29 — Act II Doc: SwitchWealth Universal (02:45)">02:45 Wealth</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="174.5" data-sc-lbl="Ch 19 / 29 — Act II Doc: Switch Research (02:55)">02:55 Research</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="183.5" data-sc-lbl="Ch 20 / 29 — Act II Doc: The Five Official O's (03:04)">03:04 Five O's</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="197.5" data-sc-lbl="Ch 21 / 29 — Act II Doc: Step-by-Step Orbital Finale (03:18)">03:18 Doc Finale</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="233" data-sc-lbl="Ch 22 / 29 — Act III: AETHER-NeT SUPER v8 Blueprint (03:53)">03:53 AETHER v8</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="248" data-sc-lbl="Ch 23 / 29 — Act III: Illuminated Connect — Light &amp; Tech (04:08)">04:08 LiFi Tech</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="263" data-sc-lbl="Ch 24 / 29 — Act III: SwitchGPT — Intelligence That Connects (04:23)">04:23 GPT Holo</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="278" data-sc-lbl="Ch 25 / 29 — Act III: Matrix GPT &amp; 270M Edge AI Suite (04:38)">04:38 Edge AI</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="293" data-sc-lbl="Ch 26 / 29 — Act III: Marketplace, Wealth &amp; Travel Services (04:53)">04:53 Ecosystem</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="308" data-sc-lbl="Ch 27 / 29 — Act III: 36 Revenue Streams &amp; 115 AI Bots (05:08)">05:08 36 Streams</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="323" data-sc-lbl="Ch 28 / 29 — Act III: Security, Compliance &amp; ACTUAL R0.00 (05:23)">05:23 Security</button>
+            <button class="ctrl-btn" type="button" data-sc-sec="335" data-sc-lbl="Ch 29 / 29 — Act III: Switch Universal Group Official Finale (05:35)">05:35 Crest Finale</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated 1080p Full HD Standalone Documentary Screening Stage -->
+    <section class="cinema-stage" id="documentary-1080p" aria-label="Official Switch Universal Group 1080p Full HD Documentary">
+      <div class="cinema-header-meta">
+        <div>
+          <p class="eyebrow">STANDALONE FULL HD MASTER &bull; 1920&times;1080 &bull; 24 FPS &bull; 2:56 (176S) &bull; EBU R128 (-16 LUFS)</p>
+          <h2 style="margin:0 0 6px;">Switch Universal Group — Live-Action Corporate Documentary (1080p Full HD)</h2>
+          <p class="lead" style="max-width:860px;margin:0;">
+            Full native <strong>1920&times;1080 Full HD</strong> cut featuring aerial South Africa &amp; Cape Town footage, fibre server bays, SwitchCare BPO, SwitchGPT, SwitchList, SwitchVoyage &amp; Insure, SwitchWealth, Switch Research, and <strong>The Five Official O's</strong> &mdash; mastered with clean corner governance pills and zero dead air.
+          </p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="./assets/switch_universal_documentary_1080p_v7.mp4" download="switch_universal_documentary_1080p_v7.mp4">Download 1080p Master (14 MB)</a>
+        </div>
+      </div>
+      <div class="cinema-player-shell">
+        <video id="doc1080Player" controls preload="metadata" poster="./images/switch_documentary_poster.jpg" playsinline style="width:100%;aspect-ratio:16/9;display:block;background:#000;">
+          <source src="./assets/switch_universal_documentary_1080p_v7.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+        <div class="cinema-bar">
+          <div style="font-size:12px;font-weight:800;color:var(--gold);" id="docActiveLabel">Doc 1 / 11 &mdash; A World of Possibilities (00:00)</div>
+          <div class="cinema-ctrl-row" id="docJumpRow" style="flex-wrap:wrap;gap:6px;">
+            <button class="ctrl-btn active" type="button" data-doc-sec="0" data-doc-lbl="Doc 1 / 11 — A World of Possibilities (00:00)">00:00 Earth</button>
+            <button class="ctrl-btn" type="button" data-doc-sec="10.5" data-doc-lbl="Doc 2 / 11 — South Africa to the World (00:11)">00:11 SA Skyline</button>
+            <button class="ctrl-btn" type="button" data-doc-sec="35.5" data-doc-lbl="Doc 3 / 11 — Switch Universal CORE (00:36)">00:36 CORE</button>
+            <button class="ctrl-btn" type="button" data-doc-sec="54.5" data-doc-lbl="Doc 4 / 11 — SwitchCare Universal BPO (00:55)">00:55 Care BPO</button>
+            <button class="ctrl-btn" type="button" data-doc-sec="69.5" data-doc-lbl="Doc 5 / 11 — SwitchGPT &amp; Matrix GPT (01:10)">01:10 SwitchGPT</button>
+            <button class="ctrl-btn" type="button" data-doc-sec="87.5" data-doc-lbl="Doc 6 / 11 — SwitchList Universal (01:28)">01:28 SwitchList</button>
+            <button class="ctrl-btn" type="button" data-doc-sec="98.5" data-doc-lbl="Doc 7 / 11 — SwitchVoyage &amp; Insure (01:39)">01:39 Voyage</button>
+            <button class="ctrl-btn" type="button" data-doc-sec="107.5" data-doc-lbl="Doc 8 / 11 — SwitchWealth Universal (01:48)">01:48 Wealth</button>
+            <button class="ctrl-btn" type="button" data-doc-sec="117.5" data-doc-lbl="Doc 9 / 11 — Switch Research (01:58)">01:58 Research</button>
+            <button class="ctrl-btn" type="button" data-doc-sec="126.5" data-doc-lbl="Doc 10 / 11 — The Five Official O's (02:07)">02:07 Five O's</button>
+            <button class="ctrl-btn" type="button" data-doc-sec="140.5" data-doc-lbl="Doc 11 / 11 — Orbital Finale (02:21)">02:21 Finale</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 71-Asset Media & Studio Reel Gallery -->
+    <section class="cinema-stage" id="media-gallery" aria-label="Switch Universal Visual &amp; Studio Reel Gallery">
+      <div class="cinema-header-meta">
+        <div>
+          <p class="eyebrow">COMPLETE VISUAL &amp; STUDIO REEL COLLECTION &bull; 71 ASSETS &bull; BRAND-SAFE &amp; MAXIMUM VIVID v7</p>
+          <h2 style="margin:0 0 6px;">22 Studio Reels, 13 v4 Visuals, 21 Global &amp; HQ Architecture Scenes &amp; 15 Human / Ops Scenes</h2>
+          <p class="lead" style="max-width:860px;margin:0;">
+            Includes the <strong>1080p Full HD Documentary Master (2:56)</strong>, the <strong>10-Chapter Executive Studio Reel (0:57 HD)</strong>, all <strong>8 newly added studio clips</strong>, 12 previous studio clips, global scenes, HQ command centre concepts &amp; human-interaction visuals &mdash; click any image to expand full screen.
+          </p>
+        </div>
+        <div class="filter-row" style="margin:0;" role="group" aria-label="Filter media gallery">
+          <button class="btn btn-gold" type="button" data-mg-filter="ALL">All 71 Assets</button>
+          <button class="btn btn-cyan" type="button" data-mg-filter="STUDIO">Studio Reels (22)</button>
+          <button class="btn btn-cyan" type="button" data-mg-filter="NEW_V4">New v4 Visuals (13)</button>
+          <button class="btn btn-cyan" type="button" data-mg-filter="GLOBAL_HQ">Global &amp; HQ (21)</button>
+          <button class="btn btn-cyan" type="button" data-mg-filter="PREV">Human &amp; Ops (15)</button>
+        </div>
+      </div>
+      <div class="media-gallery-grid" id="mediaGalleryGrid"></div>
+    </section>
+
+    <div class="su-lightbox" id="suLightbox" role="dialog" aria-modal="true" aria-label="Full-screen visual preview">
+      <div class="su-lightbox-inner">
+        <img id="suLightboxImg" src="" alt="Expanded Switch Universal visual" />
+        <div class="su-lightbox-bar">
+          <div>
+            <div id="suLightboxTitle" style="font-size:14px;font-weight:800;color:var(--gold);"></div>
+            <div id="suLightboxSub" style="font-size:12px;color:var(--muted);"></div>
+          </div>
+          <button type="button" class="btn btn-gold" id="suLightboxClose">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Widescreen 4:00 Cinema Hero -->
+    <section class="cinema-stage" aria-label="Switch Universal 24-Chapter Conceptual Film">
+      <div class="cinema-header-meta">
+        <div>
+          <p class="eyebrow">BUILT WHILE THE WORLD SLEPT &bull; COMPLETE GROUP + ILLUMINATED-CONNECT v6.0 EDITION</p>
+          <h1 style="margin:0 0 8px;">24-Chapter Global Film, Revenue Blueprint &amp; Science Studio</h1>
+          <p class="lead" style="max-width:860px;margin:0;">
+            Full <strong>4-minute (240s) 1280&times;720 HD conceptual film</strong> unifying all <strong>6 standalone storefronts</strong>,
+            all <strong>9 Switch Universal Group entities</strong>, <strong>6 dedicated Illuminated-Connect v6.0 chapters (17 Paid SKUs, 60 AI specialists, 42 HTTPS portals)</strong>,
+            all <strong>15 flagship Command Centre renders</strong>, verified physics &amp; cryptography foundations, and every revenue-generating tool &amp; product
+            built for <strong>customers, enterprises, commercial sites, service providers, partners, investors, DFIs, and governments across 195 countries</strong>.
+          </p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="./switch_universal_group_film.mp4" download="switch_universal_group_film.mp4">Download 4:00 HD Film (MP4)</a>
+          <a class="btn btn-cyan" href="./illuminated-connect.html">Illuminated-Connect (02)</a>
+          <a class="btn btn-cyan" href="./funding.html">15-View Command Centre</a>
+          <a class="btn btn-cyan" href="./index.html">CORE Storefront</a>
+        </div>
+      </div>
+
+      <div class="mode-bar">
+        <div class="mode-tabs" role="tablist" aria-label="Cinema playback mode">
+          <button class="ctrl-btn active" type="button" id="modeMp4Btn" role="tab" aria-selected="true">HD Film (MP4 • 720p)</button>
+          <button class="ctrl-btn" type="button" id="modeStoryBtn" role="tab" aria-selected="false">Interactive Cinema + Voice</button>
+        </div>
+        <span class="status-pill" id="cinemaStatusPill">Ready &bull; Audio ON</span>
+      </div>
+
+      <div class="cinema-player-shell">
+        <video id="cinemaPlayer" controls preload="auto" poster="./images/img_cmd_exterior.jpg" playsinline>
+          <source src="./switch_universal_group_film.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+        <div class="interactive-stage" id="interactiveStage" aria-label="Interactive 24-chapter cinema stage">
+          <img id="stageImage" src="./images/img_cmd_exterior.jpg" alt="Active cinema chapter visual" />
+          <div class="interactive-scrim">
+            <div class="interactive-kicker" id="stageKicker">CHAPTER 01 / 24 &bull; OPENING</div>
+            <h2 class="interactive-title" id="stageTitle">Built While the World Slept</h2>
+            <p class="interactive-summary" id="stageSummary">Six independent storefronts unified behind one sovereign operational backbone from Mount Edgecombe / uMhlanga (af-south-1).</p>
+            <div class="interactive-progress"><div class="interactive-progress-fill" id="stageProgressFill"></div></div>
+          </div>
+        </div>
+        <div class="cinema-bar">
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--gold);" id="activeChapterLabel">Chapter 01 / 24 &mdash; Built While the World Slept</div>
+            <div style="font-size:11px;color:var(--muted);" id="activeChapterAudience">Audience: Global Vision &bull; Conceptual 4:00 HD Architecture Film</div>
+          </div>
+          <div class="cinema-ctrl-row">
+            <span class="mono" id="chapterTimecode">00:00 / 04:00</span>
+            <button class="ctrl-btn active" type="button" id="playPauseBtn">Play</button>
+            <button class="ctrl-btn" type="button" id="muteToggleBtn">Unmute / Sound</button>
+            <label class="vol-wrap" for="cinemaVolume">Vol
+              <input type="range" id="cinemaVolume" min="0" max="1" step="0.05" value="1" aria-label="Cinema volume" />
+            </label>
+            <button class="ctrl-btn" type="button" id="soundTestBtn">Test Sound</button>
+            <button class="ctrl-btn" type="button" id="prevChapterBtn">&larr; Prev Ch</button>
+            <button class="ctrl-btn" type="button" id="nextChapterBtn">Next Ch &rarr;</button>
+            <button class="ctrl-btn" type="button" id="jumpIcBtn">Jump to Illuminated-Connect (01:10)</button>
+            <button class="ctrl-btn" type="button" id="copyTimeBtn">Copy Timestamp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box"><strong>24 Chapters</strong><span>4:00 HD (240s) Film</span></div>
+        <div class="stat-box"><strong>6 Storefronts</strong><span>9 Group Entities</span></div>
+        <div class="stat-box"><strong>17 Paid SKUs</strong><span>Illuminated-Connect</span></div>
+        <div class="stat-box"><strong>60 AI + 12 Teams</strong><span>42 HTTPS Portals</span></div>
+        <div class="stat-box"><strong>195 Countries</strong><span>45-Currency Design</span></div>
+        <div class="stat-box"><strong>R0.00 Live</strong><span>ACTUAL Baseline</span></div>
+      </div>
+    </section>
+
+    <!-- Complete Switch Universal Group Direct-Revenue & Profit Architecture -->
+    <section class="card" id="group-revenue">
+      <div class="section-head">
+        <h2>Entire Switch Universal Group &mdash; Direct Revenue Products, Tools &amp; Monetization Blueprint</h2>
+        <span class="badge-gold">BLUEPRINT_PRICING_ESTIMATE &bull; ACTUAL R0.00</span>
+      </div>
+      <p class="status-note" style="margin-bottom:12px;">
+        Every revenue stream below is engineered to generate direct, cash-protected margin once commercial launches go live and cleared receipts post to the double-entry ledger (<strong>HTTP 402 ESCROW_HOLD</strong>). Baseline settled revenue today is strictly <strong>ACTUAL R0.00</strong> and funding target <strong>R2,500,000 TARGET_NOT_SECURED</strong>.
+      </p>
+      <div class="grid-3">
+        <article class="profit-card gold">
+          <span class="pill-mini gold" style="align-self:flex-start;">01 &bull; SWITCH UNIVERSAL CORE</span>
+          <h3>Connectivity Distribution, Referrals &amp; SwitchStage&trade;</h3>
+          <p><strong>Direct Profit Engines:</strong> Provider referral &amp; activation fees (Switch True Fibre&trade; 50M&ndash;10G, SwitchWAN&trade;, Bulk MDU, Switch-Guard&trade;), 100% Digital QR eSIMs, plus flat <strong>SwitchStage&trade;</strong> creator subscriptions (R0 / R299 / R799/mo target &mdash; NO 80/20 split). Free SwitchTV&trade; drives top-of-funnel demand.</p>
+          <p style="color:var(--cyan);"><strong>Tools:</strong> Multi-provider comparator, authorised-source address gate, offline USSD <code>*120*789#</code>, EN/isiZulu sales flyers.</p>
+        </article>
+        <article class="profit-card gold">
+          <span class="pill-mini gold" style="align-self:flex-start;">02 &bull; ILLUMINATED-CONNECT v6.0</span>
+          <h3>17 Paid B2B, BPO, Mesh, Wholesale &amp; Partner SKUs</h3>
+          <p><strong>Direct Profit Engines:</strong> <strong>Zero R0 tiers.</strong> Recurring MRR from <strong>R299 to R79,999/mo</strong> plus mandatory upfront hardware/setup deposits (<strong>R550 &ndash; R9,500</strong>) and 7-day pilot deposit escrow across 5 groups: BPO Pods, Home/Solar/Fleet Mesh, Wholesale Carrier, Commercial/Venue &amp; Reseller Partners.</p>
+          <p style="color:var(--cyan);"><strong>Tools:</strong> 60-Bot Orchestrator JSON, 42 public HTTPS portals, 9 indicative currencies, 10-jurisdiction policy engine &amp; SHA-256 contact hashing.</p>
+        </article>
+        <article class="profit-card gold">
+          <span class="pill-mini gold" style="align-self:flex-start;">03 &bull; AETHER-NeT SUPER v8</span>
+          <h3>Global VNO &amp; 18 Automated Revenue Streams</h3>
+          <p><strong>Direct Profit Engines:</strong> 18 modeled streams spanning telecom, cloud, IoT, POS, global travel eSIMs &amp; B2B licensing across 45 currencies via GSMA SGP.22 LPA (<code>rsp.aether-net.super</code>) and Android Super-App (<code>com.aistudio.aethernetsuper.vxkrmq</code>).</p>
+          <p style="color:var(--cyan);"><strong>Tools:</strong> 9 dry-run playbooks, Net P&amp;L Simulator (deducts CAC, churn &amp; reserves), 15 AI specialists.</p>
+        </article>
+        <article class="profit-card">
+          <span class="pill-mini" style="align-self:flex-start;">04 &bull; THE MATRIX GPT&trade; (DIV 08)</span>
+          <h3>75+ Frontier AI Model Studio &amp; SaaS Subscriptions</h3>
+          <p><strong>Direct Profit Engines:</strong> 6 commercial SaaS tiers: Community Free (R0), Starter Pro (<strong>R199</strong>), Builder (<strong>R449</strong>), Team Studio (<strong>R899</strong>), Business (<strong>R1,999</strong>) &amp; Enterprise (<strong>R4,999/mo</strong>) + confidential RBAC-gated Sovereign Founder Edition.</p>
+          <p style="color:var(--cyan);"><strong>Tools:</strong> Gemini 4 Hydrogen + Flash-Lite failover, <code>[[ACTION:KEY=VALUE]]</code> sanitizer, server-side env keys only, SwitchLedger usage tracking.</p>
+        </article>
+        <article class="profit-card">
+          <span class="pill-mini" style="align-self:flex-start;">05 &bull; POF-1 OMNI-FABRIC v2.0</span>
+          <h3>Client-Funded ODM Hardware Pre-Orders</h3>
+          <p><strong>Direct Profit Engines:</strong> Zero-inventory-risk ODM hardware margins staged under HTTP 402 <code>ESCROW_HOLD</code>: <strong>POF1-EDGE-MINI (R2,999)</strong>, <strong>POF1-OMNI-PRO (R6,499)</strong> &amp; <strong>POF1-CARRIER-10G (R14,999)</strong> target pricing.</p>
+          <p style="color:var(--cyan);"><strong>Tools:</strong> GPS RF Link Planner (FSPL, F1 Fresnel, k=4/3 bulge, rain-fade margin), 195-country regulatory geofencer, AI guardrail tester.</p>
+        </article>
+        <article class="profit-card">
+          <span class="pill-mini" style="align-self:flex-start;">CORE DIVISIONS &bull; 9-ENTITY STACK</span>
+          <h3>BPO, Safe-Escrow Marketplace &amp; Compliant Referrals</h3>
+          <p><strong>Direct Profit Engines:</strong> <strong>SwitchCare Universal BPO</strong> (24/7 care &amp; SLA pods), <strong>SwitchList Universal</strong> (non-custodial Safe-Escrow 2.0 mediation), <strong>SwitchWealth Universal</strong> (consent-based authorised FSP referrals only &mdash; no deposits/yields), <strong>SwitchVoyage &amp; Insure</strong> (eSIM/travel &amp; authorised broker referrals only &mdash; zero underwriting), &amp; <strong>Switch Research</strong>.</p>
+          <p style="color:var(--cyan);"><strong>Tools:</strong> Double-entry ledger, HTTP 409 double-funding blocker, 7-state SEDFA/NYDA/TIA gate, 13-stage Investor CRM &amp; 18-mo model.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Illuminated-Connect v6.0 Complete 17-SKU Commercial Matrix -->
+    <section class="card" id="illuminated-skus">
+      <div class="section-head">
+        <h2>Illuminated-Connect v6.0 &mdash; Complete 17 Paid SKU Matrix (Zero R0 Tiers)</h2>
+        <span class="badge-gold">EXACT CATALOG &bull; HTTP 402 ESCROW</span>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter Illuminated-Connect SKUs">
+        <button class="btn btn-gold" type="button" data-sku-filter="ALL">All 17 Paid SKUs</button>
+        <button class="btn btn-cyan" type="button" data-sku-filter="BPO">BPO Pods (4)</button>
+        <button class="btn btn-cyan" type="button" data-sku-filter="HOME_MESH">Home / Solar / Fleet (5)</button>
+        <button class="btn btn-cyan" type="button" data-sku-filter="WHOLESALE">Wholesale (3)</button>
+        <button class="btn btn-cyan" type="button" data-sku-filter="COMMERCIAL">Commercial / Venue (2)</button>
+        <button class="btn btn-cyan" type="button" data-sku-filter="PARTNER">Partner / Reseller (3)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU ID</th>
+              <th>Group</th>
+              <th>Monthly Target (ZAR)</th>
+              <th>Upfront Deposit (ZAR)</th>
+              <th>Sym. Speed</th>
+              <th>Voice Mins</th>
+              <th>AI Tokens</th>
+            </tr>
+          </thead>
+          <tbody id="icSkuBody"></tbody>
+        </table>
+      </div>
+      <p class="status-note" style="margin-top:10px;">
+        <strong>9 Indicative Currencies:</strong> ZAR, USD, GBP, EUR, AED, AUD, NGN, INR, BRL &bull;
+        <strong>Classification:</strong> <code>BLUEPRINT_PRICING_ESTIMATE</code> (live settled baseline remains <code>ACTUAL R0.00</code>).
+      </p>
+    </section>
+
+    <!-- Why Every Customer, Business, Investor & Funder Buys In -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Why Every Customer, Investor &amp; Funder Buys Into Switch Universal Group</h2>
+        <span class="tag-green">PROFIT DISCIPLINE + PROOF</span>
+      </div>
+      <div class="audience-grid">
+        <article class="audience-card">
+          <h3>Customers &amp; Estates</h3>
+          <p>Clear pricing with no hidden step-ups, verified address availability, offline USSD <code>*120*789#</code>, solar-backed mesh options &amp; digital QR eSIMs across 195 countries.</p>
+        </article>
+        <article class="audience-card">
+          <h3>Large Business &amp; Providers</h3>
+          <p>17 paid enterprise/wholesale SKUs, dedicated BPO floors up to 20,000 mins + 15M AI tokens, 2.5G AirFiber &amp; ZeroWire offices, while carriers keep authoritative control.</p>
+        </article>
+        <article class="audience-card">
+          <h3>Partners, Creators &amp; Youth</h3>
+          <p>Flat SwitchStage&trade; plans (NO 80/20 split), Reseller/Sovereign partner SKUs, 42 curated public HTTPS portals &amp; KZN youth AI-BPO + solar-installer job pathways.</p>
+        </article>
+        <article class="audience-card">
+          <h3>Investors, DFIs &amp; Governments</h3>
+          <p>Zero free-tier B2B burn, upfront deposits, HTTP 402 escrow, HTTP 409 double-funding locks, <code>Checkbox != Proof</code>, ICASA/FCC/Ofcom/ETSI geofencing &amp; EU AI Act Art. 50 readiness.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Science of Benefits Strip -->
+    <section class="card">
+      <div class="section-head">
+        <h2>The Science of Benefits &mdash; Physics, Crypto &amp; Ledger Math</h2>
+        <span class="tag-cyan">ESTIMATE &amp; CONCEPTUAL R&amp;D</span>
+      </div>
+      <div class="science-grid">
+        <article class="science-card">
+          <span class="tag-cyan" style="align-self:flex-start;">INFORMATION THEORY</span>
+          <h3 style="margin:0;font-size:14px;">Shannon&ndash;Hartley Capacity</h3>
+          <div class="formula-pill">C = B &middot; log&#8322;(1 + S/N)</div>
+          <p class="status-note">Cleaner optical &amp; RF paths boost signal-to-noise ratio (S/N), unlocking higher usable throughput per MHz.</p>
+        </article>
+        <article class="science-card gold">
+          <span class="badge-gold" style="align-self:flex-start;">RF PROPAGATION</span>
+          <h3 style="margin:0;font-size:14px;">Friis FSPL &amp; Fresnel F1</h3>
+          <div class="formula-pill">FSPL = 92.45 + 20log&#8321;&#8320;(d) + 20log&#8321;&#8320;(f)</div>
+          <p class="status-note">Includes k=4/3 Earth bulge, midpoint F1 clearance, reverse azimuth &amp; rain-fade margin estimates.</p>
+        </article>
+        <article class="science-card">
+          <span class="tag-cyan" style="align-self:flex-start;">ZERO-TRUST CRYPTO</span>
+          <h3 style="margin:0;font-size:14px;">Anti-Rollback &amp; Hashing</h3>
+          <div class="formula-pill">SHA-256 / SHA3-512 Digest</div>
+          <p class="status-note">Firmware tamper locks, hashed contact IDs, 7-language opt-out &amp; POPIA/GDPR consent-first CRM.</p>
+        </article>
+        <article class="science-card gold">
+          <span class="badge-gold" style="align-self:flex-start;">UNIT ECONOMICS</span>
+          <h3 style="margin:0;font-size:14px;">Double-Entry &amp; Escrow</h3>
+          <div class="formula-pill">&Sigma; Debits === &Sigma; Credits</div>
+          <p class="status-note">Upfront hardware deposits + HTTP 402 <code>ESCROW_HOLD</code> + balanced double-entry accounting from R0.00.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive 24-Chapter Screening Deck -->
+    <section class="card" id="chapters">
+      <div class="section-head">
+        <h2>Interactive 24-Chapter Screening Deck (Auto-Syncs with 4:00 Film)</h2>
+        <span class="tag-cyan">CLICK ANY CHAPTER TO SEEK</span>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter chapters by theme">
+        <button class="btn btn-gold" type="button" data-filter="ALL">All 24 Chapters</button>
+        <button class="btn btn-cyan" type="button" data-filter="ILLUMINATED">Illuminated-Connect (6)</button>
+        <button class="btn btn-cyan" type="button" data-filter="SCIENCE">Science &amp; Math</button>
+        <button class="btn btn-cyan" type="button" data-filter="CUSTOMERS">Customers &amp; Partners</button>
+        <button class="btn btn-cyan" type="button" data-filter="B2B_PROVIDERS">Business &amp; Providers</button>
+        <button class="btn btn-cyan" type="button" data-filter="GOV_INVESTORS">Gov, Global &amp; Investors</button>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="legal">
+      CONCEPTUAL PREVIEW &amp; BLUEPRINT PRICING &mdash; Baseline settled revenue is ACTUAL R0.00 and funding received is R0.00 (TARGET_NOT_SECURED).
+      No provider service is represented as available at an address until verified through an authorised provider source.
+      Support: +27 73 377 7093 &bull; USSD: *120*789# &bull; HQ: Mount Edgecombe / uMhlanga, KZN, South Africa (af-south-1).
+    </p>
+    <p class="copyright">&copy; 2026 Switch Universal Connect Integrated (Pty) Ltd &mdash; CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</p>
+  </footer>
+
+  <script>
+    (function () {
+      const IC_SKUS = [
+        { sku: 'IC_GHOSTBRIDGE_OVERFLOW', group: 'BPO', monthly: 4499, upfront: 1499, mbps: 0, mins: 750, tokens: '500K' },
+        { sku: 'STARTUP_BPO_POD', group: 'BPO', monthly: 8499, upfront: 1499, mbps: 0, mins: 1500, tokens: '1M' },
+        { sku: 'GROWTH_BPO_ENGINE', group: 'BPO', monthly: 24999, upfront: 2499, mbps: 0, mins: 5000, tokens: '3M' },
+        { sku: 'ENTERPRISE_BPO_FLOOR', group: 'BPO', monthly: 79999, upfront: 4999, mbps: 1000, mins: 20000, tokens: '15M' },
+        { sku: 'IC_HOME_STARTER_250', group: 'HOME_MESH', monthly: 299, upfront: 890, mbps: 250, mins: 300, tokens: '150K' },
+        { sku: 'IC_HOME_SOLAR_LUMEN_500', group: 'HOME_MESH', monthly: 499, upfront: 1690, mbps: 500, mins: 600, tokens: '250K' },
+        { sku: 'IC_HOME_HOMESTEAD_20KM', group: 'HOME_MESH', monthly: 599, upfront: 2790, mbps: 250, mins: 1000, tokens: '250K' },
+        { sku: 'IC_HOME_AIRFIBER_2_5GIG', group: 'HOME_MESH', monthly: 799, upfront: 2490, mbps: 2500, mins: 1500, tokens: '500K' },
+        { sku: 'IC_TRANSIT_MESH_FLEET', group: 'HOME_MESH', monthly: 299, upfront: 1650, mbps: 100, mins: 200, tokens: '150K' },
+        { sku: 'IC_WHOLESALE_40_SEAT', group: 'WHOLESALE', monthly: 12999, upfront: 1499, mbps: 0, mins: 25000, tokens: '8M' },
+        { sku: 'IC_WHOLESALE_150_FLOOR', group: 'WHOLESALE', monthly: 34999, upfront: 2999, mbps: 0, mins: 85000, tokens: '20M' },
+        { sku: 'IC_WHOLESALE_CARRIER', group: 'WHOLESALE', monthly: 69999, upfront: 5999, mbps: 0, mins: 200000, tokens: '50M' },
+        { sku: 'IC_TESLA_DESK_VENUE', group: 'COMMERCIAL', monthly: 699, upfront: 550, mbps: 250, mins: 1000, tokens: '300K' },
+        { sku: 'IC_ZEROWIRE_RIS_OFFICE', group: 'COMMERCIAL', monthly: 2999, upfront: 1850, mbps: 1000, mins: 3000, tokens: '1M' },
+        { sku: 'IC_PARTNER_AGENCY_10', group: 'PARTNER', monthly: 4999, upfront: 1999, mbps: 0, mins: 3000, tokens: '2M' },
+        { sku: 'IC_PARTNER_RESELLER_50', group: 'PARTNER', monthly: 14999, upfront: 4500, mbps: 0, mins: 10000, tokens: '6M' },
+        { sku: 'IC_PARTNER_SOVEREIGN', group: 'PARTNER', monthly: 39999, upfront: 9500, mbps: 0, mins: 30000, tokens: '15M' }
+      ];
+
+      let skuFilter = 'ALL';
+      function zar(n) {
+        return 'R' + Number(n).toLocaleString('en-ZA');
+      }
+      function renderSkus() {
+        const tbody = document.getElementById('icSkuBody');
+        tbody.textContent = '';
+        const list = skuFilter === 'ALL' ? IC_SKUS : IC_SKUS.filter((s) => s.group === skuFilter);
+        list.forEach((s) => {
+          const tr = document.createElement('tr');
+          const cells = [
+            s.sku,
+            s.group,
+            zar(s.monthly) + ' / mo',
+            zar(s.upfront),
+            s.mbps > 0 ? s.mbps + ' Mbps' : 'Voice / AI',
+            s.mins.toLocaleString('en-ZA'),
+            s.tokens
+          ];
+          cells.forEach((val, idx) => {
+            const td = document.createElement('td');
+            if (idx === 0) td.className = 'mono';
+            if (idx === 2) td.style.cssText = 'color:#ffb703;font-weight:800;';
+            td.textContent = val;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+      document.querySelectorAll('[data-sku-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          skuFilter = btn.getAttribute('data-sku-filter') || 'ALL';
+          document.querySelectorAll('[data-sku-filter]').forEach((b) => {
+            b.className = b === btn ? 'btn btn-gold' : 'btn btn-cyan';
+          });
+          renderSkus();
+        });
+      });
+      renderSkus();
+
+      const CHAPTERS = [
+        { num: '01', time: '00:00', sec: 0, category: 'GOV_INVESTORS', badge: 'OPENING', audience: 'Global Vision & Ecosystem', img: './images/img_cmd_exterior.jpg', title: 'Built While the World Slept', summary: 'Six independent storefronts unified behind one sovereign operational backbone from Mount Edgecombe / uMhlanga (af-south-1).', rebuttal: 'Architecture Note: Separate storefronts focus on each buyer segment while sharing compliance, security & double-entry billing.' },
+        { num: '02', time: '00:10', sec: 10, category: 'GOV_INVESTORS', badge: 'LAUNCH PILOT', audience: 'ZA Pilot + US, GB, AU, CA', img: './images/img_cmd_aerial_night.jpg', title: 'Mount Edgecombe / uMhlanga HQ Hub', summary: 'Launch priority in Phoenix 4068, Blackburn & Newlands East plus international readiness for US, GB, AU & CA.', rebuttal: 'Honesty Gate: No provider service is represented as available at any address until verified via an authorised source.' },
+        { num: '03', time: '00:20', sec: 20, category: 'SCIENCE', badge: 'PHYSICS', audience: 'Engineers & Architects', img: './images/img_cmd_optical_tunnel.jpg', title: 'Shannon\u2013Hartley Throughput Law', summary: 'C = B \u00b7 log\u2082(1 + S/N): lowering optical loss and RF noise multiplies usable throughput per unit of spectrum.', rebuttal: 'Science Advantage: Signal hygiene beats blindly over-provisioning congested infrastructure.' },
+        { num: '04', time: '00:30', sec: 30, category: 'SCIENCE', badge: 'RF ESTIMATE', audience: 'Wireless & Field Engineers', img: './images/img_cmd_rf_lab.jpg', title: 'Friis FSPL, Fresnel F1 & Curvature', summary: 'Pre-deployment modeling of Free-Space Path Loss, k=4/3 Earth bulge & midpoint F1 Fresnel clearance.', rebuttal: 'Always labelled ESTIMATE until physical LOS survey & local type approval finish.' },
+        { num: '05', time: '00:40', sec: 40, category: 'SCIENCE', badge: 'POF-1 v2.0', audience: 'Hardware & ODM Buyers', img: './images/img_cmd_helipad_crown.jpg', title: 'Rain-Fade Margin & Azimuth Physics', summary: 'Automated reverse azimuth, elevation angle & atmospheric margin checks for 5.8 / 60 GHz blueprints.', rebuttal: 'Reduces misaligned truck rolls and unstable rainy-day deployments.' },
+        { num: '06', time: '00:50', sec: 50, category: 'CUSTOMERS', badge: 'CORE (01)', audience: 'Households & Customers', img: './images/img_cmd_atrium_lobby.jpg', title: 'Switch Universal CORE — Honest Fibre', summary: 'Switch True Fibre\u2122 (50M\u201310G blueprint), SwitchWAN\u2122 & transparent post-promo pricing.', rebuttal: 'Full upfront rate disclosure eliminates hidden lock-in surprises.' },
+        { num: '07', time: '01:00', sec: 60, category: 'CUSTOMERS', badge: 'eSIM + USSD', audience: 'Travellers & Rural Users', img: './images/img_cmd_courtyard_water.jpg', title: 'Digital QR eSIM & Offline USSD (*120*789#)', summary: 'GSMA SGP.22 LPA string provisioning blueprint + offline USSD PIN fallback.', rebuttal: 'Onboarding stays reachable even without an active data session or plastic SIM logistics.' },
+        { num: '08', time: '01:10', sec: 70, category: 'ILLUMINATED', badge: 'IC v6.0', audience: 'B2B Buyers & Investors', img: './images/img_cmd_noc_mezzanine.jpg', title: 'Illuminated-Connect: Zero-R0 Paid Core', summary: '17 Paid SKUs, ZERO free subscription tiers, mandatory upfront deposits & 7-day pilot HTTP 402 ESCROW_HOLD.', rebuttal: 'Profit Discipline: Zero free B2B tiers means every customer funds SLA capacity from day one.' },
+        { num: '09', time: '01:20', sec: 80, category: 'ILLUMINATED', badge: '5 MESH SKUs', audience: 'Homes, Solar & Fleet', img: './images/img_cmd_sky_lounge.jpg', title: '5 Mesh, Solar & 2.5G AirFiber Tiers', summary: 'Starter 250M (R299), Solar Lumen 500M (R499), Homestead 20km (R599), AirFiber 2.5G (R799) & Transit Fleet (R299).', rebuttal: 'Upfront refundable hardware deposits (R890\u2013R2,790) protect working capital.' },
+        { num: '10', time: '01:30', sec: 90, category: 'ILLUMINATED', badge: 'BPO + DESK', audience: 'Enterprises & Venues', img: './images/img_cmd_server_vault.jpg', title: '4 BPO Pods + 2 Commercial Desk SKUs', summary: 'Overflow R4,499, Startup R8,499, Growth R24,999, Enterprise Floor R79,999 + Venue Desk R699 & ZeroWire RIS R2,999.', rebuttal: 'Scales up to 1 Gbps symmetrical, 20,000 voice mins & 15M AI tokens per floor.' },
+        { num: '11', time: '01:40', sec: 100, category: 'ILLUMINATED', badge: 'WHOLESALE', audience: 'Carriers & Resellers', img: './images/img_cmd_interior_noc.jpg', title: '3 Wholesale + 3 Partner Reseller SKUs', summary: 'Wholesale: R12,999 / R34,999 / R69,999 (up to 200k mins) + Partner: Agency-10 R4,999, Reseller-50 R14,999, Sovereign R39,999.', rebuttal: 'High-leverage B2B channel multiplies distribution without scaling fixed retail overhead.' },
+        { num: '12', time: '01:50', sec: 110, category: 'ILLUMINATED', badge: '60 AI BOTS', audience: 'Sales & Ops Leaders', img: './images/img_cmd_ai_studio.jpg', title: '6 Squads \u00d7 10 Bots & 42 HTTPS Portals', summary: 'n8n 60-Bot Orchestrator sweeps curated official public HTTPS portals with zero scraped personal emails/phones.', rebuttal: 'Every CRM draft enters PENDING_CONSENT (consentGiven = false) protecting brand trust.' },
+        { num: '13', time: '02:00', sec: 120, category: 'ILLUMINATED', badge: '10 LAWS / 9 FX', audience: 'Global Compliance & CFOs', img: './images/img_cmd_security_bunker.jpg', title: '10-Jurisdiction & 9-Currency Engine', summary: 'ZAR, USD, GBP, EUR, AED, AUD, NGN, INR, BRL + SHA-256 contact hashing & EU AI Act Art. 50 disclosures.', rebuttal: 'POPIA, UK GDPR/PECR, TCPA/CCPA, PDPL, NDPA, DPDP, APPs & LGPD built directly into the route policy.' },
+        { num: '14', time: '02:10', sec: 130, category: 'CUSTOMERS', badge: 'NO 80/20 SPLIT', audience: 'Creators & Partners', img: './images/img_cmd_noc_mezzanine.jpg', title: 'SwitchStage\u2122 Flat Subscription Plans', summary: 'R0 / R299 / R799/mo target plans so creators & partners keep control of their revenue relationships.', rebuttal: 'Predictable flat plans outperform punitive percentage revenue taxes.' },
+        { num: '15', time: '02:20', sec: 140, category: 'B2B_PROVIDERS', badge: 'PROVIDERS', audience: 'MNOs, ISPs & WISPs', img: './images/img_cmd_interior_noc.jpg', title: 'Service Provider Distribution Layer', summary: 'Unified discovery, comparison, referral & activation API across 45 currencies.', rebuttal: 'Carriers keep authoritative control of feasibility, provisioning & SLAs.' },
+        { num: '16', time: '02:30', sec: 150, category: 'B2B_PROVIDERS', badge: 'COMMERCIAL', audience: 'Estates, Parks & MDU', img: './images/img_cmd_sky_lounge.jpg', title: 'Commercial, Industrial & MDU Continuity', summary: 'Bulk MDU fibre, SwitchLiFi\u2122 & omni-medium failover blueprints for high-density sites.', rebuttal: 'Reduces costly single-point-of-failure downtime across commercial estates.' },
+        { num: '17', time: '02:40', sec: 160, category: 'B2B_PROVIDERS', badge: 'DIV 08 AI', audience: 'Enterprise AI Teams', img: './images/img_cmd_ai_studio.jpg', title: 'Matrix GPT\u2122 & 12 AI Workforce Teams', summary: '75+ models (R0\u2013R4,999/mo tiers) + 12 controlled teams inside allowlists, budget caps & human approval locks.', rebuttal: 'Autonomous transfers, refunds & privileged edits are hard-blocked.' },
+        { num: '18', time: '02:50', sec: 170, category: 'SCIENCE', badge: 'ZERO-TRUST', audience: 'Security & Legal Teams', img: './images/img_cmd_security_bunker.jpg', title: 'Cryptography & 7-Language Opt-Out', summary: 'SHA-256 / SHA3-512 anti-rollback firmware checks + instant opt-out (stop, unsubscribe, opt out, pare, arreter, stopp).', rebuttal: 'Hardened HTTP security headers & sliding-window rate limits defend every route.' },
+        { num: '19', time: '03:00', sec: 180, category: 'GOV_INVESTORS', badge: 'GOVERNMENTS', audience: 'Regulators & Cities (195)', img: './images/img_cmd_layout_blueprint.jpg', title: 'Global Regulatory Geofencing', summary: 'ICASA (ZA), FCC (US), Ofcom (GB), ETSI (EU), ACMA (AU) & ISED (CA) with typeApprovalRequired = true.', rebuttal: 'preLicensedClaim is strictly false \u2014 every jurisdiction follows local law.' },
+        { num: '20', time: '03:10', sec: 190, category: 'GOV_INVESTORS', badge: 'FUNDERS', audience: 'Investors, DFIs & Sponsors', img: './images/img_cmd_boardroom.jpg', title: 'Why Funders Buy In — Jobs & Paid SKUs', summary: 'KZN youth AI-BPO + solar-installer pathways paired with zero-R0 B2B pricing & Checkbox != Proof gates.', rebuttal: 'Real impact thesis anchored by strict cash-protection controls.' },
+        { num: '21', time: '03:20', sec: 200, category: 'GOV_INVESTORS', badge: 'CAPITAL PLAN', audience: 'SEDFA / NYDA / TIA', img: './images/img_cmd_boardroom.jpg', title: 'R2.5M Target & Tranche Governance', summary: 'R2,000,000 SEDFA blended target, R300,000 private & R200,000 equipment sponsorship (TARGET_NOT_SECURED).', rebuttal: 'HTTP 409 blocks double-funding; verbal interest never booked as committed cash.' },
+        { num: '22', time: '03:30', sec: 210, category: 'GOV_INVESTORS', badge: '195 COUNTRIES', audience: 'Global Markets', img: './images/img_cmd_aerial_night.jpg', title: 'Every Border, Currency & AI Disclosure', summary: '195-country / 45-currency architecture + 10-jurisdiction localized AI disclosures incl. EU AI Act Art. 50.', rebuttal: 'Localization designed from day one avoids expensive global retrofits.' },
+        { num: '23', time: '03:40', sec: 220, category: 'SCIENCE', badge: 'LEDGER MATH', audience: 'CFOs & Auditors', img: './images/img_cmd_server_vault.jpg', title: 'HTTP 402 Escrow & Double-Entry Proof', summary: '\u03a3 Debits === \u03a3 Credits + 18-month Conservative/Base/Upside model starting strictly from ACTUAL R0.00.', rebuttal: 'Strict separation of ACTUAL, ESTIMATE & PROJECTION keeps board packs audit-ready.' },
+        { num: '24', time: '03:50', sec: 230, category: 'CUSTOMERS', badge: 'FINALE', audience: 'People, Providers & Possibilities', img: './images/img_cmd_exterior.jpg', title: 'Switch Universal Group — Complete Vision', summary: '\u00a9 2026 Switch Universal Connect Integrated (Pty) Ltd \u2022 Support: +27 73 377 7093 \u2022 USSD: *120*789#.', rebuttal: '6 independent storefronts, 9 entities, paid discipline & honest engineering worldwide.' }
+      ];
+
+      const grid = document.getElementById('chapterGrid');
+      const player = document.getElementById('cinemaPlayer');
+      const stage = document.getElementById('interactiveStage');
+      const stageImg = document.getElementById('stageImage');
+      const stageKicker = document.getElementById('stageKicker');
+      const stageTitle = document.getElementById('stageTitle');
+      const stageSummary = document.getElementById('stageSummary');
+      const stageProgressFill = document.getElementById('stageProgressFill');
+      const activeLabel = document.getElementById('activeChapterLabel');
+      const activeAudience = document.getElementById('activeChapterAudience');
+      const timecode = document.getElementById('chapterTimecode');
+      const statusPill = document.getElementById('cinemaStatusPill');
+      const modeMp4Btn = document.getElementById('modeMp4Btn');
+      const modeStoryBtn = document.getElementById('modeStoryBtn');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const muteToggleBtn = document.getElementById('muteToggleBtn');
+      const volSlider = document.getElementById('cinemaVolume');
+      const soundTestBtn = document.getElementById('soundTestBtn');
+
+      let currentFilter = 'ALL';
+      let activeIdx = 0;
+      let playbackMode = 'MP4'; // 'MP4' | 'INTERACTIVE'
+      let isInteractivePlaying = false;
+      let interactiveElapsedSec = 0;
+      let interactiveTimer = null;
+      let isMuted = false;
+      let volumeLevel = 1.0;
+      let audioCtx = null;
+      let ambientGain = null;
+      let ambientOscA = null;
+      let ambientOscB = null;
+      let mp4Failed = false;
+
+      function setStatus(text, tone) {
+        statusPill.textContent = text;
+        statusPill.className = 'status-pill' + (tone ? ' ' + tone : '');
+      }
+
+      function fmtTime(s) {
+        const clamped = Math.max(0, Math.floor(s || 0));
+        return String(Math.floor(clamped / 60)).padStart(2, '0') + ':' + String(clamped % 60).padStart(2, '0');
+      }
+
+      function ensureAudioCtx() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playSoundTestChime() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) {
+          setStatus('Web Audio unavailable in this browser', 'warn');
+          return;
+        }
+        const now = ctx.currentTime;
+        [261.63, 329.63, 392.0, 523.25].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.08 * Math.max(0.1, volumeLevel), now + idx * 0.08 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.7);
+        });
+        isMuted = false;
+        if (player) { player.muted = false; player.volume = volumeLevel; }
+        syncAudioButtons();
+        setStatus('Audio Test OK • Stereo Sound ON', 'live');
+      }
+
+      function startAmbientBed() {
+        if (isMuted) return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        stopAmbientBed();
+        ambientGain = ctx.createGain();
+        ambientGain.gain.setValueAtTime(0.03 * volumeLevel, ctx.currentTime);
+        ambientOscA = ctx.createOscillator();
+        ambientOscB = ctx.createOscillator();
+        ambientOscA.type = 'sine';
+        ambientOscB.type = 'triangle';
+        ambientOscA.frequency.setValueAtTime(110, ctx.currentTime);
+        ambientOscB.frequency.setValueAtTime(164.81, ctx.currentTime);
+        ambientOscA.connect(ambientGain);
+        ambientOscB.connect(ambientGain);
+        ambientGain.connect(ctx.destination);
+        ambientOscA.start();
+        ambientOscB.start();
+      }
+
+      function stopAmbientBed() {
+        try { if (ambientOscA) ambientOscA.stop(); } catch (_) {}
+        try { if (ambientOscB) ambientOscB.stop(); } catch (_) {}
+        ambientOscA = null;
+        ambientOscB = null;
+        ambientGain = null;
+      }
+
+      function speakChapter(ch) {
+        if (isMuted || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance('Chapter ' + ch.num + '. ' + ch.title + '. ' + ch.summary);
+          utter.rate = 0.98;
+          utter.volume = volumeLevel;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      function stopSpeech() {
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+      }
+
+      function syncAudioButtons() {
+        muteToggleBtn.textContent = isMuted ? 'Unmute Sound' : 'Mute Sound';
+        muteToggleBtn.className = isMuted ? 'ctrl-btn active' : 'ctrl-btn';
+        volSlider.value = String(volumeLevel);
+      }
+
+      function updateStageView(ch, elapsedInCh) {
+        stageKicker.textContent = 'CHAPTER ' + ch.num + ' / 24 \u2022 ' + ch.badge + ' \u2022 ' + ch.audience.toUpperCase();
+        stageTitle.textContent = ch.title;
+        stageSummary.textContent = ch.summary;
+        if (stageImg.getAttribute('src') !== ch.img) {
+          stageImg.src = ch.img;
+        }
+        const pct = Math.min(100, Math.max(0, (elapsedInCh / 10) * 100));
+        stageProgressFill.style.width = pct.toFixed(1) + '%';
+        stage.classList.toggle('playing', isInteractivePlaying);
+      }
+
+      function updateHeaderDisplay(ch, curSec) {
+        activeLabel.textContent = 'Chapter ' + ch.num + ' / 24 \u2014 ' + ch.title;
+        activeAudience.textContent = 'Audience: ' + ch.audience + ' \u2022 ' + ch.badge;
+        const dur = playbackMode === 'MP4' && Number.isFinite(player.duration) && player.duration > 0 ? player.duration : 240;
+        timecode.textContent = fmtTime(curSec !== undefined ? curSec : ch.sec) + ' / ' + fmtTime(dur);
+        updateStageView(ch, Math.max(0, (curSec !== undefined ? curSec : ch.sec) - ch.sec));
+      }
+
+      function stopInteractiveLoop() {
+        isInteractivePlaying = false;
+        if (interactiveTimer) { clearInterval(interactiveTimer); interactiveTimer = null; }
+        stopAmbientBed();
+        stopSpeech();
+        stage.classList.remove('playing');
+      }
+
+      function startInteractiveLoop() {
+        stopInteractiveLoop();
+        isInteractivePlaying = true;
+        playPauseBtn.textContent = 'Pause';
+        startAmbientBed();
+        speakChapter(CHAPTERS[activeIdx]);
+        setStatus(isMuted ? 'Interactive Cinema • Muted' : 'Interactive Cinema • Voice + Audio ON', isMuted ? 'warn' : 'live');
+        interactiveTimer = setInterval(() => {
+          interactiveElapsedSec += 0.25;
+          if (interactiveElapsedSec >= 240) {
+            interactiveElapsedSec = 240;
+            stopInteractiveLoop();
+            playPauseBtn.textContent = 'Replay';
+            setStatus('Presentation Complete • Tap Replay', 'warn');
+            return;
+          }
+          let idx = 0;
+          for (let i = 0; i < CHAPTERS.length; i++) {
+            if (interactiveElapsedSec >= CHAPTERS[i].sec) idx = i;
+          }
+          if (idx !== activeIdx) {
+            activeIdx = idx;
+            speakChapter(CHAPTERS[activeIdx]);
+            render();
+          }
+          updateHeaderDisplay(CHAPTERS[activeIdx], interactiveElapsedSec);
+        }, 250);
+      }
+
+      function setMode(nextMode, autoStart) {
+        playbackMode = nextMode;
+        const isMp4 = nextMode === 'MP4';
+        modeMp4Btn.className = isMp4 ? 'ctrl-btn active' : 'ctrl-btn';
+        modeStoryBtn.className = !isMp4 ? 'ctrl-btn active' : 'ctrl-btn';
+        modeMp4Btn.setAttribute('aria-selected', String(isMp4));
+        modeStoryBtn.setAttribute('aria-selected', String(!isMp4));
+
+        if (isMp4) {
+          stopInteractiveLoop();
+          stage.classList.remove('visible');
+          player.classList.remove('hidden');
+          if (!mp4Failed && autoStart) {
+            player.muted = isMuted;
+            player.volume = volumeLevel;
+            player.play().catch(() => {
+              setStatus('Tap Play to start 720p HD video & audio', 'warn');
+            });
+          } else {
+            setStatus(mp4Failed ? 'MP4 unavailable — switch to Interactive Cinema' : 'HD MP4 Ready • Audio ON', mp4Failed ? 'warn' : '');
+          }
+          playPauseBtn.textContent = player.paused ? 'Play' : 'Pause';
+        } else {
+          try { player.pause(); } catch (_) {}
+          player.classList.add('hidden');
+          stage.classList.add('visible');
+          interactiveElapsedSec = CHAPTERS[activeIdx].sec;
+          updateHeaderDisplay(CHAPTERS[activeIdx], interactiveElapsedSec);
+          if (autoStart) {
+            startInteractiveLoop();
+          } else {
+            playPauseBtn.textContent = 'Play';
+            setStatus('Interactive Cinema Ready • Voice + Audio', '');
+          }
+        }
+      }
+
+      function seekToIndex(idx, shouldPlay) {
+        activeIdx = (idx + CHAPTERS.length) % CHAPTERS.length;
+        const ch = CHAPTERS[activeIdx];
+        interactiveElapsedSec = ch.sec;
+        updateHeaderDisplay(ch, ch.sec);
+        if (playbackMode === 'MP4' && !mp4Failed) {
+          const maxSeek = Number.isFinite(player.duration) && player.duration > 0 ? player.duration - 0.5 : ch.sec;
+          try { player.currentTime = Math.min(ch.sec, Math.max(0, maxSeek)); } catch (_) {}
+          if (shouldPlay) {
+            player.muted = isMuted;
+            player.volume = volumeLevel;
+            player.play().then(() => {
+              playPauseBtn.textContent = 'Pause';
+              setStatus(isMuted ? 'Playing 720p HD • Muted' : 'Playing 720p HD • Audio ON', isMuted ? 'warn' : 'live');
+            }).catch(() => {
+              setMode('INTERACTIVE', true);
+            });
+          }
+        } else if (shouldPlay) {
+          startInteractiveLoop();
+        }
+        render();
+      }
+
+      function render() {
+        grid.textContent = '';
+        const list = currentFilter === 'ALL' ? CHAPTERS : CHAPTERS.filter((c) => c.category === currentFilter);
+        list.forEach((ch) => {
+          const globalIdx = CHAPTERS.findIndex((x) => x.num === ch.num);
+          const isActive = globalIdx === activeIdx;
+
+          const card = document.createElement('article');
+          card.className = 'chapter-card' + (isActive ? ' active' : '') + (ch.category === 'ILLUMINATED' ? ' ic-highlight' : '');
+
+          const thumb = document.createElement('div');
+          thumb.className = 'chapter-thumb';
+          const img = document.createElement('img');
+          img.src = ch.img; img.alt = ch.title; img.loading = 'lazy';
+          const tag = document.createElement('span');
+          tag.className = 'chapter-thumb-tag';
+          tag.textContent = 'CH ' + ch.num + ' \u2022 ' + ch.badge;
+          const tBadge = document.createElement('span');
+          tBadge.className = 'chapter-thumb-time';
+          tBadge.textContent = ch.time;
+          thumb.append(img, tag, tBadge);
+
+          const body = document.createElement('div');
+          body.className = 'chapter-body';
+          const meta = document.createElement('div');
+          meta.className = 'chapter-meta';
+          const audSpan = document.createElement('span');
+          audSpan.className = 'mono'; audSpan.textContent = ch.audience;
+          meta.appendChild(audSpan);
+
+          const h3 = document.createElement('h3');
+          h3.style.cssText = 'margin:0;font-size:15px;'; h3.textContent = ch.title;
+          const p = document.createElement('p');
+          p.className = 'status-note'; p.textContent = ch.summary;
+          const reb = document.createElement('div');
+          reb.className = 'rebuttal-box'; reb.textContent = ch.rebuttal;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = isActive ? 'btn btn-gold' : 'btn btn-cyan';
+          btn.style.marginTop = '4px';
+          btn.textContent = isActive ? 'Playing Chapter ' + ch.num + ' (' + ch.time + ')' : 'Jump to ' + ch.time;
+          btn.addEventListener('click', () => seekToIndex(globalIdx, true));
+
+          body.append(meta, h3, p, reb, btn);
+          card.append(thumb, body);
+          grid.appendChild(card);
+        });
+      }
+
+      player.addEventListener('loadedmetadata', () => {
+        mp4Failed = false;
+        player.muted = isMuted;
+        player.volume = volumeLevel;
+        updateHeaderDisplay(CHAPTERS[activeIdx], player.currentTime || 0);
+        setStatus('720p HD Ready (' + fmtTime(player.duration) + ') • Audio ON', '');
+      });
+      player.addEventListener('playing', () => {
+        playPauseBtn.textContent = 'Pause';
+        isMuted = player.muted || player.volume === 0;
+        syncAudioButtons();
+        setStatus(isMuted ? 'Playing 720p HD • Muted (tap Unmute)' : 'Playing 720p HD • Audio ON', isMuted ? 'warn' : 'live');
+      });
+      player.addEventListener('pause', () => {
+        if (playbackMode === 'MP4') playPauseBtn.textContent = 'Play';
+      });
+      player.addEventListener('volumechange', () => {
+        isMuted = player.muted || player.volume === 0;
+        if (player.volume > 0) volumeLevel = player.volume;
+        syncAudioButtons();
+        if (!player.paused && playbackMode === 'MP4') {
+          setStatus(isMuted ? 'Playing 720p HD • Muted' : 'Playing 720p HD • Audio ON', isMuted ? 'warn' : 'live');
+        }
+      });
+      player.addEventListener('error', () => {
+        mp4Failed = true;
+        setStatus('MP4 unavailable — switched to Interactive Cinema', 'warn');
+        setMode('INTERACTIVE', false);
+      });
+      player.addEventListener('timeupdate', () => {
+        if (playbackMode !== 'MP4') return;
+        const cur = player.currentTime || 0;
+        let idx = 0;
+        for (let i = 0; i < CHAPTERS.length; i++) {
+          if (cur >= CHAPTERS[i].sec) idx = i;
+        }
+        if (idx !== activeIdx) { activeIdx = idx; render(); }
+        updateHeaderDisplay(CHAPTERS[activeIdx], cur);
+      });
+
+      modeMp4Btn.addEventListener('click', () => setMode('MP4', false));
+      modeStoryBtn.addEventListener('click', () => setMode('INTERACTIVE', true));
+      playPauseBtn.addEventListener('click', () => {
+        if (playbackMode === 'MP4') {
+          if (mp4Failed) {
+            setMode('INTERACTIVE', true);
+            return;
+          }
+          if (player.paused) {
+            ensureAudioCtx();
+            player.muted = isMuted;
+            player.volume = volumeLevel;
+            player.play().catch(() => {
+              mp4Failed = true;
+              setMode('INTERACTIVE', true);
+            });
+          } else {
+            player.pause();
+          }
+        } else {
+          if (isInteractivePlaying) {
+            stopInteractiveLoop();
+            playPauseBtn.textContent = 'Play';
+            setStatus('Interactive Cinema Paused', '');
+          } else {
+            if (interactiveElapsedSec >= 240) { interactiveElapsedSec = 0; activeIdx = 0; render(); }
+            startInteractiveLoop();
+          }
+        }
+      });
+      muteToggleBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        if (!isMuted && volumeLevel < 0.1) volumeLevel = 1.0;
+        if (player) { player.muted = isMuted; player.volume = volumeLevel; }
+        if (ambientGain && audioCtx) {
+          ambientGain.gain.setValueAtTime(isMuted ? 0 : 0.03 * volumeLevel, audioCtx.currentTime);
+        }
+        if (isMuted) stopSpeech();
+        else if (playbackMode === 'INTERACTIVE' && isInteractivePlaying) {
+          startAmbientBed();
+          speakChapter(CHAPTERS[activeIdx]);
+        }
+        syncAudioButtons();
+        setStatus(isMuted ? 'Audio Muted — tap Unmute Sound' : 'Audio ON (' + Math.round(volumeLevel * 100) + '%)', isMuted ? 'warn' : 'live');
+      });
+      volSlider.addEventListener('input', () => {
+        volumeLevel = Math.max(0, Math.min(1, parseFloat(volSlider.value) || 0));
+        isMuted = volumeLevel === 0;
+        if (player) { player.volume = volumeLevel; player.muted = isMuted; }
+        if (ambientGain && audioCtx) {
+          ambientGain.gain.setValueAtTime(isMuted ? 0 : 0.03 * volumeLevel, audioCtx.currentTime);
+        }
+        syncAudioButtons();
+      });
+      soundTestBtn.addEventListener('click', playSoundTestChime);
+
+      document.getElementById('prevChapterBtn').addEventListener('click', () => seekToIndex(activeIdx - 1, true));
+      document.getElementById('nextChapterBtn').addEventListener('click', () => seekToIndex(activeIdx + 1, true));
+      document.getElementById('jumpIcBtn').addEventListener('click', () => seekToIndex(7, true));
+      document.getElementById('copyTimeBtn').addEventListener('click', (e) => {
+        const ch = CHAPTERS[activeIdx];
+        const share = 'Switch Universal 24-Chapter Conceptual Film — Chapter ' + ch.num + ' (' + ch.time + '): ' + ch.title;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(share).then(() => {
+            e.currentTarget.textContent = 'Copied!';
+            setTimeout(() => { e.currentTarget.textContent = 'Copy Timestamp'; }, 1600);
+          }).catch(() => {});
+        }
+      });
+
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter') || 'ALL';
+          document.querySelectorAll('[data-filter]').forEach((b) => {
+            b.className = b === btn ? 'btn btn-gold' : 'btn btn-cyan';
+          });
+          render();
+        });
+      });
+
+      const showcaseVideo = document.getElementById('showcasePlayer');
+      const showcaseLabel = document.getElementById('showcaseActiveLabel');
+      const showcaseBtns = Array.from(document.querySelectorAll('[data-sc-sec]'));
+      showcaseBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sec = parseFloat(btn.getAttribute('data-sc-sec') || '0');
+          const lbl = btn.getAttribute('data-sc-lbl') || '';
+          if (showcaseVideo) {
+            showcaseVideo.currentTime = sec;
+            showcaseVideo.play().catch(() => {});
+          }
+          if (showcaseLabel && lbl) showcaseLabel.textContent = lbl;
+          showcaseBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      if (showcaseVideo && showcaseBtns.length > 0) {
+        showcaseVideo.addEventListener('timeupdate', () => {
+          const t = showcaseVideo.currentTime || 0;
+          let activeBtn = showcaseBtns[0];
+          for (let i = 0; i < showcaseBtns.length; i++) {
+            const s = parseFloat(showcaseBtns[i].getAttribute('data-sc-sec') || '0');
+            if (t >= s) activeBtn = showcaseBtns[i];
+          }
+          const lbl = activeBtn.getAttribute('data-sc-lbl') || '';
+          if (showcaseLabel && lbl && showcaseLabel.textContent !== lbl) {
+            showcaseLabel.textContent = lbl;
+          }
+          showcaseBtns.forEach((b) => b.classList.toggle('active', b === activeBtn));
+        });
+      }
+
+      const docVideo = document.getElementById('doc1080Player');
+      const docLabel = document.getElementById('docActiveLabel');
+      const docBtns = Array.from(document.querySelectorAll('[data-doc-sec]'));
+      docBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sec = parseFloat(btn.getAttribute('data-doc-sec') || '0');
+          const lbl = btn.getAttribute('data-doc-lbl') || '';
+          if (docVideo) {
+            docVideo.currentTime = sec;
+            docVideo.play().catch(() => {});
+          }
+          if (docLabel && lbl) docLabel.textContent = lbl;
+          docBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+      if (docVideo && docBtns.length > 0) {
+        docVideo.addEventListener('timeupdate', () => {
+          const t = docVideo.currentTime || 0;
+          let activeBtn = docBtns[0];
+          for (let i = 0; i < docBtns.length; i++) {
+            const s = parseFloat(docBtns[i].getAttribute('data-doc-sec') || '0');
+            if (t >= s) activeBtn = docBtns[i];
+          }
+          const lbl = activeBtn.getAttribute('data-doc-lbl') || '';
+          if (docLabel && lbl && docLabel.textContent !== lbl) docLabel.textContent = lbl;
+          docBtns.forEach((b) => b.classList.toggle('active', b === activeBtn));
+        });
+      }
+
+      const GALLERY_ASSETS = [
+        // 22 Studio Reels (1080p Documentary + Compiled v6 Exec Reel + 8 brand-new v6 executive clips + 12 previous studio clips)
+        { group: 'STUDIO', kind: 'video', src: './assets/switch_universal_documentary_1080p_v7.mp4', title: 'Live-Action Documentary Master v7 (1080p • 2:56)', sub: 'Native 1920×1080 Full HD film — aerial South Africa, CORE racks, Care BPO, SwitchGPT, SwitchList, Voyage, Wealth, Research & Five Official O\'s.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/switch_universal_executive_reel_v6.mp4', title: 'Executive Studio Reel v6 — All 10 Clips (0:57 HD)', sub: 'Master-cut 1280×720 HD reel combining all 10 studio clips with smooth crossfades, vivid grade, glass HUD & EBU R128 mastering.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/811798215_1798482216450416_43154b23.mp4', title: 'The Challenge — Fragmented Digital Services', sub: 'New v6 studio clip — illustrating today’s fragmented digital ecosystems unified by Switch.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/252900121_1798482206629156_6bab283f.mp4', title: 'The Solution — One Group. Nine Focused Divisions.', sub: 'New v6 studio clip — infinity loop uniting all nine independent Switch Universal Group divisions.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/123631667_1798482244655512_e393dac8.mp4', title: 'The Opportunity — A Connected Ecosystem', sub: 'New v6 studio clip — glowing connectivity nodes expanding across Africa & emerging markets.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/530536826_1798482371460690_a799dc7d.mp4', title: 'Market Opportunity — 195+ Countries. 45 Currencies.', sub: 'New v6 studio clip — global corridor & multi-currency blueprint map.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/111703501_1798482350954073_c5fc4fec.mp4', title: 'International Vision — A Global Digital Gateway', sub: 'New v6 studio clip — connecting Africa to global enterprise corridors.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/29817005_1798482319277834_6692875b.mp4', title: 'Partnerships — Together We Go Further', sub: 'New v6 studio clip — strategic commercial partnership handshake in skyline glass tower.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/569192339_1798482343844984_0ccbf991.mp4', title: 'Funding Proposal — R2.5M Target (NOT SECURED)', sub: 'New v6 studio clip — conceptual funding overview; baseline ACTUAL R0.00, TARGET_NOT_SECURED.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/869905576_1798482400479237_dff6e889.mp4', title: 'Our Mission — Innovate. Connect. Empower.', sub: 'New v6 studio clip — leadership skyline vision closing the executive sequence.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/382431469_1798403689591340_52d74d5f.mp4', title: 'Switch Universal Launch — One Connected World', sub: 'v4/v6 studio clip — metallic S orbiting Earth with solar-flare rocket launch.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/791324870_1798223063605999_ff02f3a0.mp4', title: 'Global Vision — Orbital Earth Horizon', sub: 'Original 10s studio clip — orbital connectivity arc across continents.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/switch_universal_motion_reel_16x9.mp4', title: 'SwitchUniversal Kinetic Motion Reel', sub: '11s ecosystem identity reel framed cleanly for 16:9 widescreen displays.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/174567414_1798223085939305_266c7aa1.mp4', title: 'Switch Core — City Fibre Gateway', sub: 'Original studio clip — metro fibre pathways linking homes & business.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/227732713_1798310731705294_16e0c158.mp4', title: 'AETHER-NeT SUPER — Connectivity Grid', sub: 'Original studio clip — resilient wholesale & enterprise connectivity.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/746644214_1798310840347388_f89b31c0.mp4', title: 'Illuminated Connect — Light & Optical Wireless', sub: 'Original studio clip — golden optical beams across modern city skylines.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/156915248_1798310963636542_9ea38f7c.mp4', title: 'Matrix GPT — Responsible Adaptive AI', sub: 'Original studio clip — neural data visualisations with human oversight.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/594501087_1798311038580950_fbeae5e3.mp4', title: 'Smart Cities & Global Connectivity', sub: 'Original studio clip — urban civic resilience & digital infrastructure.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/517956113_1798403576004316_942f74e7.mp4', title: 'Switch Care BPO — Support That Connects', sub: 'Studio clip — specialist with holographic world map & voice waveforms.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/597466256_1798403561129494_b6ec4198.mp4', title: 'SwitchList Universal — Commerce Without Borders', sub: 'Studio clip — connected marketplace concept with drones & mobile checkout.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/444021643_1798403603224480_2ab2c5b1.mp4', title: 'SwitchWealth Universal — Non-Custodial Fintech', sub: 'v4/v6 studio clip — golden globe concept for consent-led FSP referrals.' },
+        { group: 'STUDIO', kind: 'video', src: './assets/aistudio/284631888_1798403519330849_a1718bc2.mp4', title: 'Switch Research — Innovating the Future', sub: 'Studio clip — researchers shaping holographic cyan R&D nodes.' },
+        // 13 New v4 Visuals
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_group_poster_16.jpg', title: '16-Panel Investor & Vision Poster (2026)', sub: 'All 9 divisions, prototype-stage honesty note & R2.5M target overview.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_brand_sheet.jpg', title: 'Switch Universal Group Brand Identity Sheet', sub: 'Unified visual marks for core divisions & www.switchuniversal.group.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_smart_home_family.jpg', title: 'Smart Home Connected Living', sub: 'Family relaxing inside an intelligent holographic home connectivity fabric.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_ai_ops_center.jpg', title: 'AI-Powered Operations Centre', sub: 'Human specialists collaborating beside calm automation at sunrise.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_esim_holo_phone.jpg', title: 'Digital eSIM Hologram Concept', sub: 'Borderless digital eSIM activation replacing plastic SIM queues.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_bpo_agent_desk.jpg', title: 'Switch Care BPO Specialist Desk', sub: 'Dedicated human care agents at dual-monitor support stations.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_switchlist_dashboard.jpg', title: 'SwitchList Merchant Console (Concept)', sub: 'Brand-clean merchant catalogue & inventory workspace — not live sales.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_global_logistics_map.jpg', title: 'Global Freight Corridor Map (Concept)', sub: 'Clean multi-modal logistics tracking mockup across air, sea & land.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_network_telemetry_clean.jpg', title: 'AETHER-NeT Core Node Telemetry (Concept)', sub: 'Clean simulated downlink, uplink, latency & signal quality gauges.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_speed_gauge_clean.jpg', title: 'AETHER-NeT Speed Concept Dashboard', sub: 'English-labelled bandwidth, 4K HDR streaming & low-jitter concept view.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_tablet_tracking.jpg', title: 'Tablet Order Tracking UI (Concept)', sub: 'Warehouse-to-customer route visibility on mobile tablet displays.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_order_history_dark.jpg', title: 'Dark Order History & Dispatch View', sub: 'Minimalist dark-mode dispatch and fulfilment timeline concept.' },
+        { group: 'NEW_V4', kind: 'img', src: './images/v4_delivery_map_light.jpg', title: 'Light-Mode Delivery Route Map', sub: 'Clean urban courier map concept for local last-mile visibility.' },
+        // 21 Global & HQ Command Centre Architectural Scenes
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/global_people_homes.jpg', title: 'Global Communities & Homes', sub: 'Connecting households worldwide across urban & rural communities.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/global_businesses_trade.jpg', title: 'Global Business & Cross-Border Trade', sub: 'Enterprise logistics, trade hubs & digital commerce.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/global_enterprise_bpo.jpg', title: 'Global Enterprise BPO Operations', sub: 'Multilingual enterprise care across international timezones.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/global_governments_cities.jpg', title: 'Governments & Smart Cities', sub: 'Civic broadband, public Wi-Fi & resilient city infrastructure.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/global_healthcare_edu.jpg', title: 'Healthcare & Digital Education', sub: 'Low-latency connectivity supporting clinics & classrooms.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/global_subsea_satellite.jpg', title: 'Subsea Cables & Orbital Relays', sub: 'International carrier grid blueprint spanning 195 countries.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_exterior.jpg', title: 'Command HQ Exterior Concept', sub: 'Architectural vision for Switch Universal Group flagship headquarters.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_aerial_night.jpg', title: 'Command HQ Aerial Night View', sub: 'Illuminated campus blueprint at dusk.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_interior_noc.jpg', title: 'Network Operations Centre (NOC)', sub: '24/7 unified oversight wall concept.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_noc_mezzanine.jpg', title: 'NOC Mezzanine Command Deck', sub: 'Layered operational supervision balcony concept.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_ai_studio.jpg', title: 'AI Engineering & Safeguard Studio', sub: 'Human-in-the-loop AI workflow studio concept.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_optical_tunnel.jpg', title: 'Optical Backbone Tunnel Concept', sub: 'High-capacity photonics fibre pathway visual.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_rf_lab.jpg', title: 'RF & Hardware Testing Lab', sub: 'Type-approval R&D lab concept for ICASA / FCC / Ofcom / ETSI.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_server_vault.jpg', title: 'Sovereign Server Vault Concept', sub: 'Encrypted regional compute & storage blueprint.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_security_bunker.jpg', title: 'Security Operations Bunker', sub: 'Hardened zero-trust cybersecurity response room concept.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_atrium_lobby.jpg', title: 'HQ Atrium Lobby Concept', sub: 'Welcoming architectural atrium for partners & teams.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_boardroom.jpg', title: 'Executive Governance Boardroom', sub: 'Strategic oversight & investor briefing room concept.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_courtyard_water.jpg', title: 'Campus Courtyard & Water Feature', sub: 'Calm sustainable architectural space concept.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_helipad_crown.jpg', title: 'Helipad Crown Rooftop Concept', sub: 'Flagship skyline architectural concept.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_layout_blueprint.jpg', title: 'Architectural Site Blueprint', sub: 'Campus master layout diagram concept.' },
+        { group: 'GLOBAL_HQ', kind: 'img', src: './images/img_cmd_sky_lounge.jpg', title: 'Executive Sky Lounge Concept', sub: 'Partner collaboration lounge overlooking the skyline.' },
+        // 15 Previous Uploads & Human-Interaction Scenes
+        { group: 'PREV', kind: 'img', src: './images/upload_bpo_holo_team.jpg', title: 'SwitchCare Holographic Support Pods', sub: '24/7 customer care specialists empowered with live visual context.' },
+        { group: 'PREV', kind: 'img', src: './images/upload_omnichannel_wall.jpg', title: 'Omni-Channel Operations Command Wall', sub: 'Live multi-participant video, messaging queues, email & SLA telemetry.' },
+        { group: 'PREV', kind: 'img', src: './images/upload_ai_voice_clean.jpg', title: 'SwitchCare AI Voice & Opt-Out Routing', sub: 'English-branded consent-first voice routing with POPIA & 7 stop-words.' },
+        { group: 'PREV', kind: 'img', src: './images/upload_global_fibre_map.jpg', title: 'Global Fibre Conduits & Routing Map', sub: 'Subsea & terrestrial connectivity blueprint linking 195 countries.' },
+        { group: 'PREV', kind: 'img', src: './images/upload_optical_core_grid.jpg', title: 'High-Capacity Optical Core Backbone', sub: 'Photonics & regional exchange architecture supporting AETHER-NeT.' },
+        { group: 'PREV', kind: 'img', src: './images/interact_home_fibre_family.jpg', title: 'Connected Homes & Families', sub: 'Switch True Fibre for 4K streaming, work & study.' },
+        { group: 'PREV', kind: 'img', src: './images/interact_esim_traveller.jpg', title: 'Global Travel & QR eSIMs', sub: 'Instant digital QR eSIM activation on arrival.' },
+        { group: 'PREV', kind: 'img', src: './images/interact_creator_switchstage.jpg', title: 'Creators & SwitchStage', sub: 'Flat creator subscriptions paired with SwitchTV.' },
+        { group: 'PREV', kind: 'img', src: './images/interact_sme_retail_pos.jpg', title: 'SMEs & Smart Retail POS', sub: 'Resilient fibre & tap-to-pay checkout for shops.' },
+        { group: 'PREV', kind: 'img', src: './images/interact_ai_edge_engineer.jpg', title: 'Edge AI & Decision Lab', sub: 'EmbeddingGemma 2, FunctionGemma & local routing.' },
+        { group: 'PREV', kind: 'img', src: './images/interact_telehealth_clinic.jpg', title: 'Telehealth & Connected Clinics', sub: 'Low-latency remote consultations & education.' },
+        { group: 'PREV', kind: 'img', src: './images/interact_bpo_care_team.jpg', title: 'SwitchCare BPO & Academy', sub: 'Bilingual English & isiZulu human-first care.' },
+        { group: 'PREV', kind: 'img', src: './images/interact_gov_smartcity_ops.jpg', title: 'Governments & Smart Cities', sub: 'Civic broadband, public Wi-Fi & resilience.' },
+        { group: 'PREV', kind: 'img', src: './images/interact_marketplace_delivery.jpg', title: 'SwitchList Safe-Escrow Trade', sub: 'Non-custodial local marketplace verification.' },
+        { group: 'PREV', kind: 'img', src: './images/interact_global_devices_collab.jpg', title: 'Any Device Cross-Platform Web App', sub: 'Windows, macOS, Linux, Apple & Android teams.' }
+      ];
+      const mgGrid = document.getElementById('mediaGalleryGrid');
+      const lb = document.getElementById('suLightbox');
+      const lbImg = document.getElementById('suLightboxImg');
+      const lbTitle = document.getElementById('suLightboxTitle');
+      const lbSub = document.getElementById('suLightboxSub');
+      const lbClose = document.getElementById('suLightboxClose');
+      let mgFilter = 'ALL';
+      function renderGallery() {
+        if (!mgGrid) return;
+        const rows = GALLERY_ASSETS.filter((a) => mgFilter === 'ALL' || a.group === mgFilter);
+        mgGrid.replaceChildren(...rows.map((a) => {
+          const card = document.createElement('article');
+          card.className = 'media-tile';
+          if (a.kind === 'video') {
+            const v = document.createElement('video');
+            v.src = a.src; v.controls = true; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+            card.appendChild(v);
+          } else {
+            const img = document.createElement('img');
+            img.src = a.src; img.alt = a.title; img.loading = 'lazy';
+            card.appendChild(img);
+            card.addEventListener('click', () => {
+              lbImg.src = a.src; lbImg.alt = a.title;
+              lbTitle.textContent = a.title; lbSub.textContent = a.sub;
+              lb.classList.add('open');
+            });
+          }
+          const body = document.createElement('div');
+          body.className = 'media-tile-body';
+          const tag = document.createElement('span');
+          tag.className = (a.group === 'STUDIO' || a.group === 'NEW_V4') ? 'pill-mini gold' : 'pill-mini';
+          tag.style.alignSelf = 'flex-start';
+          tag.textContent = a.group === 'STUDIO' ? 'STUDIO REEL' : (a.group === 'NEW_V4' ? 'NEW v4 VISUAL' : (a.group === 'GLOBAL_HQ' ? 'GLOBAL & HQ' : 'HUMAN & OPS'));
+          const t = document.createElement('h3');
+          t.className = 'media-tile-title'; t.textContent = a.title;
+          const s = document.createElement('p');
+          s.className = 'media-tile-sub'; s.textContent = a.sub;
+          body.append(tag, t, s);
+          card.appendChild(body);
+          return card;
+        }));
+      }
+      document.querySelectorAll('[data-mg-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mgFilter = btn.getAttribute('data-mg-filter') || 'ALL';
+          document.querySelectorAll('[data-mg-filter]').forEach((b) => {
+            b.className = b === btn ? 'btn btn-gold' : 'btn btn-cyan';
+          });
+          renderGallery();
+        });
+      });
+      if (lbClose) lbClose.addEventListener('click', () => lb.classList.remove('open'));
+      if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb) lb.classList.remove('open'); });
+
+      syncAudioButtons();
+      updateHeaderDisplay(CHAPTERS[0], 0);
+      render();
+      renderGallery();
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

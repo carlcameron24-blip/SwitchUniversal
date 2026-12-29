@@ -1,14 +1,14 @@
 (() => {
   const entities = [
-    { name: "Switch Universal CORE", role: "Identity, provider discovery, comparisons & AS329000 BGP backbone.", gold: false },
-    { name: "Switch Care Universal BPO", role: "AI-assisted customer service, contact-centre workflows & escalation.", gold: false },
-    { name: "SwitchGPT", role: "Gemini-powered AI assistant ecosystem with App Check protection.", gold: false },
-    { name: "SwitchList Universal", role: "Non-custodial digital marketplace connecting buyers & sellers.", gold: false },
-    { name: "SwitchWealth Universal", role: "Consent-based referrals to authorised financial partners.", gold: false },
-    { name: "SwitchVoyage & Insure", role: "Travel discovery & authorised insurance broker referrals.", gold: false },
-    { name: "Switch Research", role: "Market intelligence, LiFi mesh R&D & commercial analytics.", gold: true },
-    { name: "AETHER-NeT SUPER (v8)", role: "Global VNO, net P&L engine, playbooks & 15 AI specialists.", gold: true },
-    { name: "Illuminated-Connect (v6.0)", role: "Core Sovereign AI-BPO, Zero-R0 17 SKUs, 60 bots, 10-region policy & HTTP 402 escrow.", gold: false }
+    { name: "Switch Universal CORE", role: "AS329000 BGP backbone, 195 countries, 45 currencies & SwitchID PQC-1024.", gold: false },
+    { name: "SwitchCare Universal BPO", role: "24/7 omnichannel care, coaching & SLA escalation.", gold: false },
+    { name: "SwitchGPT & The Matrix GPT™", role: "Live Gemini AI assistant + 75+ multi-model gateway via server-side env keys.", gold: false },
+    { name: "SwitchList Universal", role: "Non-custodial Safe-Escrow 2.0 marketplace with live WebRTC & HTTP 402 locks.", gold: false },
+    { name: "SwitchWealth Universal", role: "Consent-based FSP referrals only; strictly compliance-gated against deposit-taking, custody, or yield promises.", gold: false },
+    { name: "SwitchVoyage & Insure", role: "195-country eSIM/travel discovery & authorised broker referrals (zero underwriting).", gold: false },
+    { name: "Switch Research", role: "Market intelligence, LiFi mesh & Quantum QAOA R&D, POF-1 Omni-Fabric blueprints.", gold: true },
+    { name: "AETHER-NeT SUPER (v8)", role: "Global VNO, AETHER-ORBIT-SDN, 18 streams, 9 playbooks & 15 AI specialists.", gold: true },
+    { name: "Illuminated-Connect (v6.0)", role: "Sovereign Master OS, SIO-ENERGY-GRID, 17 paid SKUs, 60 bots, 42 portals & HTTP 402 escrow.", gold: false }
   ];
 
   const artifacts = [
@@ -44,49 +44,62 @@
 
   const entityGrid = document.getElementById("entityGrid");
   if (entityGrid) {
-    entityGrid.innerHTML = entities
-      .map(
-        (item) => `
-        <article class="mini-card${item.gold ? " gold" : ""}">
-          <h3>${item.name}</h3>
-          <p>${item.role}</p>
-        </article>`
-      )
-      .join("");
+    entityGrid.textContent = "";
+    entities.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = item.gold ? "mini-card gold" : "mini-card";
+      const h3 = document.createElement("h3");
+      h3.textContent = item.name;
+      const p = document.createElement("p");
+      p.textContent = item.role;
+      card.append(h3, p);
+      entityGrid.appendChild(card);
+    });
   }
 
   const artifactGrid = document.getElementById("artifactGrid");
   if (artifactGrid) {
-    artifactGrid.innerHTML = artifacts
-      .map(
-        (art) => `
-        <article class="mini-card">
-          <h3>${art.title}</h3>
-          <p>${art.desc}</p>
-          <div class="actions">
-            <a class="btn ${art.openInNewTab ? "btn-gold" : "btn-cyan"}"
-               href="${art.file}"
-               ${art.openInNewTab ? 'target="_blank" rel="noopener"' : "download"}>
-              ${art.actionLabel}
-            </a>
-          </div>
-        </article>`
-      )
-      .join("");
+    artifactGrid.textContent = "";
+    artifacts.forEach((art) => {
+      const card = document.createElement("article");
+      card.className = "mini-card";
+      const h3 = document.createElement("h3");
+      h3.textContent = art.title;
+      const p = document.createElement("p");
+      p.textContent = art.desc;
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      const link = document.createElement("a");
+      link.className = art.openInNewTab ? "btn btn-gold" : "btn btn-cyan";
+      link.href = art.file;
+      if (art.openInNewTab) {
+        link.target = "_blank";
+        link.rel = "noopener";
+      } else {
+        link.setAttribute("download", "");
+      }
+      link.textContent = art.actionLabel;
+      actions.appendChild(link);
+      card.append(h3, p, actions);
+      artifactGrid.appendChild(card);
+    });
   }
 
   const video = document.getElementById("brandFilm");
   const status = document.getElementById("filmStatus");
   if (video && status) {
+    const syncState = () => {
+      if (video.paused || video.ended) return;
+      status.textContent = video.muted || video.volume === 0 ? "Playing • Muted" : "Playing • Audio ON";
+    };
     video.addEventListener("loadedmetadata", () => {
       const total = Math.round(video.duration || 0);
       const mins = Math.floor(total / 60);
       const secs = String(total % 60).padStart(2, "0");
-      status.textContent = `Loaded • ${mins}:${secs}`;
+      status.textContent = `Loaded • ${mins}:${secs} • Audio ON`;
     });
-    video.addEventListener("play", () => {
-      status.textContent = "Playing";
-    });
+    video.addEventListener("play", syncState);
+    video.addEventListener("volumechange", syncState);
     video.addEventListener("pause", () => {
       status.textContent = "Paused";
     });
@@ -94,7 +107,7 @@
       status.textContent = "Finished";
     });
     video.addEventListener("error", () => {
-      status.textContent = "Use Download MP4";
+      status.textContent = "Open Cinema Studio";
     });
   }
 })();

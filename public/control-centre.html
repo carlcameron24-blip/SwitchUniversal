@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Switch Universal Group — Enterprise Control Centre</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring"><img src="./logo.png" alt="Switch Universal Group Official Logo" /></div>
+      <div>
+        <div class="brand-title">SWITCH UNIVERSAL ENTERPRISE CONTROL CENTRE</div>
+        <div class="brand-sub">9 Independent Subsidiaries &bull; 10 RBAC Roles &bull; 17 Universal Actions &bull; DRY_RUN_ONLY Default</div>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="badge-cyan" href="./index.html" style="text-decoration:none;">CORE HUB</a>
+      <a class="badge-cyan" href="./edge-gallery.html" style="text-decoration:none;">EDGE LAB</a>
+      <a class="badge-gold" href="./super-maximum-v70.html" style="text-decoration:none;">V70 MAX</a>
+      <a class="badge-gold" href="./videos.html#showcase-film" style="text-decoration:none;">5:45 FILM</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">NON-CUSTODIAL &bull; ACTUAL R0.00 BASELINE &bull; R2,500,000 TARGET_NOT_SECURED &bull; PLANNED AWS AF-SOUTH-1</p>
+      <h1>One Group. One Connected World.</h1>
+      <p class="lead">
+        Truthful enterprise readiness console across all 9 independent subsidiaries, keeping <code>SWITCH_CORE</code>,
+        <code>ILLUMINATED_CONNECT</code>, <code>AETHER_NET_SUPER</code>, and <code>MATRIX_GPT</code> storefronts separate
+        until approved Phase 2+ milestones. Protected operations enforce server-side authentication, 10-role RBAC, and human approval.
+      </p>
+      <div class="grid-3" id="ccKpis" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>9 Independent Subsidiaries — Truthful Readiness Matrix</h2>
+        <span class="tag-cyan">SEPARATE STOREFRONTS</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Subsidiary</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Status</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Impl / Test / Conn / Dep</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Outstanding Dependencies</th>
+            </tr>
+          </thead>
+          <tbody id="subsidiariesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section card">
+      <div class="grid-2" style="gap:14px;">
+        <div>
+          <p class="eyebrow">PART 6 &bull; SWITCH UNIVERSAL ACTIONS (17 TYPED ACTIONS)</p>
+          <h2>Action Registry &amp; Interpreter Preview</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <input id="actionPrompt" type="text" placeholder="e.g. search video moments for five official, or create support ticket" style="flex:1;min-width:180px;padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+            <button type="button" class="btn btn-gold" id="interpretBtn">Interpret</button>
+          </div>
+          <pre id="actionOutput" style="background:#050a18;border:1px solid #1c2c58;border-radius:8px;padding:10px;font-size:11px;white-space:pre-wrap;color:#22d3ee;margin:0;min-height:80px;">Enter a command to preview typed routing. Live execution requires server-side Bearer authentication.</pre>
+          <div id="actionsList" style="margin-top:10px;max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+
+        <div>
+          <p class="eyebrow">PART 7 &bull; UNIVERSAL AI KNOWLEDGE RAG &amp; RBAC</p>
+          <h2>10 Enterprise Roles &amp; Subsidiary Scope</h2>
+          <div id="rolesList" style="max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card">
+      <div class="grid-2" style="gap:14px;">
+        <div>
+          <p class="eyebrow">PART 8 &bull; MEDIA INTELLIGENCE</p>
+          <h2>Indexed Assets &amp; Rights Register</h2>
+          <div id="mediaList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+        <div>
+          <p class="eyebrow">PART 10 &bull; INTERNATIONAL EXPANSION TARGETS</p>
+          <h2>Priority Launch Focus (Non-Live Until Verified)</h2>
+          <div id="countriesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="legal">TRUTHFUL REPORTING: Settled revenue baseline is ACTUAL R0.00. All roadmap counts (195+ countries, 45 currencies) are targets, not active availability. Sensitive automations default to DRY_RUN_ONLY.</p>
+    <p class="copyright">&copy; 2026 Switch Universal Connect Integrated (Pty) Ltd &mdash; CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</p>
+  </footer>
+
+  <script>
+    (() => {
+      const el = (id) => document.getElementById(id);
+
+      const fallbackSubsidiaries = [
+        { subsidiaryCode: "SWITCH_CORE", displayName: "Switch Universal Core", storefrontPath: "/index.html", commercialStatus: "TESTED_INTERNAL", implemented: true, tested: true, connected: false, deployed: false, outstandingDependencies: ["PostgreSQL 17 RDS", "Signed ISP/FNO contracts"] },
+        { subsidiaryCode: "SWITCH_CARE_BPO", displayName: "Switch Care BPO", storefrontPath: "/crm-global-leads.html", commercialStatus: "TESTED_INTERNAL", implemented: true, tested: true, connected: false, deployed: false, outstandingDependencies: ["SIP trunk credentials", "TURN server"] },
+        { subsidiaryCode: "SWITCH_GPT", displayName: "Switch GPT / Matrix GPT", storefrontPath: "/matrix-gpt.html", commercialStatus: "TESTED_INTERNAL", implemented: true, tested: true, connected: false, deployed: false, outstandingDependencies: ["Server-side GEMINI_API_KEY", "pgvector"] },
+        { subsidiaryCode: "SWITCH_LIST", displayName: "SwitchList Universal", storefrontPath: "/index.html#marketplace", commercialStatus: "TESTED_INTERNAL", implemented: true, tested: true, connected: false, deployed: false, outstandingDependencies: ["Authorised payment aggregator", "KYB"] },
+        { subsidiaryCode: "SWITCH_WEALTH", displayName: "SwitchWealth Universal", storefrontPath: "/funding.html", commercialStatus: "DEVELOPMENT", implemented: true, tested: true, connected: false, deployed: false, outstandingDependencies: ["Legal review", "FSP partner agreements"] },
+        { subsidiaryCode: "SWITCH_VOYAGE_INSURE", displayName: "SwitchVoyage & Insure", storefrontPath: "/worldwide-isp.html", commercialStatus: "DEVELOPMENT", implemented: true, tested: true, connected: false, deployed: false, outstandingDependencies: ["Travel GDS", "Authorised insurer APIs"] },
+        { subsidiaryCode: "SWITCH_RESEARCH", displayName: "Switch Research Universal", storefrontPath: "/edge-gallery.html", commercialStatus: "TESTED_INTERNAL", implemented: true, tested: true, connected: false, deployed: false, outstandingDependencies: ["Encrypted S3 IP archive"] },
+        { subsidiaryCode: "AETHER_NET_SUPER", displayName: "AETHER-NeT SUPER", storefrontPath: "/aether-net.html", commercialStatus: "TESTED_INTERNAL", implemented: true, tested: true, connected: false, deployed: false, outstandingDependencies: ["Live carrier telemetry", "SGP.22 RSP"] },
+        { subsidiaryCode: "ILLUMINATED_CONNECT", displayName: "Illuminated Connect", storefrontPath: "/illuminated-connect.html", commercialStatus: "CONCEPTUAL", implemented: true, tested: true, connected: false, deployed: false, outstandingDependencies: ["ODM certification", "ICASA/FCC/Ofcom/ETSI"] }
+      ];
+
+      const fallbackRoles = [
+        { roleCode: "GROUP_SUPER_ADMIN", description: "Full group governance & approval override", subsidiaryScoped: false },
+        { roleCode: "GROUP_ADMIN", description: "Group administration without audit deletion", subsidiaryScoped: false },
+        { roleCode: "SUBSIDIARY_ADMIN", description: "Scoped strictly to assigned subsidiary", subsidiaryScoped: true },
+        { roleCode: "OPERATIONS_MANAGER", description: "Network, BPO, incident & automation ops", subsidiaryScoped: true },
+        { roleCode: "FINANCE_MANAGER", description: "Invoices, reconciliation (DRY_RUN_ONLY)", subsidiaryScoped: false },
+        { roleCode: "SUPPORT_AGENT", description: "Ticket handling & consented interactions", subsidiaryScoped: true },
+        { roleCode: "PARTNER_ADMIN", description: "Own partner referrals & statements", subsidiaryScoped: true },
+        { roleCode: "PROVIDER_USER", description: "Own provider profile & verified leads", subsidiaryScoped: true },
+        { roleCode: "CUSTOMER", description: "Own account, consents & support tickets", subsidiaryScoped: false },
+        { roleCode: "READ_ONLY_AUDITOR", description: "Read-only access to reports & audit logs", subsidiaryScoped: false }
+      ];
+
+      const fallbackActions = [
+        "device.flashlight.enable", "device.flashlight.disable", "device.volume.set",
+        "device.calendar.create", "device.contacts.create", "app.dashboard.open",
+        "app.customer.search", "app.support.ticket.create", "app.report.create",
+        "network.status.check", "network.diagnostics.run", "network.incident.create",
+        "marketplace.listings.search", "wealth.dashboard.open", "voyage.destination.search",
+        "research.search", "media.video.moment.search"
+      ].map((c) => ({ actionCode: c, domain: c.split(".")[0].toUpperCase(), executionTarget: c.startsWith("device.") ? "ANDROID_LOCAL_API" : "BACKEND_API" }));
+
+      const fallbackMedia = [
+        { title: "Official Global Showcase Film (Maximum v7 • 29 Ch • 5:45 HD)", storageUri: "./switch_universal_showcase_film.mp4", chaptersIndexed: 29, pipelineStatus: "INDEXED_LOCAL" },
+        { title: "Live-Action Corporate Documentary (1080p Full HD • 2:56)", storageUri: "./assets/switch_universal_documentary_1080p_v7.mp4", chaptersIndexed: 11, pipelineStatus: "INDEXED_LOCAL" },
+        { title: "Switch Universal Group Whole Brand Film (UK Female Voice • 2:14 HD • Maximum v5)", storageUri: "./switch_universal_group_film.mp4", chaptersIndexed: 16, pipelineStatus: "INDEXED_LOCAL" }
+      ];
+
+      const fallbackCountries = [
+        { countryCode: "ZA", name: "South Africa", currency: "ZAR", regulator: "ICASA / POPIA", isCommerciallyLive: false },
+        { countryCode: "US", name: "United States", currency: "USD", regulator: "FCC / TCPA / CCPA", isCommerciallyLive: false },
+        { countryCode: "GB", name: "United Kingdom", currency: "GBP", regulator: "Ofcom / UK GDPR", isCommerciallyLive: false },
+        { countryCode: "AU", name: "Australia", currency: "AUD", regulator: "ACMA / APPs", isCommerciallyLive: false },
+        { countryCode: "CA", name: "Canada", currency: "CAD", regulator: "ISED / PIPEDA", isCommerciallyLive: false }
+      ];
+
+      function kpiCard(label, value, color) {
+        const d = document.createElement("div");
+        d.style.cssText = "background:#050a18;border:1px solid #1c2c58;border-radius:10px;padding:10px;";
+        const l = document.createElement("div");
+        l.style.cssText = "font-size:10px;color:#94a3b8;";
+        l.textContent = label;
+        const v = document.createElement("div");
+        v.style.cssText = `font-size:15px;font-weight:800;font-family:monospace;color:${color};margin-top:2px;`;
+        v.textContent = value;
+        d.append(l, v);
+        return d;
+      }
+
+      function renderSubsidiaries(list) {
+        el("subsidiariesBody").replaceChildren(...list.map((s) => {
+          const tr = document.createElement("tr");
+          const cells = [
+            `${s.displayName} (${s.subsidiaryCode})`,
+            s.commercialStatus,
+            `${s.implemented ? "Y" : "N"} / ${s.tested ? "Y" : "N"} / ${s.connected ? "Y" : "N"} / ${s.deployed ? "Y" : "N"}`,
+            (s.outstandingDependencies || []).join(", ")
+          ];
+          cells.forEach((text, i) => {
+            const td = document.createElement("td");
+            td.style.cssText = "padding:8px;border-bottom:1px solid #162244;";
+            if (i === 0) td.style.color = "#f8fafc";
+            if (i === 1) td.style.color = "#fbbf24";
+            if (i === 2) td.className = "mono";
+            td.textContent = text;
+            tr.appendChild(td);
+          });
+          return tr;
+        }));
+      }
+
+      function renderRoles(list) {
+        el("rolesList").replaceChildren(...list.map((r) => {
+          const d = document.createElement("div");
+          d.style.cssText = "padding:8px 10px;border-radius:8px;border:1px solid #1c2c58;background:#050a18;";
+          const t = document.createElement("div");
+          t.className = "mono";
+          t.style.cssText = "font-size:11px;color:#22d3ee;font-weight:700;";
+          t.textContent = `${r.roleCode}${r.subsidiaryScoped ? " • SCOPED" : " • GROUP"}`;
+          const desc = document.createElement("div");
+          desc.style.cssText = "font-size:11px;color:#94a3b8;";
+          desc.textContent = r.description;
+          d.append(t, desc);
+          return d;
+        }));
+      }
+
+      function renderActions(list) {
+        el("actionsList").replaceChildren(...list.map((a) => {
+          const d = document.createElement("div");
+          d.style.cssText = "display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;border:1px solid #1c2c58;background:#050a18;font-size:11px;";
+          const left = document.createElement("span");
+          left.className = "mono";
+          left.style.color = "#f8fafc";
+          left.textContent = a.actionCode;
+          const right = document.createElement("span");
+          right.className = "mono";
+          right.style.color = "#34d399";
+          right.textContent = a.executionTarget;
+          d.append(left, right);
+          return d;
+        }));
+      }
+
+      function renderMedia(list) {
+        el("mediaList").replaceChildren(...list.map((m) => {
+          const d = document.createElement("div");
+          d.style.cssText = "padding:10px;border-radius:8px;border:1px solid #1c2c58;background:#050a18;";
+          const h = document.createElement("div");
+          h.style.cssText = "font-size:12px;font-weight:700;color:#f8fafc;";
+          h.textContent = m.title;
+          const meta = document.createElement("div");
+          meta.className = "mono";
+          meta.style.cssText = "font-size:10px;color:#94a3b8;margin:4px 0;";
+          meta.textContent = `${m.chaptersIndexed} scenes indexed • ${m.pipelineStatus}`;
+          const link = document.createElement("a");
+          link.className = "btn btn-cyan";
+          link.style.cssText = "font-size:10px;padding:5px 10px;display:inline-block;text-decoration:none;";
+          link.href = m.storageUri.startsWith("/") ? `.${m.storageUri}` : m.storageUri;
+          link.textContent = "Open MP4 Asset";
+          d.append(h, meta, link);
+          return d;
+        }));
+      }
+
+      function renderCountries(list) {
+        el("countriesList").replaceChildren(...list.map((c) => {
+          const d = document.createElement("div");
+          d.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid #1c2c58;background:#050a18;font-size:11px;";
+          const left = document.createElement("div");
+          left.style.color = "#f8fafc";
+          left.textContent = `${c.countryCode} • ${c.name} (${c.currency}) — ${c.regulator}`;
+          const badge = document.createElement("span");
+          badge.className = "mono";
+          badge.style.color = "#fbbf24";
+          badge.textContent = c.isCommerciallyLive ? "LIVE" : "PRE_LAUNCH";
+          d.append(left, badge);
+          return d;
+        }));
+      }
+
+      el("ccKpis").replaceChildren(
+        kpiCard("SUBSIDIARIES & ROLES", "9 Entities • 10 Roles", "#22d3ee"),
+        kpiCard("ACTIONS & AUTOMATION", "17 Actions • DRY_RUN_ONLY", "#34d399"),
+        kpiCard("SETTLED REVENUE", "ACTUAL R0.00 (Verified)", "#fbbf24")
+      );
+      renderSubsidiaries(fallbackSubsidiaries);
+      renderRoles(fallbackRoles);
+      renderActions(fallbackActions);
+      renderMedia(fallbackMedia);
+      renderCountries(fallbackCountries);
+
+      el("interpretBtn").addEventListener("click", () => {
+        const raw = (el("actionPrompt").value || "").trim();
+        const lower = raw.toLowerCase();
+        let suggested = "app.dashboard.open";
+        if (lower.includes("flashlight") || lower.includes("torch")) suggested = lower.includes("off") ? "device.flashlight.disable" : "device.flashlight.enable";
+        else if (lower.includes("volume")) suggested = "device.volume.set";
+        else if (lower.includes("calendar")) suggested = "device.calendar.create";
+        else if (lower.includes("contact")) suggested = "device.contacts.create";
+        else if (lower.includes("video") || lower.includes("moment")) suggested = "media.video.moment.search";
+        else if (lower.includes("incident")) suggested = "network.incident.create";
+        else if (lower.includes("diagnostic")) suggested = "network.diagnostics.run";
+        else if (lower.includes("ticket") || lower.includes("support")) suggested = "app.support.ticket.create";
+        else if (lower.includes("customer") || lower.includes("crm")) suggested = "app.customer.search";
+        else if (lower.includes("research")) suggested = "research.search";
+        else if (lower.includes("travel") || lower.includes("voyage")) suggested = "voyage.destination.search";
+        else if (lower.includes("wealth")) suggested = "wealth.dashboard.open";
+        else if (lower.includes("market")) suggested = "marketplace.listings.search";
+        el("actionOutput").textContent = JSON.stringify({
+          mode: "CLIENT_PREVIEW_NO_SIMULATION",
+          interpreterModel: "functiongemma-270m-litertlm",
+          weightsStatus: "WEIGHTS_NOT_BUNDLED",
+          suggestedAction: suggested,
+          note: "Execute via authenticated POST /api/v1/actions/execute with Bearer token."
+        }, null, 2);
+      });
+
+      Promise.allSettled([
+        fetch("/api/v1/subsidiaries").then((r) => r.ok ? r.json() : null),
+        fetch("/api/v1/roles").then((r) => r.ok ? r.json() : null),
+        fetch("/api/v1/actions/registry").then((r) => r.ok ? r.json() : null),
+        fetch("/api/v1/media/assets").then((r) => r.ok ? r.json() : null),
+        fetch("/api/v1/international/countries").then((r) => r.ok ? r.json() : null)
+      ]).then(([subs, roles, acts, med, ctrs]) => {
+        if (subs.value?.subsidiaries) renderSubsidiaries(subs.value.subsidiaries);
+        if (roles.value?.roles) renderRoles(roles.value.roles);
+        if (acts.value?.actions) renderActions(acts.value.actions);
+        if (med.value?.assets) renderMedia(med.value.assets);
+        if (ctrs.value?.priorityCountries) renderCountries(ctrs.value.priorityCountries);
+      });
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

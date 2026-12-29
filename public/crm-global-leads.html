@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Global 5-Sector CRM — Switch Universal Group (Storefront 07)</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0; }
+    select, input {
+      width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid rgba(0, 240, 255, 0.35); background: rgba(6, 12, 28, 0.95); color: #f8fafc; font-size: 13px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin: 12px 0; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .kpi-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .kpi-val { font-size: 19px; font-weight: 900; color: var(--cyan); margin-top: 4px; }
+    .kpi-val.gold { color: var(--gold); }
+    .lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+    .pill-c { background: rgba(0,240,255,0.16); color: #7dd3fc; }
+    .pill-g { background: rgba(255,183,3,0.18); color: #fcd34d; }
+    .pill-e { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .pill-r { background: rgba(239,68,68,0.22); color: #fca5a5; }
+    .hash { font-family: monospace; font-size: 10px; color: #94a3b8; word-break: break-all; }
+    .notice { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,183,3,0.45); background: rgba(255,183,3,0.08); font-size: 12px; color: var(--gold); margin-top: 10px; }
+  </style>
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="./logo.png" alt="Switch Universal Connect Integrated" />
+        <div class="brand-title">
+          <div class="name">Global 5-Sector CRM &mdash; Storefront 07</div>
+          <div class="tag">CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-gold" href="./bots-command.html">50-Bot Command Suite</a>
+        <a class="btn btn-cyan" href="./edge-gallery.html">Edge &amp; Decision Lab</a>
+        <a class="btn btn-cyan" href="./lead-bots.html">9-Sector Lead Bots</a>
+        <a class="btn btn-cyan" href="./index.html">Back to CORE</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <p class="eyebrow">CURATED PUBLIC HTTPS CORPORATE &amp; GOVERNMENT TENDER PORTALS ONLY &bull; ZERO SCRAPING</p>
+      <h1>Global 5-Sector CRM &amp; 10-Jurisdiction Compliance Console</h1>
+      <p class="lead">
+        Manages corporate and government tender leads across <strong>6 continents</strong> (AFRICA, EUROPE, NORTH_AMERICA,
+        SOUTH_AMERICA, ASIA, OCEANIA) and <strong>5 sectors</strong> (RESIDENTIAL, COMMERCIAL, INDUSTRIAL,
+        PRIVATE_ENTERPRISE, GOVERNMENT_TENDER). Every lead enters strictly as <strong>PENDING_CONSENT</strong> with a
+        <strong>SHA-256 contact hash</strong>, localized AI disclosure, 7-word opt-out gate, and mandatory human approval.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-lbl">Unified CRM Leads</div><div class="kpi-val" id="kpiTotalAll">--</div></div>
+        <div class="kpi"><div class="kpi-lbl">5-Sector / 9-Sector</div><div class="kpi-val gold" id="kpiOriginSplit">--</div></div>
+        <div class="kpi"><div class="kpi-lbl">Customer / Investor</div><div class="kpi-val" id="kpiLiveSplit">--</div></div>
+        <div class="kpi"><div class="kpi-lbl">Pipeline EST</div><div class="kpi-val" id="kpiPipe">--</div></div>
+        <div class="kpi"><div class="kpi-lbl">Settled Baseline</div><div class="kpi-val gold">ACTUAL R0.00</div></div>
+      </div>
+      <div class="controls">
+        <input id="qInput" type="search" placeholder="Search portal, country, bot ID, law..." aria-label="Search CRM leads" />
+        <select id="contFilter" aria-label="Filter continent">
+          <option value="ALL">All 6 Continents</option>
+          <option value="AFRICA">AFRICA (10 bots)</option>
+          <option value="EUROPE">EUROPE (9 bots)</option>
+          <option value="NORTH_AMERICA">NORTH_AMERICA (9 bots)</option>
+          <option value="SOUTH_AMERICA">SOUTH_AMERICA (7 bots)</option>
+          <option value="ASIA">ASIA (9 bots)</option>
+          <option value="OCEANIA">OCEANIA (6 bots)</option>
+        </select>
+        <select id="secFilter" aria-label="Filter sector">
+          <option value="ALL">All 5 Sectors</option>
+          <option value="RESIDENTIAL">RESIDENTIAL</option>
+          <option value="COMMERCIAL">COMMERCIAL</option>
+          <option value="INDUSTRIAL">INDUSTRIAL</option>
+          <option value="PRIVATE_ENTERPRISE">PRIVATE_ENTERPRISE</option>
+          <option value="GOVERNMENT_TENDER">GOVERNMENT_TENDER</option>
+        </select>
+        <select id="jurFilter" aria-label="Filter jurisdiction">
+          <option value="ALL">All 10 Jurisdictions</option>
+          <option value="ZA">ZA (POPIA Sec 69)</option>
+          <option value="GB">GB (UK GDPR / PECR)</option>
+          <option value="EU">EU (GDPR + AI Act Art. 50)</option>
+          <option value="US">US (TCPA / CCPA)</option>
+          <option value="AE">AE (PDPL)</option>
+          <option value="NG">NG (NDPA)</option>
+          <option value="IN">IN (DPDP)</option>
+          <option value="AU">AU (Privacy Act)</option>
+          <option value="BR">BR (LGPD)</option>
+          <option value="GLOBAL">GLOBAL</option>
+        </select>
+        <select id="originFilter" aria-label="Filter lead source">
+          <option value="ALL">All Lead Sources</option>
+          <option value="GLOBAL_5SECTOR_PORTAL">Storefront 07: 5-Sector Portals</option>
+          <option value="GROUP_9SECTOR_SWARM">9-Sector Group Swarm Portals</option>
+          <option value="BULK_IMPORTED">Bulk Imported (CSV / JSON)</option>
+        </select>
+      </div>
+      <div class="actions" style="flex-wrap:wrap;align-items:center;">
+        <button id="exportBtn" class="btn btn-gold" type="button">Export Filtered CRM JSON</button>
+        <a class="btn btn-cyan" href="/api/v1/global-crm/leads/template.csv" download="switch_universal_crm_enrichment_template.csv">Download CSV Template</a>
+        <label class="btn btn-cyan" for="bulkFileInput" style="cursor:pointer;">Import CSV / JSON (up to 10,000)</label>
+        <input id="bulkFileInput" type="file" accept=".csv,.json,text/csv,application/json" style="display:none;" />
+        <span id="importStatus" style="font-size:12px;color:#94a3b8;">Columns: organization, portalUrl (https://), country, continent, sector, jurisdictionCode, estimatedValueZar, publicEmail, publicPhone, contactSourceUrl</span>
+      </div>
+      <div class="notice" id="capacityNotice">
+        Capacity: <strong>3,000 Commercial + 6,000 Funder/Partner = 9,000 blueprint target slots (NOT live scraped leads)</strong> &bull;
+        Contacts: <strong>Websites populated; public emails/phones added only via verified source or import</strong> &bull;
+        Opt-out: <strong>stop, unsubscribe, opt out, opt-out, pare, arreter, stopp</strong>.
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>All Unified Portal &amp; Tender Leads (<span id="leadCount">0</span>)</h2>
+        <span class="tag-cyan" id="apiBadge">PENDING_CONSENT</span>
+      </div>
+      <div class="actions" style="margin-bottom:10px;align-items:center;">
+        <button id="prevPageBtn" class="btn btn-cyan" type="button" disabled>Previous</button>
+        <span id="pageInfo" style="font-size:12px;color:#cbd5e1;">Showing 0</span>
+        <button id="nextPageBtn" class="btn btn-cyan" type="button" disabled>Next 120</button>
+      </div>
+      <div class="lead-grid" id="leadGrid"></div>
+    </section>
+
+    <section class="section" id="livePipelineSection" style="display:none;">
+      <div class="section-head">
+        <h2>Customer Enquiries &amp; Investor Pipeline (<span id="liveCount">0</span>)</h2>
+        <span class="tag-cyan">PII-SAFE SUMMARY</span>
+      </div>
+      <div class="lead-grid" id="liveGrid"></div>
+    </section>
+
+    <footer class="footer">
+      <div>&copy; 2026 Switch Universal Connect Integrated (Pty) Ltd &bull; CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</div>
+      <div>Mount Edgecombe / uMhlanga, KwaZulu-Natal, South Africa (af-south-1) &bull; Support: +27 73 377 7093 &bull; USSD: *120*789#</div>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    let currentLeads = [];
+    const OPT_WORDS = ['stop', 'unsubscribe', 'opt out', 'opt-out', 'pare', 'arreter', 'stopp'];
+    const FALLBACK = [
+      { id: 'crm7-001', organization: 'SA National Treasury eTenders Portal', country: 'South Africa', continent: 'AFRICA', sector: 'GOVERNMENT_TENDER', jurisdictionCode: 'ZA', lawFramework: 'POPIA Sec 69', aiDisclosure: 'AI-assisted draft (POPIA Sec 69). Reply "stop" to opt out.', portalUrl: 'https://www.etenders.gov.za/', contactHashSha256: 'sha256-offline-preview-za-etenders', assignedBotId: 'BOT-05', estimatedValueZar: 120000, consentStatus: 'PENDING_CONSENT', humanApproved: false, dispatchStatus: 'AWAITING_HUMAN_APPROVAL' },
+      { id: 'crm7-002', organization: 'TED (EU Tenders Electronic Daily)', country: 'European Union', continent: 'EUROPE', sector: 'GOVERNMENT_TENDER', jurisdictionCode: 'EU', lawFramework: 'EU GDPR + AI Act Art. 50', aiDisclosure: 'Transparency notice (EU GDPR + AI Act Art. 50). Reply "arreter" or "stopp" to opt out.', portalUrl: 'https://ted.europa.eu/', contactHashSha256: 'sha256-offline-preview-eu-ted', assignedBotId: 'BOT-15', estimatedValueZar: 140000, consentStatus: 'PENDING_CONSENT', humanApproved: false, dispatchStatus: 'AWAITING_HUMAN_APPROVAL' },
+      { id: 'crm7-003', organization: 'SAM.gov US Federal Tender Portal', country: 'United States', continent: 'NORTH_AMERICA', sector: 'GOVERNMENT_TENDER', jurisdictionCode: 'US', lawFramework: 'TCPA / CCPA', aiDisclosure: 'AI-assisted disclosure (TCPA / CCPA). Reply "opt out" to opt out.', portalUrl: 'https://sam.gov/', contactHashSha256: 'sha256-offline-preview-us-sam', assignedBotId: 'BOT-24', estimatedValueZar: 150000, consentStatus: 'PENDING_CONSENT', humanApproved: false, dispatchStatus: 'AWAITING_HUMAN_APPROVAL' }
+    ];
+
+    function el(tag, cls, txt) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (txt !== undefined) n.textContent = String(txt);
+      return n;
+    }
+
+    function render(leads) {
+      currentLeads = leads;
+      document.getElementById('leadCount').textContent = String(leads.length);
+      const total = leads.reduce(function (a, l) { return a + (l.estimatedValueZar || 0); }, 0);
+      document.getElementById('kpiPipe').textContent = 'R' + total.toLocaleString();
+
+      const grid = document.getElementById('leadGrid');
+      grid.textContent = '';
+      leads.forEach(function (l) {
+        const card = el('article', 'mini-card');
+        const top = el('div', '');
+        top.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;';
+        top.appendChild(el('span', 'pill pill-c', l.continent));
+        top.appendChild(el('span', 'pill pill-g', l.sector));
+        if (l.leadOrigin === 'GROUP_9SECTOR_SWARM') {
+          top.appendChild(el('span', 'pill pill-c', l.sectorEntityCode || '9-SECTOR'));
+        } else if (l.leadOrigin === 'BULK_IMPORTED') {
+          top.appendChild(el('span', 'pill pill-e', 'BULK IMPORT'));
+        } else {
+          top.appendChild(el('span', 'pill pill-g', '5-SECTOR'));
+        }
+        top.appendChild(el('span', 'pill ' + (l.consentStatus === 'OPTED_OUT' ? 'pill-r' : 'pill-e'), l.consentStatus));
+
+        const h3 = el('h3', '', l.organization);
+        h3.style.margin = '4px 0';
+        const meta = el('p', '', l.country + ' • Bot: ' + l.assignedBotId + ' • ' + l.jurisdictionCode + ' (' + l.lawFramework + ') • Est: R' + (l.estimatedValueZar || 0).toLocaleString() + ' (ESTIMATE)');
+        meta.style.cssText = 'font-size:12px;color:#cbd5e1;margin:4px 0;';
+
+        const contactsBox = el('div', '');
+        contactsBox.style.cssText = 'font-size:11px;color:#e2e8f0;background:rgba(15,23,42,0.75);border:1px solid rgba(0,240,255,0.2);border-radius:8px;padding:8px;margin:6px 0;display:grid;gap:3px;';
+        contactsBox.appendChild(el('div', '', 'Website: ' + (l.website || l.portalUrl)));
+        contactsBox.appendChild(el('div', '', 'Public Email: ' + (l.publicEmail || 'Not yet verified — use Enrich')));
+        contactsBox.appendChild(el('div', '', 'Public Phone: ' + (l.publicPhone || 'Not yet verified — use Enrich')));
+
+        const disc = el('p', '', l.aiDisclosure);
+        disc.style.cssText = 'font-size:11px;color:#94a3b8;margin:4px 0;';
+        const hash = el('div', 'hash', 'SHA-256: ' + l.contactHashSha256);
+
+        const acts = el('div', 'actions');
+        acts.style.cssText = 'margin-top:8px;flex-wrap:wrap;';
+        const link = el('a', 'btn btn-cyan', 'Open Official Portal');
+        link.href = l.website || l.portalUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        acts.appendChild(link);
+
+        if (l.lookupLinks && l.lookupLinks.officialContactSearch) {
+          const findLink = el('a', 'btn btn-cyan', 'Find Official Contact');
+          findLink.href = l.lookupLinks.officialContactSearch; findLink.target = '_blank'; findLink.rel = 'noopener noreferrer';
+          acts.appendChild(findLink);
+        }
+
+        const enrichForm = el('div', '');
+        enrichForm.style.cssText = 'display:none;margin-top:8px;padding:8px;border:1px solid rgba(255,183,3,0.35);border-radius:8px;gap:6px;';
+        const inWeb = document.createElement('input');
+        inWeb.type = 'url'; inWeb.placeholder = 'Website (https://...)'; inWeb.value = l.website || l.portalUrl || '';
+        const inEmail = document.createElement('input');
+        inEmail.type = 'email'; inEmail.placeholder = 'Official public email (e.g. tenders@org.gov)'; inEmail.value = l.publicEmail || '';
+        const inPhone = document.createElement('input');
+        inPhone.type = 'tel'; inPhone.placeholder = 'Official public phone (e.g. +27 12 345 6789)'; inPhone.value = l.publicPhone || '';
+        const inSrc = document.createElement('input');
+        inSrc.type = 'url'; inSrc.placeholder = 'Verification source URL (https://...)'; inSrc.value = l.contactSourceUrl || l.website || '';
+        const enrichMsg = el('div', '', '');
+        enrichMsg.style.cssText = 'font-size:11px;color:#fcd34d;';
+        const saveEnrich = el('button', 'btn btn-gold', 'Save Verified Contact');
+        saveEnrich.type = 'button';
+        saveEnrich.addEventListener('click', function () {
+          enrichMsg.textContent = 'Saving...';
+          fetch('/api/v1/global-crm/leads/' + encodeURIComponent(l.id) + '/enrich', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              website: inWeb.value.trim(),
+              publicEmail: inEmail.value.trim(),
+              publicPhone: inPhone.value.trim(),
+              contactSourceUrl: inSrc.value.trim()
+            })
+          }).then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
+            .then(function (res) {
+              if (!res.ok) { enrichMsg.textContent = res.body.error || 'Validation failed.'; return; }
+              enrichMsg.textContent = 'Saved (PENDING_CONSENT preserved).';
+              load(false);
+            }).catch(function () { enrichMsg.textContent = 'Offline: backend required to save.'; });
+        });
+        enrichForm.appendChild(inWeb); enrichForm.appendChild(inEmail);
+        enrichForm.appendChild(inPhone); enrichForm.appendChild(inSrc);
+        enrichForm.appendChild(saveEnrich); enrichForm.appendChild(enrichMsg);
+
+        const enrichBtn = el('button', 'btn btn-gold', 'Enrich Contact');
+        enrichBtn.type = 'button';
+        enrichBtn.addEventListener('click', function () {
+          enrichForm.style.display = enrichForm.style.display === 'none' ? 'grid' : 'none';
+        });
+        acts.appendChild(enrichBtn);
+
+        const appBtn = el('button', 'btn ' + (l.humanApproved ? 'btn-cyan' : 'btn-gold'), l.humanApproved ? 'Revoke Approval' : 'Human Approve');
+        appBtn.type = 'button';
+        appBtn.disabled = l.consentStatus === 'OPTED_OUT';
+        appBtn.addEventListener('click', function () {
+          fetch('/api/v1/global-crm/leads/' + encodeURIComponent(l.id) + '/approve', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ approved: !l.humanApproved })
+          }).then(function (r) { return r.json(); }).then(function () { load(false); }).catch(function () {
+            l.humanApproved = !l.humanApproved;
+            l.dispatchStatus = l.humanApproved ? 'APPROVED_READY_FOR_MANUAL_DISPATCH' : 'AWAITING_HUMAN_APPROVAL';
+            render(currentLeads);
+          });
+        });
+        acts.appendChild(appBtn);
+
+        const statusLine = el('div', '', 'Gate: ' + l.dispatchStatus + ' • Contact: ' + (l.contactVerificationStatus || 'WEBSITE_ONLY_PENDING_ENRICHMENT'));
+        statusLine.style.cssText = 'font-size:10px;color:#fcd34d;margin-top:6px;font-weight:700;';
+
+        card.appendChild(top); card.appendChild(h3); card.appendChild(meta);
+        card.appendChild(contactsBox); card.appendChild(disc); card.appendChild(hash);
+        card.appendChild(acts); card.appendChild(enrichForm); card.appendChild(statusLine);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderLiveOverview(ov) {
+      if (!ov || !ov.sourceBreakdown) return;
+      const sb = ov.sourceBreakdown;
+      document.getElementById('kpiTotalAll').textContent = String(ov.totalAllLeads || 0);
+      document.getElementById('kpiOriginSplit').textContent = (sb.GLOBAL_5SECTOR_PORTAL || 0) + ' / ' + ((sb.GROUP_9SECTOR_SWARM || 0) + (sb.BULK_IMPORTED || 0));
+      document.getElementById('kpiLiveSplit').textContent = (sb.CUSTOMER_ENQUIRY || 0) + ' / ' + (sb.INVESTOR_PIPELINE || 0);
+
+      const enqs = ov.customerEnquiries || [];
+      const invs = ov.investorLeads || [];
+      const totalLive = enqs.length + invs.length;
+      const section = document.getElementById('livePipelineSection');
+      const liveGrid = document.getElementById('liveGrid');
+      document.getElementById('liveCount').textContent = String(totalLive);
+      liveGrid.textContent = '';
+      if (totalLive === 0) {
+        section.style.display = 'none';
+        return;
+      }
+      section.style.display = '';
+      enqs.forEach(function (e) {
+        const card = el('article', 'mini-card');
+        const top = el('div', '');
+        top.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;';
+        top.appendChild(el('span', 'pill pill-c', 'CUSTOMER ENQUIRY'));
+        top.appendChild(el('span', 'pill pill-g', e.pipelineStage));
+        top.appendChild(el('span', 'pill pill-e', e.consentStatus));
+        const h3 = el('h3', '', e.displayLabel);
+        h3.style.margin = '4px 0';
+        const meta = el('p', '', (e.country || 'South Africa') + ' • ' + (e.serviceCategory || 'Internet') + ' • Source: ' + (e.leadSource || 'CRM') + ' • Est: R' + Number(e.budgetMonthlyZar || 0).toLocaleString() + '/mo');
+        meta.style.cssText = 'font-size:12px;color:#cbd5e1;margin:4px 0;';
+        card.appendChild(top); card.appendChild(h3); card.appendChild(meta);
+        liveGrid.appendChild(card);
+      });
+      invs.forEach(function (inv) {
+        const card = el('article', 'mini-card');
+        const top = el('div', '');
+        top.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;';
+        top.appendChild(el('span', 'pill pill-g', 'INVESTOR PIPELINE'));
+        top.appendChild(el('span', 'pill pill-c', inv.stage));
+        const h3 = el('h3', '', inv.organization);
+        h3.style.margin = '4px 0';
+        const meta = el('p', '', 'Tranche: ' + inv.targetTranche + ' • Committed: R' + Number(inv.committedZar || 0).toLocaleString() + (inv.verbalInterestOnly ? ' (Verbal Interest Only)' : ''));
+        meta.style.cssText = 'font-size:12px;color:#cbd5e1;margin:4px 0;';
+        card.appendChild(top); card.appendChild(h3); card.appendChild(meta);
+        liveGrid.appendChild(card);
+      });
+    }
+
+    const PAGE_SIZE = 120;
+    let currentOffset = 0;
+    let totalFilteredCount = 0;
+
+    function parseCsvRows(text) {
+      const lines = text.split(/\r?\n/).filter(function (line) { return line.trim().length > 0; });
+      if (lines.length < 2) return [];
+      function splitLine(line) {
+        const out = []; let cur = ''; let inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i++; } else { inQ = !inQ; }
+          } else if (ch === ',' && !inQ) {
+            out.push(cur.trim()); cur = '';
+          } else { cur += ch; }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+      const headers = splitLine(lines[0]).map(function (h) { return h.toLowerCase().replace(/[^a-z0-9]/g, ''); });
+      function pick(vals, keys) {
+        for (let k = 0; k < keys.length; k++) {
+          const idx = headers.indexOf(keys[k]);
+          if (idx >= 0 && vals[idx] !== undefined && vals[idx] !== '') return vals[idx];
+        }
+        return '';
+      }
+      return lines.slice(1).map(function (line) {
+        const vals = splitLine(line);
+        return {
+          organization: pick(vals, ['organization', 'company', 'name', 'customername']),
+          portalUrl: pick(vals, ['portalurl', 'website', 'officialwebsite', 'url']),
+          country: pick(vals, ['country']) || 'Global',
+          continent: pick(vals, ['continent', 'region']),
+          sector: pick(vals, ['sector', 'category']),
+          jurisdictionCode: pick(vals, ['jurisdictioncode', 'jurisdiction']),
+          estimatedValueZar: Number(pick(vals, ['estimatedvaluezar', 'budgetzar', 'value']) || 0),
+          publicEmail: pick(vals, ['publicemail', 'email']),
+          publicPhone: pick(vals, ['publicphone', 'phone', 'telephone']),
+          contactSourceUrl: pick(vals, ['contactsourceurl', 'sourceurl'])
+        };
+      });
+    }
+
+    function updatePager(shownCount) {
+      const info = document.getElementById('pageInfo');
+      if (totalFilteredCount === 0 || shownCount === 0) {
+        info.textContent = 'Showing 0';
+      } else {
+        info.textContent = 'Showing ' + (currentOffset + 1) + '–' + (currentOffset + shownCount) + ' of ' + totalFilteredCount.toLocaleString();
+      }
+      document.getElementById('prevPageBtn').disabled = currentOffset <= 0;
+      document.getElementById('nextPageBtn').disabled = currentOffset + shownCount >= totalFilteredCount;
+    }
+
+    function load(resetPage) {
+      if (resetPage) currentOffset = 0;
+      const params = new URLSearchParams({
+        continent: document.getElementById('contFilter').value,
+        sector: document.getElementById('secFilter').value,
+        jurisdiction: document.getElementById('jurFilter').value,
+        origin: document.getElementById('originFilter').value,
+        q: document.getElementById('qInput').value.trim(),
+        limit: String(PAGE_SIZE),
+        offset: String(currentOffset)
+      });
+      fetch('/api/v1/global-crm/leads?' + params.toString())
+        .then(function (r) { if (!r.ok) throw new Error('offline'); return r.json(); })
+        .then(function (data) {
+          document.getElementById('apiBadge').textContent = 'LIVE API • ALL SOURCES • PENDING_CONSENT';
+          const list = data.leads || [];
+          totalFilteredCount = Number(data.totalFiltered !== undefined ? data.totalFiltered : list.length);
+          if (data.leadsByOrigin) {
+            document.getElementById('kpiOriginSplit').textContent = (data.leadsByOrigin.GLOBAL_5SECTOR_PORTAL || 0) + ' / ' + ((data.leadsByOrigin.GROUP_9SECTOR_SWARM || 0) + (data.leadsByOrigin.BULK_IMPORTED || 0));
+          }
+          render(list);
+          document.getElementById('leadCount').textContent = totalFilteredCount.toLocaleString();
+          updatePager(list.length);
+        })
+        .catch(function () {
+          document.getElementById('apiBadge').textContent = 'OFFLINE PREVIEW';
+          const c = document.getElementById('contFilter').value;
+          const s = document.getElementById('secFilter').value;
+          const j = document.getElementById('jurFilter').value;
+          const filtered = FALLBACK.filter(function (l) {
+            return (c === 'ALL' || l.continent === c) && (s === 'ALL' || l.sector === s) && (j === 'ALL' || l.jurisdictionCode === j);
+          });
+          totalFilteredCount = filtered.length;
+          document.getElementById('kpiTotalAll').textContent = String(filtered.length);
+          document.getElementById('kpiOriginSplit').textContent = String(filtered.length) + ' / 0';
+          document.getElementById('kpiLiveSplit').textContent = '0 / 0';
+          render(filtered);
+          updatePager(filtered.length);
+        });
+
+      fetch('/api/v1/global-crm/leads/overview')
+        .then(function (r) { if (!r.ok) throw new Error('offline'); return r.json(); })
+        .then(renderLiveOverview)
+        .catch(function () { /* keep offline KPI state */ });
+
+      fetch('/api/v1/global-crm/leads/enrichment-status')
+        .then(function (r) { if (!r.ok) throw new Error('offline'); return r.json(); })
+        .then(function (st) {
+          const cap = st.blueprintTargetCapacity || {};
+          document.getElementById('capacityNotice').textContent =
+            'Live CRM: ' + st.totalLiveCrmLeads + ' (' + st.withWebsite + ' websites • ' +
+            st.withPublicEmail + ' public emails • ' + st.withPublicPhone + ' public phones) | ' +
+            'Blueprint Capacity: ' + (cap.commercialTargetSlots || 3000).toLocaleString() + ' Commercial + ' +
+            (cap.funderAndPartnerTargetSlots || 6000).toLocaleString() + ' Funder/Partner = ' +
+            (cap.totalBlueprintTargetSlots || 9000).toLocaleString() + ' target slots (NOT live scraped leads).';
+        })
+        .catch(function () { /* keep default notice */ });
+    }
+
+    ['contFilter', 'secFilter', 'jurFilter', 'originFilter'].forEach(function (id) {
+      document.getElementById(id).addEventListener('change', function () { load(true); });
+    });
+    document.getElementById('qInput').addEventListener('input', function () { load(true); });
+    document.getElementById('prevPageBtn').addEventListener('click', function () {
+      currentOffset = Math.max(0, currentOffset - PAGE_SIZE);
+      load(false);
+    });
+    document.getElementById('nextPageBtn').addEventListener('click', function () {
+      currentOffset += PAGE_SIZE;
+      load(false);
+    });
+    document.getElementById('bulkFileInput').addEventListener('change', function (ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const status = document.getElementById('importStatus');
+      status.textContent = 'Reading ' + file.name + '...';
+      file.text().then(function (raw) {
+        let rows = [];
+        if (file.name.toLowerCase().endsWith('.json')) {
+          const parsed = JSON.parse(raw);
+          rows = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.leads) ? parsed.leads : []);
+        } else {
+          rows = parseCsvRows(raw);
+        }
+        if (rows.length === 0) {
+          status.textContent = 'No rows found in ' + file.name + '.';
+          return;
+        }
+        status.textContent = 'Importing ' + rows.length.toLocaleString() + ' rows via PENDING_CONSENT gate...';
+        return fetch('/api/v1/global-crm/leads/import', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ leads: rows })
+        }).then(function (r) { return r.json().then(function (b) { return { ok: r.ok, body: b }; }); })
+          .then(function (res) {
+            if (!res.ok) {
+              status.textContent = 'Import rejected: ' + (res.body.error || 'Unknown error');
+              return;
+            }
+            status.textContent = 'Imported ' + res.body.imported.toLocaleString() + ' • Dupes skipped: ' + res.body.skippedDuplicates + ' • Invalid non-HTTPS skipped: ' + res.body.rejectedInvalid;
+            load(true);
+          });
+      }).catch(function (err) {
+        status.textContent = 'Import error: ' + err.message;
+      });
+    });
+    document.getElementById('exportBtn').addEventListener('click', function () {
+      const payload = {
+        copyright: '© 2026 Switch Universal Connect Integrated (Pty) Ltd',
+        tagline: 'CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.',
+        optOutWords: OPT_WORDS,
+        settledRevenueBaseline: 'ACTUAL R0.00',
+        leads: currentLeads
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'switch-global-5sector-crm.json'; a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+
+    load();
+  })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

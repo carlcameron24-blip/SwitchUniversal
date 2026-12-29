@@ -673,7 +673,7 @@ object SwitchRepository {
         ChannelItem(105, "Switch Cinema Ultra", "Movies", "Dolby Vision", "Cyberpunk Futures: Optical Revolution", true, 35.0, "Dolby Atmos"),
         ChannelItem(106, "Phoenix 4068 Live", "Local Community", "1080p HD", "Phoenix Town Center Business & Fibre Spotlight", true, 12.0, "Stereo HD"),
         ChannelItem(107, "Newlands East Stream", "Local Community", "1080p HD", "Solar Community Mesh Tech Showcase", true, 12.0, "Stereo HD"),
-        ChannelItem(108, "SwitchStage™ Showcase", "Creator Originals", "4K HDR", "Independent Creators Net 80% Payout Spotlight", true, 26.0, "Lossless Audio"),
+        ChannelItem(108, "SwitchStage™ Showcase", "Creator Originals", "4K HDR", "Independent Creators • R0/R299/R799 Subscriptions (No Split)", true, 26.0, "Lossless Audio"),
         ChannelItem(109, "EduSwitch KZN", "Education", "1080p HD", "Coding & Quantum Computing for Youth", true, 10.0, "Stereo HD"),
         ChannelItem(110, "Global Wildlife 4K", "Documentary", "4K HDR", "Kruger & Drakensberg Untamed Wilds", true, 28.0, "Dolby Atmos 7.1"),
         ChannelItem(111, "Gaming & Esports Africa", "Esports", "120fps UHD", "Dual-Bonded 3.8ms Latency Tournament", true, 36.0, "Ultra-Low Latency PCM"),
@@ -1182,7 +1182,7 @@ object SwitchRepository {
                     lower.contains("compare") || lower.contains("saving") ->
                         appendLine("• Tool Synthesis: Computed 12-month CPA rebate schedule, uncapped symmetrical metrics, and annual net cost savings.")
                     else ->
-                        appendLine("• Knowledge Retrieval: Grounded on Switch Universal Group V35 wholesale specs across 6 operating companies, 34 active bots/agents, 195 countries, and 45 currencies.")
+                        appendLine("• Knowledge Retrieval: Grounded on Switch Universal Group specs across all 9 core entities (incl. AETHER-NeT SUPER v8 & Illuminated-Connect Sovereign Master OS v6.0), 60 named AI-BPO bots + 15 AETHER specialists, 17 Zero-R0 SKUs, 195 countries, and 45 currencies.")
                 }
                 appendLine("• Governance Guardrail: Enforced Five Official O's; founder private records sealed under confidential zero-knowledge policy; public output attributed solely to © 2026 Switch Universal Connect Integrated (Pty) Ltd.")
             }
@@ -1310,7 +1310,7 @@ object SwitchRepository {
         }
 
         // 4. Tool Execution: Compare & Calculate Savings
-        if (lower.contains("compare") || lower.contains("saving") || lower.contains("savings") || lower.contains("switch") || lower.contains("spend") || lower.contains("deal")) {
+        if (lower.contains("compare") || lower.contains("saving") || lower.contains("savings") || lower.contains("switch to") || lower.contains("switch provider") || lower.contains("spend") || lower.contains("deal")) {
             val comparison = runDealComparisonTool(
                 currentSpend = 899.0,
                 currentProvider = if (lower.contains("telkom")) "Telkom DSL" else if (lower.contains("vodacom")) "Vodacom Contract" else "Legacy Copper / DSL",
@@ -1427,12 +1427,11 @@ object SwitchRepository {
             }
             lower.contains("creator") || lower.contains("switchstage") || lower.contains("xoxoxo") || lower.contains("split") -> {
                 """
-                🎬 SwitchStage™ Creator Studio (formerly XoXOXo):
-                The high-yield broadcast and monetization platform for independent creators:
-                • 80% Creator / 20% Platform net revenue split across all streaming, tips, and pay-per-view events.
-                • Free registration with instant revenue simulator.
+                🎬 SwitchStage™ Creator Studio (V45 Subscription Model):
+                Predictable flat-rate broadcast platform for independent creators:
+                • 100% subscription plans: R0 (Starter) / R299 (Pro) / R799 (Studio) per month — NO 80/20 revenue split.
                 • Strict Governance: Requires KYC identity verification + distribution rights certification + human compliance approval prior to public release.
-                • Broadcasts straight into 120+ SwitchTV™ 4K/HD channels across Africa and 195 countries worldwide.
+                • Broadcasts straight into 120+ free-forever SwitchTV™ 4K/HD channels across Africa and 195 countries worldwide.
                 
                 © 2026 Switch Universal Connect Integrated (Pty) Ltd
                 """.trimIndent()
@@ -1441,11 +1440,11 @@ object SwitchRepository {
                 """
                 🛡️ The Five Official O's:
                 Core operational pillars governing all Switch Universal technology and corporate rollouts:
-                1. OWN OUR TECHNOLOGY: Autonomous micro-mesh, hitless failover, and zero third-party dependencies.
+                1. OWN OUR TECHNOLOGY: Autonomous micro-mesh, hitless failover, SwitchID PQC-1024, and zero third-party dependencies.
                 2. OWN OUR CUSTOMERS' EXPERIENCE: 24/7 omnichannel care (<2-min SLA), zero hidden fees, zero load shedding drops.
                 3. OWN OUR PARTNERSHIP NETWORK: Open-access carriers, wholesale interconnects, transparent commission schedules.
-                4. OWN OUR REVENUE OPPORTUNITIES: Balanced SwitchLedger accounting, 80/20 creator splits, MDU wholesale margins.
-                5. OWN OUR INDEPENDENCE: Multi-cloud redundancy, solar-powered infrastructure, sovereign cryptographic keys.
+                4. OWN OUR REVENUE OPPORTUNITIES: Balanced SwitchLedger accounting, flat SwitchStage™ subscriptions (no 80/20 split), Zero-R0 Illuminated-Connect B2B tiers, and MDU wholesale margins.
+                5. OWN OUR INDEPENDENCE: Multi-cloud redundancy, solar-powered SIO-ENERGY-GRID, sovereign cryptographic keys.
                 
                 © 2026 Switch Universal Connect Integrated (Pty) Ltd
                 """.trimIndent()

@@ -7,7 +7,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js",
-    "test": "node --test test/*.test.js"
+    "test": "NODE_ENV=test node --test test/*.test.js"
   },
   "keywords": [
     "switch-universal",

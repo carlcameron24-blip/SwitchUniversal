@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Switch Universal Group — V70 Super-Maximum Architecture</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring"><img src="./logo.png" alt="Switch Universal Group Official Logo" /></div>
+      <div>
+        <div class="brand-title">V70 SUPER-MAXIMUM ARCHITECTURE</div>
+        <div class="brand-sub">Firmware &bull; Software &bull; Hardware Hyper-Fabric &bull; All 9 Subsidiaries &bull; DRY_RUN_ONLY</div>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="badge-cyan" href="./index.html" style="text-decoration:none;">CORE HUB</a>
+      <a class="badge-cyan" href="./control-centre.html" style="text-decoration:none;">CONTROL CENTRE</a>
+      <a class="badge-cyan" href="./downloads.html" style="text-decoration:none;">PC DOWNLOADS</a>
+      <a class="badge-gold" href="./pof1-fabric.html" style="text-decoration:none;">POF-1 FABRIC</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">V70_SUPER_MAXIMUM &bull; NON-CUSTODIAL &bull; ACTUAL R0.00 &bull; R2,500,000 TARGET_NOT_SECURED</p>
+      <h1>Switch Universal Hyper-Fabric v7.0</h1>
+      <p class="lead">
+        Unified architectural upgrade spanning <strong>Firmware (6 hardened layers)</strong>, <strong>Software (6 hyper-capacity planes)</strong>,
+        <strong>Hardware (6 tiers: 1G &rarr; 10G &rarr; 100G &rarr; 400G DWDM + Solar Micro-DC + LiFi)</strong>, and a
+        <strong>150-bot controlled blueprint swarm</strong> across all 9 independent subsidiaries. Phase-1 storefronts stay isolated;
+        all hardware tiers remain <code>PRE_ORDER_NOT_IN_STOCK</code> behind HTTP 402 escrow and local type approval.
+      </p>
+      <div class="grid-4" id="v70Kpis" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>Interactive V70 Capacity &amp; Resilience Estimator (ESTIMATE)</h2>
+        <span class="tag-cyan">TRACK A &bull; HTTP 402 ESCROW</span>
+      </div>
+      <div class="grid-3" style="gap:10px;margin-bottom:12px;">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;">
+          Hardware Platform Tier
+          <select id="calcSku" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;">
+            <option value="POF1-HOME-1G-V7">POF1-HOME-1G-V7 (1G • R2,999 dep)</option>
+            <option value="POF1-METRO-10G-V7">POF1-METRO-10G-V7 (10G • R14,999 dep)</option>
+            <option value="POF1-AGG-100G-V7" selected>POF1-AGG-100G-V7 (100G • R125,000 dep)</option>
+            <option value="POF1-CORE-400G-DWDM">POF1-CORE-400G-DWDM (400G • R385,000 dep)</option>
+            <option value="SOLAR-MICRODC-72H">SOLAR-MICRODC-72H (25G • R68,500 dep)</option>
+            <option value="LIFI-OPTICAL-ARRAY-V7">LIFI-OPTICAL-ARRAY-V7 (2G • R4,999 dep)</option>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;">
+          Node Count (1–10,000)
+          <input id="calcNodes" type="number" min="1" max="10000" value="4" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;">
+          Uplink Redundancy Paths (1–5)
+          <input id="calcRed" type="number" min="1" max="5" value="3" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;">
+          Solar / LiFePO4 Backup Hours (0–168)
+          <input id="calcSolar" type="number" min="0" max="168" value="48" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;">
+          Target Cloud Regions (1–5)
+          <input id="calcRegions" type="number" min="1" max="5" value="3" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+        </label>
+        <div style="display:flex;align-items:flex-end;">
+          <button id="calcRunBtn" type="button" class="btn btn-gold" style="width:100%;min-height:42px;">Compute V70 Envelope</button>
+        </div>
+      </div>
+      <div class="grid-4" id="calcOutput"></div>
+      <p id="calcStatus" class="mono" style="font-size:11px;color:#94a3b8;margin-top:8px;">ESTIMATE / CONCEPTUAL_RD — Founder out-of-pocket capex strictly R0.</p>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>Firmware Plane — 6 Hardened Embedded Layers (FW-01..FW-06)</h2>
+        <span class="tag-cyan">ANTI-ROLLBACK &bull; SBOM</span>
+      </div>
+      <div class="grid-2" id="firmwareGrid"></div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>Software Plane — 6 Hyper-Capacity Cloud &amp; Client Layers (SW-01..SW-06)</h2>
+        <span class="tag-green">ZERO HARDCODED KEYS</span>
+      </div>
+      <div class="grid-2" id="softwareGrid"></div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>Hardware Platforms — 6 Tiers (1G &rarr; 400G DWDM + Solar + LiFi)</h2>
+        <span class="badge-gold">PRE_ORDER_NOT_IN_STOCK</span>
+      </div>
+      <div class="grid-2" id="hardwareGrid"></div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>All 9 Independent Subsidiaries — V70 Upgrade Matrix</h2>
+        <span class="tag-cyan">STOREFRONTS ISOLATED</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Subsidiary</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Firmware / Hardware</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Capacity Envelope Target</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Revenue Baseline</th>
+            </tr>
+          </thead>
+          <tbody id="subMatrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>Firmware Anti-Rollback &amp; Integrity Gate Preview</h2>
+        <span class="tag-cyan">FAIL-CLOSED VERIFIER</span>
+      </div>
+      <p class="lead" style="margin-bottom:10px;">
+        Tests semantic-version monotonic anti-rollback rules locally. Full cryptographic SHA3-512 verification runs server-side at
+        <code>POST /api/v1/v70/firmware/verify-manifest</code> behind Bearer RBAC authentication.
+      </p>
+      <div class="grid-3" style="gap:10px;margin-bottom:10px;">
+        <input id="fwCode" type="text" value="FW-05-OTA-AB-ROLLBACK" aria-label="Firmware Blueprint Code" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+        <input id="fwVer" type="text" value="7.0.1" aria-label="Target Firmware Version" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+        <input id="fwMin" type="text" value="7.0.0" aria-label="Minimum Allowed Version" style="padding:10px;border-radius:8px;border:1px solid #26396b;background:#070d1f;color:#f8fafc;" />
+      </div>
+      <button id="fwCheckBtn" type="button" class="btn btn-cyan">Check Anti-Rollback Gate</button>
+      <pre id="fwOutput" style="background:#050a18;border:1px solid #1c2c58;border-radius:8px;padding:10px;font-size:11px;white-space:pre-wrap;color:#22d3ee;margin-top:10px;">Ready — enter target and minimum semantic versions.</pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="legal">HONEST ENGINEERING STATUS: All V70 firmware, software, and hardware specs are blueprints or conceptual R&amp;D targets. Live settled revenue is ACTUAL R0.00; Funding target is R2,500,000 TARGET_NOT_SECURED; DRY_RUN_ONLY remains enforced.</p>
+    <p class="copyright">&copy; 2026 Switch Universal Connect Integrated (Pty) Ltd &mdash; CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</p>
+  </footer>
+
+  <script>
+    (() => {
+      const el = (id) => document.getElementById(id);
+
+      const FALLBACK_FW = [
+        { code: "FW-01-SECUREBOOT-PQC", name: "Hybrid PQC Secure Boot & TPM 2.0 Root-of-Trust", layer: "BOOT", maturity: "CONCEPTUAL_RD", cryptoProfile: "SHA3-512 + ECDSA-P384 (ML-DSA-87 roadmap)", summary: "Verifiable chain-of-trust with monotonic anti-rollback fuse counter." },
+        { code: "FW-02-EBPF-XDP-CORE", name: "Zero-Copy C/eBPF + AF_XDP Fast-Path Steerer", layer: "KERNEL_DATAPLANE", maturity: "CONCEPTUAL_RD", cryptoProfile: "Signed BPF manifest (SHA3-512)", summary: "Line-rate driver-layer steering across 7 heterogeneous bearers." },
+        { code: "FW-03-MPTCP-CAKE-FEC", name: "MPTCP v1 + CAKE AQM + Adaptive 0ms XOR / RS FEC", layer: "TRANSPORT", maturity: "BLUEPRINT", cryptoProfile: "ChaCha20-Poly1305 / AES-256-GCM", summary: "Anti-bufferbloat bonding with inline single-packet parity recovery." },
+        { code: "FW-04-TELEMETRY-100MS", name: "10 Hz (100ms) RF, Optical DOM & Solar BMS Daemon", layer: "TELEMETRY", maturity: "BLUEPRINT", cryptoProfile: "mTLS 1.3 + SHA-256 frame digest", summary: "Upgraded 10 Hz diagnostic polling separating actual vs simulated frames." },
+        { code: "FW-05-OTA-AB-ROLLBACK", name: "Atomic A/B Dual-Partition Signed OTA Updater", layer: "OTA", maturity: "BLUEPRINT", cryptoProfile: "SHA3-512 manifest + Ed25519/P-384", summary: "Canary rollout with watchdog auto-revert and downgrade blocking." },
+        { code: "FW-06-OPENWRT-HARDENED", name: "Hardened Reproducible Embedded OS Image Profile", layer: "OS_IMAGE", maturity: "BLUEPRINT", cryptoProfile: "dm-verity Merkle root SHA-256", summary: "Read-only squashfs, seccomp-bpf, kernel lockdown & CycloneDX SBOM." }
+      ];
+
+      const FALLBACK_SW = [
+        { code: "SW-01-CELLULAR-MULTIREGION", name: "Active-Active Multi-Region Cellular Architecture", domain: "Cloud & Data", repoStatus: "BLUEPRINT", scaleTarget: "5 target regions (af-south-1 primary)" },
+        { code: "SW-02-AI-ORCHESTRATOR-V7", name: "Multi-Model Sovereign AI Mesh & RBAC-Scoped RAG", domain: "AI Intelligence", repoStatus: "LIVE_IN_REPO", scaleTarget: "Server Gemini cascade + optional local slots" },
+        { code: "SW-03-EVENT-FABRIC-LEDGER", name: "Idempotent Event Fabric & Hash-Chained Ledger", domain: "Finance & Escrow", repoStatus: "LIVE_IN_REPO", scaleTarget: "Non-custodial Track A/B • DRY_RUN_ONLY" },
+        { code: "SW-04-UNIVERSAL-PWA-NATIVE", name: "Zero-Lock-In Cross-Platform Client Stack", domain: "Web & Mobile", repoStatus: "LIVE_IN_REPO", scaleTarget: "20 HTML storefronts + PWA + Android Kotlin" },
+        { code: "SW-05-ZERO-TRUST-IAM-PQC", name: "Zero-Trust 10-Role IAM & 7-Word Opt-Out", domain: "Security", repoStatus: "LIVE_IN_REPO", scaleTarget: "10 RBAC roles + 10 jurisdictions + 17 actions" },
+        { code: "SW-06-AUTONOMOUS-SWARM-150", name: "V70 Controlled 150-Bot Blueprint Swarm Spec", domain: "Automation", repoStatus: "BLUEPRINT", scaleTarget: "115 V60 + 35 V70 blueprint bots (PENDING_CONSENT)" }
+      ];
+
+      const FALLBACK_HW = [
+        { sku: "POF1-HOME-1G-V7", name: "Switch POF-1 Home & MDU Node (1G)", fabricTierGbps: 1, estimatedUnitPowerWatts: 18, odmDepositZar: 2999, maturity: "BLUEPRINT", uplinkInterfaces: "GPON/2.5GbE + Wi-Fi 7 + Dual-SIM" },
+        { sku: "POF1-METRO-10G-V7", name: "Switch POF-1 Metro & E-Band Hybrid Node (10G)", fabricTierGbps: 10, estimatedUnitPowerWatts: 65, odmDepositZar: 14999, maturity: "CONCEPTUAL_RD", uplinkInterfaces: "Dual 10G SFP+ XGS-PON + 60/80 GHz LOS" },
+        { sku: "POF1-AGG-100G-V7", name: "Switch POF-1 Metro Edge Aggregator (100G)", fabricTierGbps: 100, estimatedUnitPowerWatts: 380, odmDepositZar: 125000, maturity: "CONCEPTUAL_RD", uplinkInterfaces: "4x 100G QSFP28 + 16x 25G SFP28" },
+        { sku: "POF1-CORE-400G-DWDM", name: "Switch POF-1 Coherent Core Switch (400G)", fabricTierGbps: 400, estimatedUnitPowerWatts: 950, odmDepositZar: 385000, maturity: "CONCEPTUAL_RD", uplinkInterfaces: "8x 400G QSFP-DD Coherent DWDM" },
+        { sku: "SOLAR-MICRODC-72H", name: "Off-Grid Solar & LiFePO4 Micro-Edge Rack", fabricTierGbps: 25, estimatedUnitPowerWatts: 220, odmDepositZar: 68500, maturity: "CONCEPTUAL_RD", uplinkInterfaces: "Dual SFP28 + 5.8 GHz + LEO pass-through" },
+        { sku: "LIFI-OPTICAL-ARRAY-V7", name: "SwitchLiFi™ Indoor Optical Wireless Array", fabricTierGbps: 2, estimatedUnitPowerWatts: 24, odmDepositZar: 4999, maturity: "CONCEPTUAL_RD", uplinkInterfaces: "2.5GbE PoE+ + IEEE 802.11bb optical cell" }
+      ];
+
+      let hwCatalog = FALLBACK_HW.slice();
+
+      function metricBox(label, value, color) {
+        const d = document.createElement("div");
+        d.style.cssText = "background:#050a18;border:1px solid #1c2c58;border-radius:10px;padding:10px;";
+        const l = document.createElement("div");
+        l.style.cssText = "font-size:10px;color:#94a3b8;letter-spacing:0.4px;";
+        l.textContent = label;
+        const v = document.createElement("div");
+        v.style.cssText = `font-size:15px;font-weight:800;font-family:monospace;color:${color};margin-top:3px;`;
+        v.textContent = value;
+        d.append(l, v);
+        return d;
+      }
+
+      function cardItem(title, badge, line1, line2, accent) {
+        const art = document.createElement("article");
+        art.style.cssText = "background:#050a18;border:1px solid #1c2c58;border-radius:10px;padding:12px;";
+        const top = document.createElement("div");
+        top.style.cssText = "display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:6px;";
+        const h = document.createElement("div");
+        h.style.cssText = "font-size:13px;font-weight:800;color:#f8fafc;";
+        h.textContent = title;
+        const b = document.createElement("span");
+        b.className = "mono";
+        b.style.cssText = `font-size:10px;color:${accent};border:1px solid ${accent};border-radius:6px;padding:2px 6px;white-space:nowrap;`;
+        b.textContent = badge;
+        top.append(h, b);
+        const p1 = document.createElement("div");
+        p1.style.cssText = "font-size:11px;color:#cbd5e1;margin-bottom:4px;";
+        p1.textContent = line1;
+        const p2 = document.createElement("div");
+        p2.className = "mono";
+        p2.style.cssText = "font-size:10px;color:#94a3b8;";
+        p2.textContent = line2;
+        art.append(top, p1, p2);
+        return art;
+      }
+
+      function renderFirmware(list) {
+        el("firmwareGrid").replaceChildren(...list.map((f) =>
+          cardItem(`${f.code} — ${f.name}`, f.maturity, f.summary, `${f.layer} • ${f.cryptoProfile}`, "#22d3ee")
+        ));
+      }
+
+      function renderSoftware(list) {
+        el("softwareGrid").replaceChildren(...list.map((s) =>
+          cardItem(`${s.code} — ${s.name}`, s.repoStatus, s.scaleTarget, s.domain, s.repoStatus === "LIVE_IN_REPO" ? "#34d399" : "#fbbf24")
+        ));
+      }
+
+      function renderHardware(list) {
+        hwCatalog = list;
+        el("hardwareGrid").replaceChildren(...list.map((h) =>
+          cardItem(
+            `${h.name}`,
+            `${h.fabricTierGbps}G • ${h.maturity}`,
+            h.uplinkInterfaces,
+            `SKU: ${h.sku} • ${h.estimatedUnitPowerWatts}W • R${Number(h.odmDepositZar).toLocaleString()} ODM dep (HTTP 402)`,
+            "#fbbf24"
+          )
+        ));
+      }
+
+      function renderSubMatrix(list) {
+        el("subMatrixBody").replaceChildren(...list.map((s) => {
+          const tr = document.createElement("tr");
+          const cells = [
+            `${s.displayName} (${s.subsidiaryCode})`,
+            `${(s.v70FirmwareStack || []).length} FW / ${(s.v70HardwareTargets || []).length} HW`,
+            s.capacityEnvelopeLabel,
+            s.liveRevenueActual || "ACTUAL R0.00"
+          ];
+          cells.forEach((txt, i) => {
+            const td = document.createElement("td");
+            td.style.cssText = "padding:8px;border-bottom:1px solid #162244;";
+            if (i === 0) td.style.color = "#f8fafc";
+            if (i === 1) { td.className = "mono"; td.style.color = "#22d3ee"; }
+            if (i === 3) { td.className = "mono"; td.style.color = "#fbbf24"; }
+            td.textContent = txt;
+            tr.appendChild(td);
+          });
+          return tr;
+        }));
+      }
+
+      function runLocalCapacity() {
+        const sku = el("calcSku").value;
+        const hw = hwCatalog.find((h) => h.sku === sku) || FALLBACK_HW[2];
+        const nodes = Math.max(1, Math.min(10000, Math.floor(Number(el("calcNodes").value) || 1)));
+        const red = Math.max(1, Math.min(5, Math.floor(Number(el("calcRed").value) || 3)));
+        const hours = Math.max(0, Math.min(168, Number(el("calcSolar").value) || 0));
+        const regions = Math.max(1, Math.min(5, Math.floor(Number(el("calcRegions").value) || 1)));
+
+        const rawGbps = hw.fabricTierGbps * nodes;
+        const effGbps = Math.round(rawGbps * 0.84 * 100) / 100;
+        const failProb = Math.pow(0.012, red) / Math.max(1, Math.sqrt(regions));
+        const availPct = Math.min(99.9999, Math.round((1 - failProb) * 1000000) / 10000);
+        const totalKw = Math.round((hw.estimatedUnitPowerWatts * nodes / 1000) * 1000) / 1000;
+        const battKwh = Math.round(totalKw * hours * 1.2 * 100) / 100;
+        const depositZar = hw.odmDepositZar * nodes;
+
+        el("calcOutput").replaceChildren(
+          metricBox("EFFECTIVE BONDED FABRIC", `${effGbps.toLocaleString()} Gbps`, "#22d3ee"),
+          metricBox("TARGET AVAILABILITY", `${availPct}%`, "#34d399"),
+          metricBox("SOLAR / LiFePO4 BANK", `${battKwh.toLocaleString()} kWh`, "#fbbf24"),
+          metricBox("ODM ESCROW (TRACK A)", `R${depositZar.toLocaleString()}`, "#f8fafc")
+        );
+        el("calcStatus").textContent = `ESTIMATE: ${nodes}x ${sku} • ${nodes * 60} telemetry events/sec (10 Hz) • ${totalKw} kW load • Founder capex R0.`;
+
+        fetch("/api/v1/v70/capacity/evaluate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ hardwareSku: sku, nodeCount: nodes, uplinkRedundancy: red, solarBackupHours: hours, regionCount: regions })
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data && data.auditHash) {
+              el("calcStatus").textContent = `API VERIFIED ESTIMATE (${data.auditHash}) • ${data.envelope.telemetryEventsPerSec} events/sec • ${data.envelope.settlementGate}`;
+            }
+          })
+          .catch(() => {});
+      }
+
+      function parseSemver(s) {
+        const m = String(s || "").trim().match(/^v?(\d+)\.(\d+)\.(\d+)$/i);
+        return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+      }
+
+      function cmpSemver(a, b) {
+        for (let i = 0; i < 3; i++) {
+          if (a[i] !== b[i]) return a[i] - b[i];
+        }
+        return 0;
+      }
+
+      el("fwCheckBtn").addEventListener("click", () => {
+        const code = el("fwCode").value.trim().toUpperCase();
+        const vTarget = parseSemver(el("fwVer").value);
+        const vMin = parseSemver(el("fwMin").value);
+        if (!vTarget || !vMin) {
+          el("fwOutput").textContent = JSON.stringify({ gateState: "REJECTED_INVALID_SEMVER", message: "Use semantic version format X.Y.Z" }, null, 2);
+          return;
+        }
+        const ok = cmpSemver(vTarget, vMin) >= 0;
+        el("fwOutput").textContent = JSON.stringify({
+          blueprintCode: code,
+          firmwareVersion: el("fwVer").value.trim(),
+          minimumAllowedVersion: el("fwMin").value.trim(),
+          antiRollbackPassed: ok,
+          gateState: ok ? "SEMVER_GATE_PASSED_NEEDS_SHA3_512" : "ANTI_ROLLBACK_VERSION_DOWNGRADE_BLOCKED",
+          serverEndpoint: "POST /api/v1/v70/firmware/verify-manifest (Bearer SUPER_ADMIN / OPERATOR)"
+        }, null, 2);
+      });
+
+      el("v70Kpis").replaceChildren(
+        metricBox("SUBSIDIARIES", "9 Isolated Entities", "#22d3ee"),
+        metricBox("FW / SW / HW LAYERS", "6 FW • 6 SW • 6 HW", "#34d399"),
+        metricBox("OPTICAL MAX TIER", "400G DWDM (R&D)", "#fbbf24"),
+        metricBox("BOTS & BASELINE", "150 Specs • R0.00", "#f8fafc")
+      );
+
+      renderFirmware(FALLBACK_FW);
+      renderSoftware(FALLBACK_SW);
+      renderHardware(FALLBACK_HW);
+      renderSubMatrix([
+        { subsidiaryCode: "SWITCH_CORE", displayName: "Switch Universal Core", v70FirmwareStack: ["FW-03", "FW-05", "FW-06"], v70HardwareTargets: ["1G", "100G"], capacityEnvelopeLabel: "1G–100G target cell envelope", liveRevenueActual: "ACTUAL R0.00" },
+        { subsidiaryCode: "SWITCH_CARE_BPO", displayName: "Switch Care BPO", v70FirmwareStack: ["FW-04", "FW-06"], v70HardwareTargets: ["1G", "LiFi"], capacityEnvelopeLabel: "500+ seat pod blueprint", liveRevenueActual: "ACTUAL R0.00" },
+        { subsidiaryCode: "SWITCH_GPT", displayName: "Switch GPT / Matrix GPT", v70FirmwareStack: ["FW-01"], v70HardwareTargets: ["SolarDC"], capacityEnvelopeLabel: "Multi-model server cascade", liveRevenueActual: "ACTUAL R0.00" },
+        { subsidiaryCode: "SWITCH_LIST", displayName: "SwitchList Universal", v70FirmwareStack: ["FW-05"], v70HardwareTargets: ["1G"], capacityEnvelopeLabel: "Non-custodial HTTP 402 escrow", liveRevenueActual: "ACTUAL R0.00" },
+        { subsidiaryCode: "SWITCH_WEALTH", displayName: "SwitchWealth Universal", v70FirmwareStack: ["FW-01"], v70HardwareTargets: ["SolarDC"], capacityEnvelopeLabel: "Consent-gated FSP referrals", liveRevenueActual: "ACTUAL R0.00" },
+        { subsidiaryCode: "SWITCH_VOYAGE_INSURE", displayName: "SwitchVoyage & Insure", v70FirmwareStack: ["FW-03", "FW-04"], v70HardwareTargets: ["1G"], capacityEnvelopeLabel: "195-country roaming roadmap", liveRevenueActual: "ACTUAL R0.00" },
+        { subsidiaryCode: "SWITCH_RESEARCH", displayName: "Switch Research", v70FirmwareStack: ["FW-01", "FW-02", "FW-04"], v70HardwareTargets: ["400G", "LiFi"], capacityEnvelopeLabel: "400G & LiFi lab concept specs", liveRevenueActual: "ACTUAL R0.00" },
+        { subsidiaryCode: "AETHER_NET_SUPER", displayName: "AETHER-NeT SUPER", v70FirmwareStack: ["FW-02", "FW-03", "FW-04"], v70HardwareTargets: ["10G", "100G", "400G"], capacityEnvelopeLabel: "Multi-orbit 10G–400G steering", liveRevenueActual: "ACTUAL R0.00" },
+        { subsidiaryCode: "ILLUMINATED_CONNECT", displayName: "Illuminated Connect", v70FirmwareStack: ["FW-03", "FW-04", "FW-05"], v70HardwareTargets: ["10G", "SolarDC", "LiFi"], capacityEnvelopeLabel: "72h solar ride-through & 17 SKUs", liveRevenueActual: "ACTUAL R0.00" }
+      ]);
+
+      el("calcRunBtn").addEventListener("click", runLocalCapacity);
+      runLocalCapacity();
+
+      Promise.allSettled([
+        fetch("/api/v1/v70/firmware").then((r) => (r.ok ? r.json() : null)),
+        fetch("/api/v1/v70/software").then((r) => (r.ok ? r.json() : null)),
+        fetch("/api/v1/v70/hardware").then((r) => (r.ok ? r.json() : null)),
+        fetch("/api/v1/v70/subsidiaries").then((r) => (r.ok ? r.json() : null))
+      ]).then(([fw, sw, hw, subs]) => {
+        if (fw.value?.blueprints) renderFirmware(fw.value.blueprints);
+        if (sw.value?.planes) renderSoftware(sw.value.planes);
+        if (hw.value?.platforms) renderHardware(hw.value.platforms);
+        if (subs.value?.subsidiaries) renderSubMatrix(subs.value.subsidiaries);
+      });
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

@@ -467,7 +467,7 @@ class InMemoryStore {
       providerName: 'Google Gemini (Vertex / AI Studio)',
       isEnabled: true,
       secretEnvVarName: 'GEMINI_API_KEY',
-      modelsSupported: ['gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-thinking'],
+      modelsSupported: ['gemini-4-hydrogen', 'gemini-3.5-flash-lite', 'gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-2.5-flash-thinking'],
       rpmLimit: 120,
       tpmLimit: 1000000,
       costPerMillionInputUsd: 0.15,

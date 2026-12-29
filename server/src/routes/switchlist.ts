@@ -5,7 +5,7 @@
  */
 
 import type { FastifyPluginAsync } from 'fastify';
-import { createHmac } from 'node:crypto';
+import { createHmac, timingSafeEqual } from 'node:crypto';
 import { store } from '../db/inMemoryStore.js';
 import { authenticate } from '../middleware/auth.js';
 import type { MerchantVerificationStatus, OrderIntentStatus } from '../types/index.js';
@@ -254,13 +254,54 @@ export const switchListRoutes: FastifyPluginAsync = async (fastify) => {
       });
     }
 
-    // Webhook HMAC signature verification
-    const secret = process.env.PAYMENT_WEBHOOK_SECRET || 'switch-universal-webhook-secret-2026';
+    // Webhook HMAC signature verification (fail-closed)
+    const secret =
+      process.env.PAYMENT_WEBHOOK_SECRET ||
+      (process.env.NODE_ENV === 'test' ? 'switch-universal-webhook-secret-2026' : '');
+    if (!secret) {
+      return reply.status(503).send({
+        error: 'Service Unavailable',
+        message: 'PAYMENT_WEBHOOK_SECRET is not configured on this server.',
+      });
+    }
+    if (!signature || !/^[0-9a-f]{64}$/i.test(signature)) {
+      store.recordAudit({
+        userId: 'PAYMENT_GATEWAY',
+        userRole: 'GATEWAY_SERVICE',
+        action: 'PAYMENT_WEBHOOK_REJECTED_MISSING_SIGNATURE',
+        entityType: 'PAYMENT_RECORD',
+        details: { ref: body.transactionReference },
+        ipAddress: request.ip,
+      });
+      return reply.status(401).send({
+        error: 'Unauthorized',
+        message: 'Missing or malformed x-switch-signature HMAC-SHA256 header.',
+      });
+    }
+
     const computedSignature = createHmac('sha256', secret)
       .update(JSON.stringify(body))
       .digest('hex');
 
-    const isValidSignature = signature ? signature === computedSignature : true; // In sandbox, valid if matches or allowed
+    const providedBuf = Buffer.from(signature.toLowerCase(), 'hex');
+    const computedBuf = Buffer.from(computedSignature.toLowerCase(), 'hex');
+    const isValidSignature =
+      providedBuf.length === computedBuf.length && timingSafeEqual(providedBuf, computedBuf);
+
+    if (!isValidSignature) {
+      store.recordAudit({
+        userId: 'PAYMENT_GATEWAY',
+        userRole: 'GATEWAY_SERVICE',
+        action: 'PAYMENT_WEBHOOK_REJECTED_INVALID_SIGNATURE',
+        entityType: 'PAYMENT_RECORD',
+        details: { ref: body.transactionReference },
+        ipAddress: request.ip,
+      });
+      return reply.status(401).send({
+        error: 'Unauthorized',
+        message: 'Invalid payment webhook HMAC signature.',
+      });
+    }
 
     const paymentRecord = store.recordPaymentAttempt({
       orderIntentId: body.orderIntentId,
@@ -269,7 +310,7 @@ export const switchListRoutes: FastifyPluginAsync = async (fastify) => {
       amountZar: body.amountZar,
       currency: body.currency || 'ZAR',
       status: body.status === 'COMPLETE' ? 'CLEARED' : body.status,
-      webhookSignatureVerified: isValidSignature,
+      webhookSignatureVerified: true,
       gatewayPayloadHash: computedSignature.slice(0, 32),
       idempotencyKey: body.idempotencyKey,
       clearedAt: body.status === 'COMPLETE' ? new Date().toISOString() : undefined,

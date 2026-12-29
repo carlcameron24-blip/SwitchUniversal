@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>50-Bot Command Suite — Switch Universal Group (Storefront 07)</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0; }
+    select, input {
+      width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid rgba(0, 240, 255, 0.35); background: rgba(6, 12, 28, 0.95); color: #f8fafc; font-size: 13px;
+    }
+    .bot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+    .pill-c { background: rgba(0,240,255,0.16); color: #7dd3fc; }
+    .pill-g { background: rgba(255,183,3,0.18); color: #fcd34d; }
+    .pill-e { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .os-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
+    .result-box { padding: 10px 12px; border-radius: 10px; margin-top: 8px; background: rgba(2,6,23,0.8); border: 1px solid rgba(0,240,255,0.35); font-size: 12px; }
+  </style>
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="./logo.png" alt="Switch Universal Connect Integrated" />
+        <div class="brand-title">
+          <div class="name">50-Bot Command Suite &mdash; Storefront 07</div>
+          <div class="tag">CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-gold" href="./crm-global-leads.html">Global 5-Sector CRM</a>
+        <a class="btn btn-cyan" href="./lead-bots.html">9-Sector Lead Bots</a>
+        <a class="btn btn-cyan" href="./worldwide-isp.html">Worldwide ISP Grid</a>
+        <a class="btn btn-cyan" href="./index.html">Back to CORE</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <p class="eyebrow">50 AUTONOMOUS BOTS &bull; 6 CONTINENTS &bull; 5 SECTORS &bull; HUMAN-GATED DISPATCH</p>
+      <h1>50-Bot Fleet Control &amp; Compliance Gate</h1>
+      <p class="lead">
+        Coordinates <strong>50 specialist bots</strong> across <strong>AFRICA (10), EUROPE (9), NORTH_AMERICA (9),
+        SOUTH_AMERICA (7), ASIA (9), and OCEANIA (6)</strong> targeting <strong>RESIDENTIAL, COMMERCIAL, INDUSTRIAL,
+        PRIVATE_ENTERPRISE, and GOVERNMENT_TENDER</strong> portals. Zero personal data scraping &bull; Mandatory human
+        approval &bull; Live settled revenue baseline: <strong>ACTUAL R0.00</strong>.
+      </p>
+      <div class="os-grid">
+        <div class="mini-card"><strong>1.</strong> Own Our Technology</div>
+        <div class="mini-card"><strong>2.</strong> Own Our Customers&rsquo; Experience</div>
+        <div class="mini-card"><strong>3.</strong> Own Our Partnership Network</div>
+        <div class="mini-card"><strong>4.</strong> Own Our Revenue Opportunities</div>
+        <div class="mini-card"><strong>5.</strong> Own Our Independence</div>
+      </div>
+
+      <div class="controls" style="margin-top:14px;">
+        <select id="contFilter" aria-label="Filter continent">
+          <option value="ALL">All 6 Continents (50 Bots)</option>
+          <option value="AFRICA">AFRICA (10)</option>
+          <option value="EUROPE">EUROPE (9)</option>
+          <option value="NORTH_AMERICA">NORTH_AMERICA (9)</option>
+          <option value="SOUTH_AMERICA">SOUTH_AMERICA (7)</option>
+          <option value="ASIA">ASIA (9)</option>
+          <option value="OCEANIA">OCEANIA (6)</option>
+        </select>
+        <select id="secFilter" aria-label="Filter sector">
+          <option value="ALL">All 5 Sectors</option>
+          <option value="RESIDENTIAL">RESIDENTIAL</option>
+          <option value="COMMERCIAL">COMMERCIAL</option>
+          <option value="INDUSTRIAL">INDUSTRIAL</option>
+          <option value="PRIVATE_ENTERPRISE">PRIVATE_ENTERPRISE</option>
+          <option value="GOVERNMENT_TENDER">GOVERNMENT_TENDER</option>
+        </select>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label style="font-size:12px;color:#94a3b8;">Test Immediate 7-Word Opt-Out Gate (stop, unsubscribe, opt out, opt-out, pare, arreter, stopp)</label>
+        <div class="actions" style="margin-top:6px;">
+          <input id="optInput" type="text" placeholder="Type a sample reply (e.g. pare, arreter, stopp, opt out)..." style="max-width:420px;" />
+          <button id="optBtn" class="btn btn-gold" type="button">Check Opt-Out Gate</button>
+        </div>
+        <div id="optResult" class="result-box">Ready &mdash; opt-out keywords short-circuit dispatch instantly.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Active Fleet Blueprint (<span id="botCount">50</span> / 50 Bots)</h2>
+        <span class="tag-cyan" id="apiBadge">STANDBY_HUMAN_GATED</span>
+      </div>
+      <div class="bot-grid" id="botGrid"></div>
+    </section>
+
+    <footer class="footer">
+      <div>&copy; 2026 Switch Universal Connect Integrated (Pty) Ltd &bull; CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</div>
+      <div>Mount Edgecombe / uMhlanga, KwaZulu-Natal, South Africa (af-south-1) &bull; Support: +27 73 377 7093 &bull; USSD: *120*789#</div>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    const SECTORS = ['RESIDENTIAL', 'COMMERCIAL', 'INDUSTRIAL', 'PRIVATE_ENTERPRISE', 'GOVERNMENT_TENDER'];
+    const OPT_WORDS = ['stop', 'unsubscribe', 'opt out', 'opt-out', 'pare', 'arreter', 'stopp'];
+    const QUOTAS = [
+      ['AFRICA', 10, 'ZA', 'AF'], ['EUROPE', 9, 'EU', 'EU'], ['NORTH_AMERICA', 9, 'US', 'NA'],
+      ['SOUTH_AMERICA', 7, 'BR', 'SA'], ['ASIA', 9, 'IN', 'AS'], ['OCEANIA', 6, 'AU', 'OC']
+    ];
+    const LOCAL_BOTS = [];
+    let seq = 1;
+    QUOTAS.forEach(function (q) {
+      for (let i = 0; i < q[1]; i++) {
+        const sec = SECTORS[i % SECTORS.length];
+        const num = String(seq).padStart(2, '0');
+        const jur = (q[0] === 'AFRICA' && i % 3 === 2) ? 'NG' : (q[0] === 'EUROPE' && i % 3 === 0) ? 'GB' : (q[0] === 'ASIA' && i % 3 === 0) ? 'AE' : q[2];
+        LOCAL_BOTS.push({
+          botId: 'BOT-' + num,
+          codename: 'SWU-' + q[3] + '-' + sec.slice(0, 3) + '-' + num,
+          continent: q[0],
+          sector: sec,
+          jurisdictionCode: jur,
+          primarySourceType: sec === 'GOVERNMENT_TENDER' ? 'GOVERNMENT_TENDER_PORTAL' : 'PUBLIC_CORPORATE_PORTAL'
+        });
+        seq++;
+      }
+    });
+
+    function el(tag, cls, txt) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (txt !== undefined) n.textContent = String(txt);
+      return n;
+    }
+
+    function render(bots) {
+      document.getElementById('botCount').textContent = String(bots.length);
+      const grid = document.getElementById('botGrid');
+      grid.textContent = '';
+      bots.forEach(function (b) {
+        const card = el('article', 'mini-card');
+        const top = el('div', '');
+        top.style.cssText = 'display:flex;justify-content:space-between;gap:4px;margin-bottom:4px;';
+        top.appendChild(el('span', 'pill pill-c', b.botId));
+        top.appendChild(el('span', 'pill pill-g', b.jurisdictionCode));
+        const h = el('h3', '', b.codename);
+        h.style.cssText = 'font-size:13px;margin:4px 0;';
+        const m = el('p', '', b.continent + ' • ' + b.sector);
+        m.style.cssText = 'font-size:11px;color:#cbd5e1;margin:2px 0;';
+        const s = el('p', '', b.primarySourceType + ' • zero scraping');
+        s.style.cssText = 'font-size:10px;color:#94a3b8;margin:2px 0;';
+        const st = el('span', 'pill pill-e', 'STANDBY_HUMAN_GATED');
+        card.appendChild(top); card.appendChild(h); card.appendChild(m); card.appendChild(s); card.appendChild(st);
+        grid.appendChild(card);
+      });
+    }
+
+    function load() {
+      const c = document.getElementById('contFilter').value;
+      const s = document.getElementById('secFilter').value;
+      fetch('/api/v1/global-crm/bots?continent=' + encodeURIComponent(c) + '&sector=' + encodeURIComponent(s))
+        .then(function (r) { if (!r.ok) throw new Error('offline'); return r.json(); })
+        .then(function (d) {
+          document.getElementById('apiBadge').textContent = 'LIVE API • STANDBY_HUMAN_GATED';
+          render(d.bots || []);
+        })
+        .catch(function () {
+          render(LOCAL_BOTS.filter(function (b) {
+            return (c === 'ALL' || b.continent === c) && (s === 'ALL' || b.sector === s);
+          }));
+        });
+    }
+
+    document.getElementById('contFilter').addEventListener('change', load);
+    document.getElementById('secFilter').addEventListener('change', load);
+    document.getElementById('optBtn').addEventListener('click', function () {
+      const msg = document.getElementById('optInput').value.trim().toLowerCase();
+      const hit = OPT_WORDS.find(function (w) {
+        return msg === w || msg.indexOf(w + ' ') === 0 || msg.endsWith(' ' + w) || msg.indexOf(' ' + w + ' ') >= 0;
+      });
+      document.getElementById('optResult').textContent = hit
+        ? 'OPT-OUT TRIGGERED ("' + hit + '") — Dispatch suppressed immediately across all 50 bots.'
+        : 'No opt-out keyword matched. Lead remains PENDING_CONSENT until verified opt-in & human approval.';
+    });
+
+    load();
+  })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

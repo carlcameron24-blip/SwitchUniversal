@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Switch Universal Group — PC Program &amp; Universal Device Downloads</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- su-pwa-meta -->
+  <meta name="theme-color" content="#050a18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Switch Universal" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16.png" />
+  <link rel="stylesheet" href="./pwa.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-ring"><img src="./logo.png" alt="Switch Universal Group Official Logo" /></div>
+      <div>
+        <div class="brand-title">PC PROGRAM &amp; UNIVERSAL DOWNLOADS</div>
+        <div class="brand-sub">Windows 7–11+ &bull; macOS 10.11–15+ &bull; Linux / Pi &bull; ChromeOS &bull; iOS &bull; Android &bull; Legacy &amp; Future</div>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="badge-cyan" href="./index.html" style="text-decoration:none;">CORE HUB</a>
+      <a class="badge-gold" href="./super-maximum-v70.html" style="text-decoration:none;">V70 MAX</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <p class="eyebrow">ONE APP &bull; MODERN, UPCOMING &amp; OLDER / LEGACY DEVICES &bull; SHA-256 VERIFIED</p>
+      <h1>Download Switch Universal for Any PC or Device</h1>
+      <p class="lead">
+        Run Switch Universal Group as a <strong>standalone PC/Mac/Linux desktop program</strong>, install it as an
+        <strong>offline-capable Web App (PWA)</strong>, or download the <strong>zero-dependency Legacy HTML portal</strong>
+        for older computers, low-RAM hardware, and constrained browsers. Every downloadable launcher includes a real
+        <code>SHA-256</code> integrity checksum.
+      </p>
+      <div class="actions" style="margin-top:12px;">
+        <button class="btn btn-gold" type="button" id="dlInstallPwaBtn">Install App on This Device</button>
+        <a class="btn btn-cyan" id="dlRecommendedLink" href="/api/v1/downloads/package/windows-app-launcher">Download Recommended Launcher</a>
+        <a class="btn btn-cyan" href="/api/v1/downloads/package/universal-legacy-html">Legacy / Offline HTML</a>
+      </div>
+      <p id="dlDetectedNote" class="mono" style="font-size:11px;color:#22d3ee;margin-top:10px;">Detecting your device &amp; loading live SHA-256 checksums...</p>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>Real Downloadable Desktop &amp; Legacy Launchers (6 Packages)</h2>
+        <span class="tag-green">SHA-256 VERIFIED</span>
+      </div>
+      <div class="grid-2" id="packagesGrid"></div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>Modern, Upcoming &amp; Legacy Device Compatibility Matrix</h2>
+        <span class="tag-cyan">ALL GENERATIONS</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:12px;">
+          <thead>
+            <tr>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Platform Family</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Modern Devices</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">Older / Legacy Versions</th>
+              <th style="text-align:left;padding:8px;border-bottom:1px solid #1c2c58;">New / Upcoming Devices</th>
+            </tr>
+          </thead>
+          <tbody id="compatBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section card">
+      <div class="section-head">
+        <h2>Native Compiled Installers (.exe / .msi / .dmg / .AppImage)</h2>
+        <span class="badge-gold">BLUEPRINT_REQUIRES_CODE_SIGNING_CI</span>
+      </div>
+      <p class="lead">
+        A hardened cross-platform Electron desktop packaging blueprint is included in the repository
+        (<code>desktop/electron-builder.yml</code>, <code>desktop/main.js</code>) targeting Windows
+        <strong>x64 / ia32 (32-bit legacy) / arm64</strong>, macOS <strong>Universal (Intel + Apple Silicon)</strong>,
+        and Linux <strong>x64 / arm64 / armv7l</strong>. Compiled native executables require platform CI build runners
+        with EV code-signing certificates before public distribution; no unsigned or simulated binaries are served here.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="legal">HONEST DELIVERY: All downloadable launchers and legacy HTML packages are generated live with SHA-256 checksums. Baseline settled revenue is ACTUAL R0.00; Funding target is R2,500,000 TARGET_NOT_SECURED; DRY_RUN_ONLY remains enforced. Offline USSD fallback: *120*789#.</p>
+    <p class="copyright">&copy; 2026 Switch Universal Connect Integrated (Pty) Ltd &mdash; CONNECTING PEOPLE, PROVIDERS AND POSSIBILITIES.</p>
+  </footer>
+
+  <script>
+    (() => {
+      const el = (id) => document.getElementById(id);
+
+      const FALLBACK_PACKAGES = [
+        { id: "windows-app-launcher", filename: "switch-universal-windows.bat", title: "Windows PC App Launcher (Standalone Window)", platformFamily: "Windows", osVersionsSupported: "Windows 11, 10, 8.1, 8, 7 (64-bit, 32-bit & ARM64)", architecture: "x64 / x86 / ARM64", instructions: "Double-click to open Switch Universal in a standalone PC window (Edge/Chrome/Brave) or default browser." },
+        { id: "windows-legacy-url", filename: "Switch-Universal.url", title: "Windows Universal Desktop Shortcut", platformFamily: "Windows", osVersionsSupported: "Windows 11 down to Windows XP / 2000", architecture: "Any Windows PC", instructions: "Place on your Desktop or Start Menu and double-click to launch." },
+        { id: "macos-app-launcher", filename: "switch-universal-macos.command", title: "Apple macOS App Launcher (Intel & Apple Silicon)", platformFamily: "macOS", osVersionsSupported: "macOS 15 down to OS X 10.11 El Capitan", architecture: "arm64 (M1–M4+) / x86_64", instructions: "Run chmod +x once, then double-click to launch as a Mac window (Safari fallback)." },
+        { id: "linux-app-launcher", filename: "switch-universal-linux.sh", title: "Linux & Raspberry Pi App Launcher (POSIX)", platformFamily: "Linux / BSD", osVersionsSupported: "Ubuntu, Debian, Fedora, Arch, Mint, Pi OS (Modern & Legacy)", architecture: "x86_64 / i686 / ARM64 / ARMv7", instructions: "Run chmod +x switch-universal-linux.sh && ./switch-universal-linux.sh." },
+        { id: "linux-desktop-entry", filename: "switch-universal.desktop", title: "Linux Desktop Menu Entry", platformFamily: "Linux / BSD", osVersionsSupported: "GNOME, KDE, XFCE, LXDE, Cinnamon, MATE", architecture: "Any Linux / BSD", instructions: "Move to ~/.local/share/applications/ to pin to your desktop menu." },
+        { id: "universal-legacy-html", filename: "switch-universal-legacy.html", title: "Universal Zero-Dependency Legacy Portal", platformFamily: "All Devices", osVersionsSupported: "Older PCs, IE11, old Android 4+/iOS 12+, KaiOS, future browsers", architecture: "CPU & OS Independent", instructions: "Open directly in any browser with zero modern JavaScript requirements." }
+      ];
+
+      const FALLBACK_MATRIX = [
+        { platform: "Windows PC & Laptop", modern: "Windows 11 / 10 (PWA + Standalone Launcher)", legacy: "Windows 8.1 / 7 / XP (.bat, .url, Legacy HTML)", upcoming: "Windows on ARM64 / Copilot+ PCs" },
+        { platform: "Apple macOS", modern: "macOS 14–15+ (Safari Add to Dock / Chrome PWA)", legacy: "OS X 10.11–13 (.command + Legacy HTML)", upcoming: "Apple Silicon M4+ & future macOS" },
+        { platform: "Linux & Raspberry Pi", modern: "Ubuntu / Debian / Fedora / Arch / Mint", legacy: "32-bit i686, XFCE/LXDE (.sh + Legacy HTML)", upcoming: "ARM64 / RISC-V Linux desktops" },
+        { platform: "Chromebook (ChromeOS)", modern: "Installable PWA on Shelf & Launcher", legacy: "Legacy tab + offline shell", upcoming: "ChromeOS Plus desktop" },
+        { platform: "iPhone & iPad", modern: "iOS 16–18+ Safari Add to Home Screen", legacy: "iOS 12–15 web app / Legacy HTML", upcoming: "visionOS & future iOS web" },
+        { platform: "Android", modern: "Native Kotlin App + Installable PWA", legacy: "Android 5–9 WebView + Legacy HTML", upcoming: "Android XR, Foldables & Desktop Mode" },
+        { platform: "Feature Phones / Zero-Data", modern: "Offline USSD *120*789# blueprint", legacy: "Zero-JS HTML file & SMS/USSD fallback", upcoming: "Multi-orbit satellite signaling" }
+      ];
+
+      function recommendedId() {
+        const ua = (navigator.userAgent || "").toLowerCase();
+        if (ua.includes("macintosh") || ua.includes("mac os x")) return "macos-app-launcher";
+        if (ua.includes("linux") && !ua.includes("android")) return "linux-app-launcher";
+        if (ua.includes("win")) return "windows-app-launcher";
+        return "universal-legacy-html";
+      }
+
+      function renderPackages(list) {
+        el("packagesGrid").replaceChildren(...list.map((pkg) => {
+          const card = document.createElement("article");
+          card.style.cssText = "background:#050a18;border:1px solid #1c2c58;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;";
+
+          const head = document.createElement("div");
+          head.style.cssText = "display:flex;justify-content:space-between;gap:8px;align-items:flex-start;";
+          const title = document.createElement("div");
+          title.style.cssText = "font-size:13px;font-weight:800;color:#f8fafc;";
+          title.textContent = pkg.title;
+          const badge = document.createElement("span");
+          badge.className = "mono";
+          badge.style.cssText = "font-size:10px;color:#22d3ee;border:1px solid #22d3ee;border-radius:6px;padding:2px 6px;white-space:nowrap;";
+          badge.textContent = pkg.architecture;
+          head.append(title, badge);
+
+          const osLine = document.createElement("div");
+          osLine.style.cssText = "font-size:11px;color:#fbbf24;";
+          osLine.textContent = pkg.osVersionsSupported;
+
+          const instr = document.createElement("div");
+          instr.style.cssText = "font-size:11px;color:#cbd5e1;";
+          instr.textContent = pkg.instructions;
+
+          const hashLine = document.createElement("div");
+          hashLine.className = "mono";
+          hashLine.style.cssText = "font-size:10px;color:#94a3b8;word-break:break-all;";
+          hashLine.textContent = pkg.sha256
+            ? `SHA-256: ${pkg.sha256} (${pkg.sizeBytes} bytes)`
+            : `File: ${pkg.filename} (live checksum loads from API)`;
+
+          const actions = document.createElement("div");
+          actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;";
+          const link = document.createElement("a");
+          link.className = "btn btn-gold";
+          link.style.cssText = "font-size:11px;padding:8px 12px;text-decoration:none;";
+          link.href = pkg.downloadUrl || `/api/v1/downloads/package/${pkg.id}`;
+          link.setAttribute("download", pkg.filename);
+          link.textContent = `Download ${pkg.filename}`;
+          actions.appendChild(link);
+
+          if (pkg.sha256) {
+            const copyBtn = document.createElement("button");
+            copyBtn.type = "button";
+            copyBtn.className = "btn btn-cyan";
+            copyBtn.style.cssText = "font-size:11px;padding:8px 10px;";
+            copyBtn.textContent = "Copy SHA-256";
+            copyBtn.addEventListener("click", () => {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(pkg.sha256).then(() => { copyBtn.textContent = "Copied!"; }).catch(() => {});
+              }
+            });
+            actions.appendChild(copyBtn);
+          }
+
+          card.append(head, osLine, instr, hashLine, actions);
+          return card;
+        }));
+      }
+
+      function renderMatrix(list) {
+        el("compatBody").replaceChildren(...list.map((row) => {
+          const tr = document.createElement("tr");
+          [row.platform, row.modern, row.legacy, row.upcoming].forEach((val, idx) => {
+            const td = document.createElement("td");
+            td.style.cssText = "padding:8px;border-bottom:1px solid #162244;vertical-align:top;";
+            if (idx === 0) { td.style.color = "#f8fafc"; td.style.fontWeight = "700"; }
+            else if (idx === 1) td.style.color = "#34d399";
+            else if (idx === 2) td.style.color = "#fbbf24";
+            else td.style.color = "#22d3ee";
+            td.textContent = val;
+            tr.appendChild(td);
+          });
+          return tr;
+        }));
+      }
+
+      const rec = recommendedId();
+      el("dlRecommendedLink").href = `/api/v1/downloads/package/${rec}`;
+      el("dlDetectedNote").textContent = `Recommended launcher for this device: ${rec}`;
+
+      el("dlInstallPwaBtn").addEventListener("click", () => {
+        const dockInstall = document.getElementById("suDockInstallBtn");
+        if (dockInstall) dockInstall.click();
+      });
+
+      renderPackages(FALLBACK_PACKAGES);
+      renderMatrix(FALLBACK_MATRIX);
+
+      fetch("/api/v1/downloads/manifest")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (!data) return;
+          if (data.packages) renderPackages(data.packages);
+          if (data.compatibilityMatrix) renderMatrix(data.compatibilityMatrix);
+          el("dlDetectedNote").textContent = `Live manifest verified for ${data.targetOrigin} • Recommended: ${rec} • ${data.packageCount} downloadable packages`;
+        })
+        .catch(() => {});
+    })();
+  </script>
+  <script src="./pwa.js" defer></script>
+</body>
+</html>

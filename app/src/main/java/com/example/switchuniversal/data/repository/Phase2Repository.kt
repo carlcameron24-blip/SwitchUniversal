@@ -1,5 +1,6 @@
 package com.example.switchuniversal.data.repository
 
+import com.example.switchuniversal.data.ai.Global50BotCrmEngine
 import com.example.switchuniversal.data.local.CrmDao
 import com.example.switchuniversal.data.local.OrderDao
 import com.example.switchuniversal.data.local.PartnerCommercialDao
@@ -8,6 +9,7 @@ import com.example.switchuniversal.data.model.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import java.util.Locale
 import java.util.UUID
 
 class Phase2Repository(
@@ -87,6 +89,304 @@ class Phase2Repository(
             sb.append("\"${e.id}\",\"${e.customerName}\",\"${e.email}\",\"${e.phone}\",\"${e.country}\",\"${e.postcode}\",\"${e.serviceCategory}\",\"${e.currentProvider}\",${e.budgetZar},\"${e.selectedOfferTitle}\",\"${e.pipelineStage.label}\",\"${e.leadSource}\",${e.consentGiven},\"${e.consentTimestamp}\"\n")
         }
         return sb.toString()
+    }
+
+    /**
+     * Merges ALL curated public-HTTPS lead sources (Storefront 07 5-Sector Portals,
+     * All-9-Sector Group Swarm, and Worldwide Telecom/Wholesale LeadBotEngine) into the
+     * Room CRM pipeline, deduplicating against existing rows by normalized organization name
+     * and portal URL. Every imported lead starts as NEW / PENDING_CONSENT (zero scraped PII).
+     */
+    suspend fun syncAllCuratedLeadsToCrm(): Int {
+        val existing = runCatching { crmDao.getAllEnquiries().first() }.getOrDefault(emptyList())
+        val missing = buildMissingCuratedEnquiries(existing)
+        if (missing.isNotEmpty()) {
+            crmDao.insertEnquiries(missing)
+        }
+        return missing.size
+    }
+
+    companion object {
+        private val urlRegex = Regex("""https://[^\s|]+""")
+
+        private fun normalizeUrl(url: String): String =
+            url.trim()
+                .lowercase(Locale.US)
+                .removePrefix("https://")
+                .removePrefix("http://")
+                .removePrefix("www.")
+                .trimEnd('/')
+
+        fun buildMissingCuratedEnquiries(existing: List<CustomerEnquiry>): List<CustomerEnquiry> {
+            val seenIds = existing.map { it.id }.toMutableSet()
+            val seenNames = existing.map { it.customerName.trim().lowercase(Locale.US) }.toMutableSet()
+            val seenUrls = existing.mapNotNull { e ->
+                urlRegex.find(e.notes)?.value?.let(::normalizeUrl)
+            }.toMutableSet()
+
+            val candidates = mutableListOf<CustomerEnquiry>()
+            // 1. Storefront 07 Global 5-Sector Portals (30 curated corporate & tender portals)
+            Global50BotCrmEngine.curatedPortalLeads.forEach { lead ->
+                candidates.add(Global50BotCrmEngine.toCustomerEnquiry(lead))
+            }
+            // 2. All-9-Sector Group Swarm Portals (36 curated public corporate portals)
+            GroupSectorLeadBotEngine.runGroupSwarmBots(
+                sector = GroupSectorEntity.ALL,
+                region = "All",
+                maxLeads = 36
+            ).leads.forEach { draft ->
+                candidates.add(
+                    GroupSectorLeadBotEngine.toCustomerEnquiry(draft)
+                        .copy(id = "swarm-${draft.organization.lowercase(Locale.US).replace(Regex("[^a-z0-9]+"), "-").trim('-').take(28)}")
+                )
+            }
+            // 3. Worldwide Telecom / Wholesale LeadBotEngine Catalog (all curated portals)
+            LeadBotEngine.runLeadDiscoveryBot(
+                region = "All",
+                squadNumber = 1,
+                maxLeads = 50
+            ).leads.forEach { draft ->
+                candidates.add(
+                    LeadBotEngine.toCustomerEnquiry(draft)
+                        .copy(id = "leadbot-${draft.organization.lowercase(Locale.US).replace(Regex("[^a-z0-9]+"), "-").trim('-').take(28)}")
+                )
+            }
+
+            val toInsert = mutableListOf<CustomerEnquiry>()
+            for (c in candidates) {
+                val nameKey = c.customerName.trim().lowercase(Locale.US)
+                val urlKey = urlRegex.find(c.notes)?.value?.let(::normalizeUrl)
+                if (c.id in seenIds || nameKey in seenNames || (urlKey != null && urlKey in seenUrls)) {
+                    continue
+                }
+                seenIds.add(c.id)
+                seenNames.add(nameKey)
+                if (urlKey != null) seenUrls.add(urlKey)
+                toInsert.add(c)
+            }
+            return toInsert
+        }
+
+        data class BulkImportResult(
+            val imported: List<CustomerEnquiry>,
+            val skippedDuplicates: Int,
+            val rejectedInvalid: Int
+        )
+
+        private val publicEmailRegex = Regex("""^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$""")
+        private val publicPhoneRegex = Regex("""^\+?[0-9][0-9\s().\-]{5,24}$""")
+
+        private val jsonFieldRegex = Regex(""""(organization|company|name|customerName|portalUrl|website|officialWebsite|url|publicEmail|email|publicPhone|phone|contactSourceUrl|country|continent|region|sector|category|jurisdictionCode|estimatedValueZar|budgetZar)"\s*:\s*("([^"\\]*(\\.[^"\\]*)*)"|[0-9.]+)""", RegexOption.IGNORE_CASE)
+
+        fun extractPortalUrl(notes: String): String? = urlRegex.find(notes)?.value?.trim()?.trimEnd('|', ',', ';')
+
+        fun sanitizePublicEmail(raw: String?): String {
+            val trimmed = raw?.trim().orEmpty().lowercase(Locale.US)
+            if (trimmed.isEmpty()) return ""
+            return if (publicEmailRegex.matches(trimmed)) trimmed else ""
+        }
+
+        fun sanitizePublicPhone(raw: String?): String {
+            val trimmed = raw?.trim().orEmpty()
+            if (trimmed.isEmpty()) return ""
+            val digits = trimmed.count { it.isDigit() }
+            return if (digits in 7..16 && publicPhoneRegex.matches(trimmed)) trimmed else ""
+        }
+
+        fun applyContactEnrichment(
+            enquiry: CustomerEnquiry,
+            website: String,
+            publicEmail: String,
+            publicPhone: String
+        ): CustomerEnquiry {
+            val cleanWebsite = website.trim()
+            if (cleanWebsite.isNotEmpty() && (!cleanWebsite.startsWith("https://") || cleanWebsite.contains("@"))) {
+                throw IllegalArgumentException("Website must be an https:// URL without embedded credentials.")
+            }
+            val rawEmail = publicEmail.trim()
+            if (rawEmail.isNotEmpty() && !publicEmailRegex.matches(rawEmail)) {
+                throw IllegalArgumentException("Enter a valid public corporate email address (or leave blank).")
+            }
+            val rawPhone = publicPhone.trim()
+            if (rawPhone.isNotEmpty() && (rawPhone.count { it.isDigit() } !in 7..16 || !publicPhoneRegex.matches(rawPhone))) {
+                throw IllegalArgumentException("Enter a valid public business phone number (or leave blank).")
+            }
+            val finalEmail = sanitizePublicEmail(rawEmail)
+            val finalPhone = sanitizePublicPhone(rawPhone)
+            val finalSite = cleanWebsite.ifEmpty { extractPortalUrl(enquiry.notes).orEmpty() }
+            val newHash = Global50BotCrmEngine.sha256Hex("${enquiry.id}|$finalSite|${enquiry.customerName}|$finalEmail|$finalPhone")
+            val verifiedTag = if (finalEmail.isNotEmpty() || finalPhone.isNotEmpty()) "CONTACT_SUPPLIED" else "WEBSITE_ONLY"
+            val updatedNotes = buildString {
+                if (finalSite.isNotEmpty()) append("Portal: $finalSite | ")
+                append("SHA-256: $newHash | $verifiedTag | ESTIMATE | ACTUAL R0.00")
+            }
+            return enquiry.copy(
+                email = finalEmail,
+                phone = finalPhone,
+                notes = updatedNotes
+            )
+        }
+
+        private fun splitCsvLine(line: String): List<String> {
+            val out = mutableListOf<String>()
+            val cur = StringBuilder()
+            var inQuotes = false
+            var i = 0
+            while (i < line.length) {
+                val ch = line[i]
+                when {
+                    ch == '"' -> {
+                        if (inQuotes && i + 1 < line.length && line[i + 1] == '"') {
+                            cur.append('"')
+                            i++
+                        } else {
+                            inQuotes = !inQuotes
+                        }
+                    }
+                    ch == ',' && !inQuotes -> {
+                        out.add(cur.toString().trim())
+                        cur.setLength(0)
+                    }
+                    else -> cur.append(ch)
+                }
+                i++
+            }
+            out.add(cur.toString().trim())
+            return out
+        }
+
+        private fun parseBulkRows(rawText: String, isJson: Boolean): List<Map<String, String>> {
+            val trimmed = rawText.trim()
+            if (trimmed.isEmpty()) return emptyList()
+            if (isJson || trimmed.startsWith("[") || trimmed.startsWith("{")) {
+                val objects = Regex("""\{[^{}]*\}""").findAll(trimmed).map { it.value }.toList()
+                return objects.mapNotNull { obj ->
+                    val map = mutableMapOf<String, String>()
+                    jsonFieldRegex.findAll(obj).forEach { m ->
+                        val k = m.groupValues[1].lowercase(Locale.US)
+                        val v = if (m.groupValues[2].startsWith("\"")) m.groupValues[3] else m.groupValues[2]
+                        map[k] = v.trim()
+                    }
+                    if (map.isEmpty()) null else map
+                }
+            }
+            val lines = trimmed.lines().filter { it.isNotBlank() }
+            if (lines.size < 2) return emptyList()
+            val headers = splitCsvLine(lines.first()).map {
+                it.lowercase(Locale.US).replace(Regex("[^a-z0-9]"), "")
+            }
+            return lines.drop(1).map { line ->
+                val cols = splitCsvLine(line)
+                buildMap {
+                    headers.forEachIndexed { idx, h ->
+                        if (idx < cols.size) put(h, cols[idx])
+                    }
+                }
+            }
+        }
+
+        fun buildBulkImportEnquiries(
+            rawText: String,
+            isJson: Boolean,
+            existing: List<CustomerEnquiry>,
+            maxRows: Int = 10_000
+        ): BulkImportResult {
+            val rows = parseBulkRows(rawText, isJson).take(maxRows)
+            val seenIds = existing.map { it.id }.toMutableSet()
+            val seenNames = existing.map { it.customerName.trim().lowercase(Locale.US) }.toMutableSet()
+            val seenUrls = existing.mapNotNull { e ->
+                urlRegex.find(e.notes)?.value?.let(::normalizeUrl)
+            }.toMutableSet()
+
+            val imported = mutableListOf<CustomerEnquiry>()
+            var skippedDupes = 0
+            var rejected = 0
+
+            fun pick(map: Map<String, String>, vararg keys: String): String {
+                for (k in keys) {
+                    val v = map[k.lowercase(Locale.US)]
+                    if (!v.isNullOrBlank()) return v.trim()
+                }
+                return ""
+            }
+
+            rows.forEachIndexed { idx, row ->
+                val org = pick(row, "organization", "company", "name", "customername").take(140)
+                val url = pick(row, "portalurl", "website", "officialwebsite", "url")
+                if (org.isBlank() || !url.startsWith("https://") || url.contains("@")) {
+                    rejected++
+                    return@forEachIndexed
+                }
+                val nameKey = org.lowercase(Locale.US)
+                val urlKey = normalizeUrl(url)
+                if (nameKey in seenNames || urlKey in seenUrls) {
+                    skippedDupes++
+                    return@forEachIndexed
+                }
+                val country = pick(row, "country").ifBlank { "Global" }.take(80)
+                val continent = pick(row, "continent", "region").ifBlank { "GLOBAL" }.uppercase(Locale.US)
+                val sector = pick(row, "sector", "category").ifBlank { "COMMERCIAL" }.uppercase(Locale.US)
+                val jur = pick(row, "jurisdictioncode").ifBlank { "GLOBAL" }.uppercase(Locale.US)
+                val budget = pick(row, "estimatedvaluezar", "budgetzar").toDoubleOrNull()?.coerceAtLeast(0.0) ?: 0.0
+                val explicitEmail = sanitizePublicEmail(pick(row, "publicemail", "email"))
+                val explicitPhone = sanitizePublicPhone(pick(row, "publicphone", "phone"))
+                val hash = Global50BotCrmEngine.sha256Hex("bulk|$url|$org|$explicitEmail|$explicitPhone")
+                val id = "imp-${hash.take(12)}-${idx + 1}"
+                if (id in seenIds) {
+                    skippedDupes++
+                    return@forEachIndexed
+                }
+                seenIds.add(id)
+                seenNames.add(nameKey)
+                seenUrls.add(urlKey)
+
+                imported.add(
+                    CustomerEnquiry(
+                        id = id,
+                        customerName = org,
+                        email = explicitEmail,
+                        phone = explicitPhone,
+                        country = country,
+                        postcode = "PORTAL",
+                        serviceCategory = "$continent • ${sector.replace('_', ' ')}",
+                        currentProvider = "Public HTTPS Portal",
+                        budgetZar = budget,
+                        requirements = "Bulk imported ($jur). Human approval & consent required before outreach.",
+                        selectedOfferTitle = "Imported B2B / Portal Opportunity",
+                        leadSource = "Bulk Import (PENDING_CONSENT)",
+                        pipelineStage = CrmPipelineStage.NEW,
+                        consentGiven = false,
+                        consentTimestamp = "PENDING_CONSENT",
+                        notes = "Portal: $url | SHA-256: $hash | ${if (explicitEmail.isNotEmpty() || explicitPhone.isNotEmpty()) "CONTACT_SUPPLIED" else "WEBSITE_ONLY"} | ESTIMATE | ACTUAL R0.00",
+                        followUpDate = "Human Approval Required"
+                    )
+                )
+            }
+            return BulkImportResult(imported, skippedDupes, rejected)
+        }
+    }
+
+    suspend fun importBulkLeadsFromText(rawText: String, isJson: Boolean): Triple<Int, Int, Int> {
+        val existing = runCatching { crmDao.getAllEnquiries().first() }.getOrDefault(emptyList())
+        val result = buildBulkImportEnquiries(rawText, isJson, existing)
+        if (result.imported.isNotEmpty()) {
+            // Insert in chunks to stay comfortably below SQLite parameter limits for 6k-10k rows
+            result.imported.chunked(250).forEach { chunk ->
+                crmDao.insertEnquiries(chunk)
+            }
+        }
+        return Triple(result.imported.size, result.skippedDuplicates, result.rejectedInvalid)
+    }
+
+    suspend fun updateEnquiryContact(
+        enquiry: CustomerEnquiry,
+        website: String,
+        publicEmail: String,
+        publicPhone: String
+    ): CustomerEnquiry {
+        val updated = applyContactEnrichment(enquiry, website, publicEmail, publicPhone)
+        crmDao.updateEnquiry(updated)
+        return updated
     }
 
     // -------------------------------------------------------------------------

@@ -37,9 +37,14 @@ export const commercialRoutes: FastifyPluginAsync = async (fastify) => {
       if (request.user?.role === 'PARTNER') {
         const partners = store.getPartners();
         const matched = partners.find((p) => p.contactEmail === request.user?.email);
-        if (matched) {
-          targetPartnerId = matched.id;
+        if (!matched) {
+          return reply.send({
+            success: true,
+            count: 0,
+            data: [],
+          });
         }
+        targetPartnerId = matched.id;
       }
 
       const commissions = store.getCommissions(status, targetPartnerId);

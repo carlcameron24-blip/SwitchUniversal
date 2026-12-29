@@ -1,8 +1,14 @@
 package com.example.switchuniversal.ui.screens
 
+import android.content.Context
+import android.graphics.SurfaceTexture
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.media.MediaPlayer
-import android.widget.VideoView
-import androidx.core.net.toUri
+import android.os.Build
+import android.view.Surface
+import android.view.TextureView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -54,8 +60,9 @@ private val GroupEntityBadges = listOf(
 )
 
 /**
- * Native 16:9 HD MP4 player for the Switch Universal Group promotional video
- * bundled at R.raw.switch_universal_group_film (1280x720 H.264/AAC, 105s).
+ * Native 16:9 HD MP4 player rendered on a TextureView + MediaPlayer for reliable
+ * Compose & emulator compositing, explicit media AudioAttributes, and AudioFocus.
+ * Plays bundled R.raw.switch_universal_showcase_film (5:45 HD Maximum v7 • 29 Ch) & R.raw.switch_universal_group_film (2:14 HD Vivid Brand Film).
  * © 2026 Switch Universal Connect Integrated (Pty) Ltd
  */
 @Composable
@@ -67,12 +74,51 @@ fun GroupFilmMp4Player(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val videoUri = remember(context) {
-        "android.resource://${context.packageName}/${R.raw.switch_universal_group_film}".toUri()
+    val audioManager = remember(context) {
+        context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
     }
 
     var isSaving by remember { mutableStateOf(false) }
     var saveFeedback by remember { mutableStateOf<Pair<Boolean, String>?>(null) }
+
+    var activeCut by remember { mutableIntStateOf(0) } // 0 = Maximum 29-Ch Showcase v7 (5:45 HD), 1 = Brand Film (2:14 HD)
+    val activeRawRes = if (activeCut == 0) R.raw.switch_universal_showcase_film else R.raw.switch_universal_group_film
+    val activeFileName = if (activeCut == 0) "switch_universal_showcase_film.mp4" else "switch_universal_group_film.mp4"
+    val activeFileSizeLabel = if (activeCut == 0) "11.0 MB" else "6.7 MB"
+    val activeCutLabel = if (activeCut == 0) "Maximum 29-Ch Showcase v7 • 3 Acts (5:45 HD)" else "Vivid Brand Film • UK Female Voice (2:14 HD)"
+    val showcaseScenes = remember {
+        listOf(
+            "EX Launch" to 0,
+            "Challenge" to 5650,
+            "Solution" to 11300,
+            "Opportunity" to 16950,
+            "Wealth Reel" to 22600,
+            "Market 195+" to 28250,
+            "Global Gate" to 33900,
+            "Partners" to 39550,
+            "R2.5M Prop" to 45200,
+            "Mission" to 50850,
+            "Doc Start" to 57000,
+            "SA Skyline" to 67500,
+            "CORE Racks" to 92500,
+            "Care BPO" to 111500,
+            "SwitchGPT" to 126500,
+            "SwitchList" to 144500,
+            "Voyage" to 155500,
+            "Wealth Doc" to 164500,
+            "Research" to 174500,
+            "Five O's" to 183500,
+            "Doc Finale" to 197500,
+            "AETHER v8" to 233000,
+            "LiFi Tech" to 248000,
+            "GPT Holo" to 263000,
+            "Edge AI" to 278000,
+            "Ecosystem" to 293000,
+            "36 Streams" to 308000,
+            "Security" to 323000,
+            "Crest Finale" to 335000
+        )
+    }
 
     val saveLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("video/mp4")
@@ -83,7 +129,7 @@ fun GroupFilmMp4Player(
         scope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
-                    context.resources.openRawResource(R.raw.switch_universal_group_film).use { input ->
+                    context.resources.openRawResource(activeRawRes).use { input ->
                         val output = context.contentResolver.openOutputStream(destUri)
                             ?: error("Unable to open destination file.")
                         output.use { out ->
@@ -94,84 +140,239 @@ fun GroupFilmMp4Player(
             }
             isSaving = false
             saveFeedback = if (result.isSuccess) {
-                true to "Saved switch_universal_group_film.mp4 (6.5 MB)."
+                true to "Saved $activeFileName ($activeFileSizeLabel)."
             } else {
                 false to "Could not save file: ${result.exceptionOrNull()?.localizedMessage ?: "unknown error"}."
             }
         }
     }
 
-    var videoViewRef by remember { mutableStateOf<VideoView?>(null) }
     var mediaPlayerRef by remember { mutableStateOf<MediaPlayer?>(null) }
+    var surfaceRef by remember { mutableStateOf<Surface?>(null) }
+    var surfaceTextureRef by remember { mutableStateOf<SurfaceTexture?>(null) }
+    var focusRequestRef by remember { mutableStateOf<Any?>(null) }
     var isPrepared by remember { mutableStateOf(false) }
     var isPlaying by remember { mutableStateOf(false) }
     var isCompleted by remember { mutableStateOf(false) }
     var hasError by remember { mutableStateOf(false) }
-    var durationMs by remember { mutableIntStateOf(BrandFilmRepository.totalDurationSec * 1000) }
+    var errorDetail by remember { mutableStateOf<String?>(null) }
+    var durationMs by remember { mutableIntStateOf(345_236) }
     var positionMs by remember { mutableIntStateOf(0) }
     var isSeeking by remember { mutableStateOf(false) }
     var seekDraftFraction by remember { mutableFloatStateOf(0f) }
+    var deviceVolumeZero by remember {
+        mutableStateOf(
+            audioManager?.getStreamVolume(AudioManager.STREAM_MUSIC) == 0
+        )
+    }
+
+    val currentMuted by rememberUpdatedState(isMuted)
+
+    fun requestMediaAudioFocus() {
+        val am = audioManager ?: return
+        val attrs = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
+            .build()
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                    .setAudioAttributes(attrs)
+                    .setWillPauseWhenDucked(false)
+                    .build()
+                focusRequestRef = req
+                am.requestAudioFocus(req)
+            } else {
+                @Suppress("DEPRECATION")
+                am.requestAudioFocus(null, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
+            }
+        }
+    }
+
+    fun abandonMediaAudioFocus() {
+        val am = audioManager ?: return
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                (focusRequestRef as? AudioFocusRequest)?.let { am.abandonAudioFocusRequest(it) }
+            } else {
+                @Suppress("DEPRECATION")
+                am.abandonAudioFocus(null)
+            }
+        }
+        focusRequestRef = null
+    }
+
+    fun releasePlayer() {
+        runCatching {
+            mediaPlayerRef?.setOnPreparedListener(null)
+            mediaPlayerRef?.setOnCompletionListener(null)
+            mediaPlayerRef?.setOnErrorListener(null)
+            if (mediaPlayerRef?.isPlaying == true) {
+                mediaPlayerRef?.stop()
+            }
+            mediaPlayerRef?.reset()
+            mediaPlayerRef?.release()
+        }
+        mediaPlayerRef = null
+        runCatching { surfaceRef?.release() }
+        surfaceRef = null
+        abandonMediaAudioFocus()
+        isPrepared = false
+        isPlaying = false
+    }
+
+    fun startPlaybackOnSurface(surfaceTexture: SurfaceTexture, rawResId: Int = activeRawRes) {
+        surfaceTextureRef = surfaceTexture
+        releasePlayer()
+        hasError = false
+        errorDetail = null
+        isCompleted = false
+        isPrepared = false
+        isPlaying = false
+
+        val surface = Surface(surfaceTexture)
+        surfaceRef = surface
+
+        val player = MediaPlayer()
+        mediaPlayerRef = player
+
+        val attrs = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
+            .build()
+
+        runCatching {
+            player.setAudioAttributes(attrs)
+            player.setSurface(surface)
+            player.setScreenOnWhilePlaying(true)
+            player.isLooping = false
+
+            val afd = context.resources.openRawResourceFd(rawResId)
+                ?: error("Raw video resource descriptor unavailable.")
+            afd.use {
+                player.setDataSource(it.fileDescriptor, it.startOffset, it.length)
+            }
+
+            player.setOnPreparedListener { mp ->
+                val vol = if (currentMuted) 0f else 1f
+                runCatching { mp.setVolume(vol, vol) }
+                val dur = runCatching { mp.duration }.getOrDefault(0)
+                if (dur > 0) durationMs = dur
+                isPrepared = true
+                isCompleted = false
+                hasError = false
+                errorDetail = null
+                deviceVolumeZero = audioManager?.getStreamVolume(AudioManager.STREAM_MUSIC) == 0
+                if (!currentMuted) requestMediaAudioFocus()
+                runCatching {
+                    mp.start()
+                    isPlaying = true
+                }.onFailure { err ->
+                    hasError = true
+                    errorDetail = err.localizedMessage ?: "start() failed"
+                    isPlaying = false
+                }
+            }
+
+            player.setOnCompletionListener {
+                isPlaying = false
+                isCompleted = true
+                positionMs = durationMs
+                abandonMediaAudioFocus()
+            }
+
+            player.setOnErrorListener { _, what, extra ->
+                hasError = true
+                errorDetail = "MediaPlayer error ($what, $extra)"
+                isPlaying = false
+                isPrepared = false
+                true
+            }
+
+            player.prepareAsync()
+        }.onFailure { err ->
+            hasError = true
+            errorDetail = err.localizedMessage ?: "Could not initialize media player."
+            isPrepared = false
+            isPlaying = false
+            releasePlayer()
+        }
+    }
 
     // Apply mute state whenever player or mute flag changes
     LaunchedEffect(mediaPlayerRef, isMuted) {
         val vol = if (isMuted) 0f else 1f
+        if (!isMuted && isPlaying) {
+            requestMediaAudioFocus()
+            deviceVolumeZero = audioManager?.getStreamVolume(AudioManager.STREAM_MUSIC) == 0
+        }
         runCatching { mediaPlayerRef?.setVolume(vol, vol) }
     }
 
-    // Poll playback position smoothly while playing
+    // Poll playback position and device media volume smoothly while playing
     LaunchedEffect(isPrepared, isPlaying, isSeeking) {
         if (!isPrepared || !isPlaying || isSeeking) return@LaunchedEffect
         while (isPlaying && !isSeeking) {
-            val view = videoViewRef
-            if (view != null) {
-                val pos = runCatching { view.currentPosition }.getOrDefault(positionMs)
+            val mp = mediaPlayerRef
+            if (mp != null) {
+                val pos = runCatching { mp.currentPosition }.getOrDefault(positionMs)
                 positionMs = pos.coerceIn(0, durationMs.coerceAtLeast(1))
             }
+            deviceVolumeZero = audioManager?.getStreamVolume(AudioManager.STREAM_MUSIC) == 0
             delay(250L)
         }
     }
 
     DisposableEffect(Unit) {
         onDispose {
-            runCatching {
-                videoViewRef?.pause()
-                videoViewRef?.stopPlayback()
-            }
-            mediaPlayerRef = null
-            videoViewRef = null
+            releasePlayer()
         }
     }
 
     fun togglePlayPause() {
-        val view = videoViewRef ?: return
+        val mp = mediaPlayerRef ?: return
         if (!isPrepared || hasError) return
         if (isCompleted) {
+            if (!isMuted) requestMediaAudioFocus()
             runCatching {
-                view.seekTo(0)
-                view.start()
+                mp.seekTo(0)
+                mp.start()
             }
             positionMs = 0
             isCompleted = false
             isPlaying = true
         } else if (isPlaying) {
-            runCatching { view.pause() }
+            runCatching { mp.pause() }
             isPlaying = false
         } else {
-            runCatching { view.start() }
+            if (!isMuted) requestMediaAudioFocus()
+            runCatching { mp.start() }
             isPlaying = true
         }
     }
 
     fun restartFilm() {
-        val view = videoViewRef ?: return
+        val mp = mediaPlayerRef ?: return
         if (!isPrepared || hasError) return
+        if (!isMuted) requestMediaAudioFocus()
         runCatching {
-            view.seekTo(0)
-            view.start()
+            mp.seekTo(0)
+            mp.start()
         }
         positionMs = 0
         isCompleted = false
         isPlaying = true
+    }
+
+    fun raiseDeviceVolume() {
+        audioManager?.let { am ->
+            runCatching {
+                val max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+                val target = (max * 0.7f).toInt().coerceAtLeast(1)
+                am.setStreamVolume(AudioManager.STREAM_MUSIC, target, AudioManager.FLAG_SHOW_UI)
+                deviceVolumeZero = am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0
+            }
+        }
     }
 
     Column(
@@ -179,7 +380,7 @@ fun GroupFilmMp4Player(
             .fillMaxSize()
             .testTag("film_mp4_player_container")
     ) {
-        // Widescreen 16:9 Viewport
+        // Widescreen 16:9 Viewport backed by TextureView for reliable Compose compositing
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -206,6 +407,15 @@ fun GroupFilmMp4Player(
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center
                     )
+                    errorDetail?.let { detail ->
+                        Text(
+                            text = detail,
+                            color = NeutralTextMuted,
+                            fontSize = 10.sp,
+                            fontFamily = FontFamily.Monospace,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                     Text(
                         text = "Switch to Storyboard + Voice mode for the interactive 10-scene narrated presentation.",
                         color = NeutralTextMuted,
@@ -228,36 +438,32 @@ fun GroupFilmMp4Player(
             } else {
                 AndroidView(
                     factory = { ctx ->
-                        VideoView(ctx).apply {
-                            videoViewRef = this
-                            setOnPreparedListener { mp ->
-                                mediaPlayerRef = mp
-                                val vol = if (isMuted) 0f else 1f
-                                runCatching { mp.setVolume(vol, vol) }
-                                mp.isLooping = false
-                                val dur = runCatching { mp.duration }.getOrDefault(0)
-                                if (dur > 0) {
-                                    durationMs = dur
+                        TextureView(ctx).apply {
+                            isOpaque = true
+                            surfaceTextureListener = object : TextureView.SurfaceTextureListener {
+                                override fun onSurfaceTextureAvailable(
+                                    surface: SurfaceTexture,
+                                    width: Int,
+                                    height: Int
+                                ) {
+                                    startPlaybackOnSurface(surface)
                                 }
-                                isPrepared = true
-                                isCompleted = false
-                                hasError = false
-                                runCatching { start() }
-                                isPlaying = true
+
+                                override fun onSurfaceTextureSizeChanged(
+                                    surface: SurfaceTexture,
+                                    width: Int,
+                                    height: Int
+                                ) {
+                                    // Layout keeps strict 16:9 aspect ratio.
+                                }
+
+                                override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+                                    releasePlayer()
+                                    return true
+                                }
+
+                                override fun onSurfaceTextureUpdated(surface: SurfaceTexture) = Unit
                             }
-                            setOnCompletionListener {
-                                isPlaying = false
-                                isCompleted = true
-                                positionMs = durationMs
-                            }
-                            setOnErrorListener { _, _, _ ->
-                                hasError = true
-                                isPlaying = false
-                                isPrepared = false
-                                true
-                            }
-                            runCatching { setVideoURI(videoUri) }
-                                .onFailure { hasError = true }
                         }
                     },
                     modifier = Modifier
@@ -267,10 +473,20 @@ fun GroupFilmMp4Player(
                 )
 
                 if (!isPrepared) {
-                    CircularProgressIndicator(
-                        color = ElectricCyan,
-                        modifier = Modifier.size(36.dp)
-                    )
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        CircularProgressIndicator(
+                            color = ElectricCyan,
+                            modifier = Modifier.size(36.dp)
+                        )
+                        Text(
+                            text = "Loading 720p HD Film...",
+                            color = NeutralTextMuted,
+                            fontSize = 11.sp
+                        )
+                    }
                 }
             }
         }
@@ -283,6 +499,115 @@ fun GroupFilmMp4Player(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            // Film Cut Switcher: Maximum 29-Ch Showcase v7 (5:45 HD) vs Vivid Brand Film (2:14 HD)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FilterChip(
+                    selected = activeCut == 0,
+                    onClick = {
+                        if (activeCut != 0) {
+                            activeCut = 0
+                            positionMs = 0
+                            durationMs = 345_236
+                            surfaceTextureRef?.let { startPlaybackOnSurface(it, R.raw.switch_universal_showcase_film) }
+                        }
+                    },
+                    label = { Text("Global Showcase v7 (5:45 HD)", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("film_cut_showcase_chip")
+                )
+                FilterChip(
+                    selected = activeCut == 1,
+                    onClick = {
+                        if (activeCut != 1) {
+                            activeCut = 1
+                            positionMs = 0
+                            durationMs = 134_026
+                            surfaceTextureRef?.let { startPlaybackOnSurface(it, R.raw.switch_universal_group_film) }
+                        }
+                    },
+                    label = { Text("Brand Film (2:14 HD)", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("film_cut_full_chip")
+                )
+            }
+
+            if (activeCut == 0) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    showcaseScenes.forEach { (label, ms) ->
+                        OutlinedButton(
+                            onClick = {
+                                if (isPrepared && !hasError) {
+                                    positionMs = ms
+                                    isCompleted = false
+                                    runCatching {
+                                        mediaPlayerRef?.seekTo(ms)
+                                        if (!isPlaying) {
+                                            mediaPlayerRef?.start()
+                                            isPlaying = true
+                                        }
+                                    }
+                                }
+                            },
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                            border = BorderStroke(1.dp, ElectricCyan.copy(alpha = 0.5f)),
+                            modifier = Modifier.heightIn(min = 48.dp).testTag("showcase_jump_${label.lowercase().replace(" ", "_")}")
+                        ) {
+                            Text(
+                                text = "$label (${BrandFilmRepository.formatTime(ms / 1000)})",
+                                fontSize = 10.sp,
+                                color = ElectricCyan
+                            )
+                        }
+                    }
+                }
+            }
+            Text(
+                text = "Playing: $activeCutLabel",
+                color = QuantumGold,
+                fontSize = 10.sp,
+                fontFamily = FontFamily.Monospace
+            )
+            if (deviceVolumeZero && !isMuted) {
+                Surface(
+                    color = QuantumGold.copy(alpha = 0.14f),
+                    border = BorderStroke(1.dp, QuantumGold.copy(alpha = 0.6f)),
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Device media volume is muted (0%).",
+                            color = QuantumGold,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        TextButton(
+                            onClick = { raiseDeviceVolume() },
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("film_raise_volume_btn")
+                        ) {
+                            Text("Turn On Sound", color = ElectricCyan, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+
             // Whole-Group 8-Entity Coverage Ribbon
             Surface(
                 color = QuantumNavyCard.copy(alpha = 0.85f),
@@ -295,7 +620,7 @@ fun GroupFilmMp4Player(
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = "WHOLE-GROUP FILM • ALL 8 ENTITIES FEATURED",
+                        text = "WHOLE-GROUP FILM • ALL 9 ENTITIES FEATURED",
                         color = QuantumGold,
                         fontSize = 9.sp,
                         fontWeight = FontWeight.Black,
@@ -348,7 +673,7 @@ fun GroupFilmMp4Player(
                     val targetMs = (seekDraftFraction * safeDuration).toInt().coerceIn(0, safeDuration)
                     positionMs = targetMs
                     isCompleted = false
-                    runCatching { videoViewRef?.seekTo(targetMs) }
+                    runCatching { mediaPlayerRef?.seekTo(targetMs) }
                     isSeeking = false
                 },
                 enabled = isPrepared && !hasError,
@@ -444,7 +769,7 @@ fun GroupFilmMp4Player(
             OutlinedButton(
                 onClick = {
                     if (!isSaving) {
-                        saveLauncher.launch("switch_universal_group_film.mp4")
+                        saveLauncher.launch(activeFileName)
                     }
                 },
                 enabled = !isSaving,
@@ -474,7 +799,7 @@ fun GroupFilmMp4Player(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Save MP4 File (6.5 MB • 720p HD)",
+                        text = "Save MP4 File ($activeFileSizeLabel • 720p HD)",
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp
                     )
@@ -504,7 +829,7 @@ fun GroupFilmMp4Player(
             }
 
             Text(
-                text = "1280×720 HD MP4 • Ambient stereo soundtrack • ${BrandFilmRepository.COPYRIGHT_LINE}",
+                text = "1280×720 HD MP4 • 44.1 kHz stereo soundtrack • ${BrandFilmRepository.COPYRIGHT_LINE}",
                 color = NeutralTextMuted,
                 fontSize = 9.sp,
                 textAlign = TextAlign.Center,

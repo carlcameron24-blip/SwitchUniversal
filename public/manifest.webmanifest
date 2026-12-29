@@ -1,0 +1,100 @@
+{
+  "id": "./",
+  "name": "Switch Universal Group — Cross-Platform Web App",
+  "short_name": "Switch Universal",
+  "description": "Connecting people, providers and possibilities across Windows, macOS, Linux, ChromeOS, iOS, iPadOS, and Android. Separate storefronts for CORE, Illuminated-Connect v6.0, AETHER-NeT SUPER v8, and The Matrix GPT. © 2026 Switch Universal Connect Integrated (Pty) Ltd.",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "theme_color": "#050a18",
+  "background_color": "#030816",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Enterprise Control Centre",
+      "short_name": "Control",
+      "description": "Open the 9-subsidiary governance, RBAC, knowledge RAG, and audit portal.",
+      "url": "./control-centre.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Global Showcase Video",
+      "short_name": "Cinema",
+      "description": "Watch the Switch Universal Group showcase film and feature chapters.",
+      "url": "./videos.html#showcase-film",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Edge AI & Video Search",
+      "short_name": "Edge Lab",
+      "description": "Search video moments and explore Google AI Edge Gallery lab tools.",
+      "url": "./edge-gallery.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Worldwide ISP Directory",
+      "short_name": "Global ISP",
+      "description": "Explore 195 countries + Antarctica connectivity blueprints.",
+      "url": "./worldwide-isp.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

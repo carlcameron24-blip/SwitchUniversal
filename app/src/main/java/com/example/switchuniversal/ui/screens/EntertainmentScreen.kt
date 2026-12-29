@@ -78,7 +78,7 @@ fun EntertainmentScreen(
                         modifier = Modifier.weight(1f)
                     )
                     TabButton(
-                        text = "SwitchStage™ 80/20",
+                        text = "SwitchStage™ Plans",
                         icon = Icons.Default.Mic,
                         isSelected = activeSubTab == 1,
                         onClick = { activeSubTab = 1 },
@@ -401,7 +401,7 @@ fun EntertainmentScreen(
                                         fontSize = 16.sp
                                     )
                                     Text(
-                                        text = "Formerly XoXOXo • 80% Creator / 20% Platform Net Split",
+                                        text = "100% Subscription Plans (R0 / R299 / R799/mo) • NO 80/20 Split",
                                         color = QuantumGold,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold
@@ -430,13 +430,13 @@ fun EntertainmentScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = "Interactive 80/20 Payout Simulator",
+                                text = "Subscription Tiers & Sponsorship Projection (ESTIMATE)",
                                 color = NeutralTextWhite,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 13.sp
                             )
                             Text(
-                                text = "Projected Streams: ${"%,.0f".format(creatorStreamsCount)} plays/month",
+                                text = "Projected Audience: ${"%,.0f".format(creatorStreamsCount)} plays/month",
                                 color = ElectricCyan,
                                 fontSize = 12.sp
                             )
@@ -449,9 +449,16 @@ fun EntertainmentScreen(
                                 colors = SliderDefaults.colors(thumbColor = QuantumGold, activeTrackColor = QuantumGold)
                             )
 
-                            // Assume R0.05 net per stream: 80% to creator
-                            val grossPoolZar = creatorStreamsCount.toDouble() * 0.05
-                            val creatorPayoutZar = grossPoolZar * 0.80
+                            val recommendedTier = when {
+                                creatorStreamsCount >= 200000f -> "Studio Plan (R799/mo)"
+                                creatorStreamsCount >= 50000f -> "Pro Plan (R299/mo)"
+                                else -> "Starter Plan (R0/mo)"
+                            }
+                            val recommendedFeeZar = when {
+                                creatorStreamsCount >= 200000f -> 799.0
+                                creatorStreamsCount >= 50000f -> 299.0
+                                else -> 0.0
+                            }
 
                             Row(
                                 modifier = Modifier
@@ -463,18 +470,19 @@ fun EntertainmentScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column {
-                                    Text(text = "80% Net Creator Payout:", color = NeutralTextMuted, fontSize = 10.sp)
+                                    Text(text = "Flat Subscription • Keep 100%:", color = NeutralTextMuted, fontSize = 10.sp)
                                     Text(
-                                        text = "${selectedCurrency.convertFromZar(creatorPayoutZar)}/mo",
+                                        text = recommendedTier,
                                         color = PhotonicsGreen,
                                         fontWeight = FontWeight.Black,
-                                        fontSize = 15.sp
+                                        fontSize = 14.sp
                                     )
                                 }
                                 Text(
-                                    text = "Platform Net: 20%",
-                                    color = NeutralTextSubtle,
-                                    fontSize = 11.sp
+                                    text = "${selectedCurrency.convertFromZar(recommendedFeeZar)}/mo",
+                                    color = QuantumGold,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 12.sp
                                 )
                             }
                         }

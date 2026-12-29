@@ -1,5 +1,8 @@
 package com.example.switchuniversal.ui.screens
 
+import android.media.AudioAttributes
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -76,23 +79,58 @@ fun BrandFilmScreen(
     var isPlaying by remember { mutableStateOf(true) }
     var voiceEnabled by remember { mutableStateOf(true) }
     var ttsReady by remember { mutableStateOf(false) }
+    var ttsUnavailable by remember { mutableStateOf(false) }
+    val mainHandler = remember { Handler(Looper.getMainLooper()) }
 
     val tts = remember {
         var instance: TextToSpeech? = null
-        instance = TextToSpeech(context) { status ->
-            if (status == TextToSpeech.SUCCESS) {
-                instance?.language = Locale.UK
-                instance?.setSpeechRate(0.95f)
-                ttsReady = true
+        instance = runCatching {
+            TextToSpeech(context) { status ->
+                mainHandler.post {
+                    val engine = instance
+                    if (status == TextToSpeech.SUCCESS && engine != null) {
+                        engine.setAudioAttributes(
+                            AudioAttributes.Builder()
+                                .setUsage(AudioAttributes.USAGE_MEDIA)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                                .build()
+                        )
+                        val candidateLocales = listOf(
+                            Locale.UK,
+                            Locale.US,
+                            Locale.ENGLISH,
+                            Locale.getDefault()
+                        )
+                        val chosen = candidateLocales.firstOrNull { locale ->
+                            val r = runCatching { engine.setLanguage(locale) }
+                                .getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
+                            r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED
+                        }
+                        engine.setSpeechRate(0.95f)
+                        if (chosen != null) {
+                            ttsReady = true
+                            ttsUnavailable = false
+                        } else {
+                            ttsReady = false
+                            ttsUnavailable = true
+                        }
+                    } else {
+                        ttsReady = false
+                        ttsUnavailable = true
+                    }
+                }
             }
+        }.getOrNull()
+        if (instance == null) {
+            ttsUnavailable = true
         }
         instance
     }
 
     DisposableEffect(Unit) {
         onDispose {
-            tts.stop()
-            tts.shutdown()
+            runCatching { tts?.stop() }
+            runCatching { tts?.shutdown() }
         }
     }
 
@@ -102,11 +140,14 @@ fun BrandFilmScreen(
 
     // Speak voiceover only in Storyboard + Voice mode
     LaunchedEffect(mode, currentSceneIdx, isPlaying, voiceEnabled, ttsReady) {
+        val engine = tts ?: return@LaunchedEffect
         if (!ttsReady) return@LaunchedEffect
         if (mode == BrandFilmMode.STORYBOARD && isPlaying && voiceEnabled) {
-            tts.speak(activeScene.voiceover, TextToSpeech.QUEUE_FLUSH, null, "scene_${activeScene.index}")
+            runCatching {
+                engine.speak(activeScene.voiceover, TextToSpeech.QUEUE_FLUSH, null, "scene_${activeScene.index}")
+            }
         } else {
-            tts.stop()
+            runCatching { engine.stop() }
         }
     }
 
@@ -152,7 +193,7 @@ fun BrandFilmScreen(
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                 IconButton(
                     onClick = {
-                        tts.stop()
+                        runCatching { tts?.stop() }
                         onClose()
                     },
                     modifier = Modifier.testTag("film_close_btn")
@@ -213,7 +254,7 @@ fun BrandFilmScreen(
                 label = "HD Film (MP4)",
                 selected = mode == BrandFilmMode.HD_MP4,
                 onClick = {
-                    tts.stop()
+                    runCatching { tts?.stop() }
                     mode = BrandFilmMode.HD_MP4
                 },
                 modifier = Modifier
@@ -411,8 +452,12 @@ fun BrandFilmScreen(
             }
 
             Text(
-                text = "Interactive animated storyboard with on-device voiceover narration • ${BrandFilmRepository.COPYRIGHT_LINE}",
-                color = NeutralTextMuted,
+                text = when {
+                    ttsUnavailable -> "Voice engine unavailable on this device — live captions active • ${BrandFilmRepository.COPYRIGHT_LINE}"
+                    !voiceEnabled -> "Narration muted — tap volume icon above for voiceover • ${BrandFilmRepository.COPYRIGHT_LINE}"
+                    else -> "Interactive animated storyboard with on-device voiceover narration • ${BrandFilmRepository.COPYRIGHT_LINE}"
+                },
+                color = if (ttsUnavailable) QuantumGold else NeutralTextMuted,
                 fontSize = 9.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
